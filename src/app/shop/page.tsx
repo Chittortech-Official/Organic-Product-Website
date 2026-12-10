@@ -1,0 +1,124 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { siteConfig } from "@/config/site";
+import { products } from "@/data/products";
+import { categories } from "@/data/categories";
+import { ProductCatalog } from "@/components/ProductCatalog";
+import { JsonLd } from "@/components/JsonLd";
+import { getBreadcrumbSchema } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: `Shop All Homemade Products | ${siteConfig.brandName}`,
+  description:
+    "Browse all homemade Indian pickles, amla products, traditional spices, and masalas at Aangan Naturals. Filter by category, price, and order directly via WhatsApp.",
+  alternates: {
+    canonical: "/shop",
+  },
+};
+
+async function ShopContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; filter?: string; category?: string }>;
+}) {
+  const params = await searchParams;
+  const query = params.q || "";
+  const filter = params.filter || "all";
+  const category = params.category || "all-products";
+
+  return (
+    <>
+      {/* Header */}
+      <div className="max-w-3xl mb-8">
+        <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
+          {siteConfig.brandName} Collection
+        </p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-forest mb-3">
+          {query
+            ? `Search Results for "${query}"`
+            : filter === "bestsellers"
+            ? "Bestselling Homemade Products"
+            : filter === "offers"
+            ? "Featured Picks & Special Offers"
+            : "Explore All Homemade Products"}
+        </h1>
+        <p className="text-base text-muted leading-relaxed">
+          Explore our complete range of homemade pickles, amla specialities,
+          and traditional Indian spices. Select any product to view sizes and
+          order directly on WhatsApp.
+        </p>
+      </div>
+
+      {/* Category Quick Pills */}
+      <div className="flex flex-wrap gap-2 mb-8">
+        <Link
+          href="/shop"
+          className={`rounded-full px-4 py-1.5 text-xs font-medium border transition-colors ${
+            category === "all-products" && filter === "all"
+              ? "bg-forest text-white border-forest"
+              : "bg-white text-charcoal border-border hover:border-forest"
+          }`}
+        >
+          All Products
+        </Link>
+        {categories.slice(0, 8).map((cat) => (
+          <Link
+            key={cat.slug}
+            href={`/category/${cat.slug}`}
+            className="rounded-full px-4 py-1.5 text-xs font-medium bg-white text-charcoal border border-border hover:border-forest hover:text-forest transition-colors"
+          >
+            {cat.name}
+          </Link>
+        ))}
+      </div>
+
+      <ProductCatalog
+        initialProducts={products}
+        initialCategory={category}
+        initialQuery={query}
+        initialFilter={filter}
+      />
+    </>
+  );
+}
+
+export default function ShopPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; filter?: string; category?: string }>;
+}) {
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <JsonLd
+        data={getBreadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Shop All", url: "/shop" },
+        ])}
+      />
+
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="text-xs text-muted mb-5">
+        <ol className="flex items-center gap-2">
+          <li>
+            <Link href="/" className="hover:text-forest">
+              Home
+            </Link>
+          </li>
+          <li>/</li>
+          <li className="text-charcoal font-medium">Shop All</li>
+        </ol>
+      </nav>
+
+      <Suspense
+        fallback={
+          <div className="py-12 text-center text-sm text-muted">
+            Loading products...
+          </div>
+        }
+      >
+        <ShopContent searchParams={searchParams} />
+      </Suspense>
+    </div>
+  );
+}
