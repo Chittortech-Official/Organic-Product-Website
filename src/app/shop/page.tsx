@@ -11,7 +11,7 @@ import { getBreadcrumbSchema } from "@/lib/seo";
 export const metadata: Metadata = {
   title: `Shop All Homemade Products | ${siteConfig.brandName}`,
   description:
-    "Browse all homemade Indian pickles, amla products, traditional spices, and masalas at Aangan Naturals. Filter by category, price, and order directly via WhatsApp.",
+    "Browse all homemade Indian pickles, amla products, traditional spices, and masalas at Rajasthan Organics. Filter by category, price, and order directly via WhatsApp.",
   alternates: {
     canonical: "/shop",
   },

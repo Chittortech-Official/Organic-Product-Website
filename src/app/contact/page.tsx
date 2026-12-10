@@ -9,7 +9,7 @@ import { getBreadcrumbSchema } from "@/lib/seo";
 export const metadata: Metadata = {
   title: `Contact Us | ${siteConfig.brandName}`,
   description:
-    "Contact Aangan Naturals on WhatsApp, phone, or email for homemade pickles, traditional spices, product availability, and ordering details.",
+    "Contact Rajasthan Organics on WhatsApp, phone, or email for homemade pickles, traditional spices, product availability, and ordering details.",
   alternates: {
     canonical: "/contact",
   },

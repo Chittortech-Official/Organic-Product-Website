@@ -3,14 +3,26 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, ChevronDown, Package, ShieldCheck, MessageCircle } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  HelpCircle,
+  Leaf,
+  MessageCircle,
+  Package,
+  ShieldCheck,
+  Sparkles,
+  Utensils,
+} from "lucide-react";
 import { Product } from "@/data/products";
 import { buildProductWhatsAppMessage } from "@/lib/whatsapp";
+import { CREAM_BLUR_DATA_URL } from "@/lib/image-utils";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 export function ProductDetailView({ product }: { product: Product }) {
   const [selectedSizeIndex, setSelectedSizeIndex] = useState(0);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [openSection, setOpenSection] = useState<string | null>("overview");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const selectedSize = product.sizes[selectedSizeIndex] || product.sizes[0];
@@ -31,11 +43,13 @@ export function ProductDetailView({ product }: { product: Product }) {
           <div className="relative aspect-square w-full rounded-3xl overflow-hidden bg-white border border-border shadow-xs">
             <Image
               src={activeImage.src}
-              alt={activeImage.alt}
+              alt={`${product.name} — Rajasthan Organics`}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+              placeholder="blur"
+              blurDataURL={CREAM_BLUR_DATA_URL}
+              className="object-cover object-center"
             />
             {(product.isBestseller || product.offerLabel) && (
               <span className="absolute top-4 left-4 rounded-full bg-forest text-white text-xs font-medium px-3 py-1.5 shadow-xs">
@@ -161,131 +175,135 @@ export function ProductDetailView({ product }: { product: Product }) {
             </p>
           </div>
 
-          {/* Highlights */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-charcoal">
-            <div className="rounded-xl bg-white border border-border/80 p-3 flex items-center gap-2.5">
-              <Package className="w-4 h-4 text-leaf shrink-0" />
-              <span>Small-batch preparation</span>
+          {/* Highlights (3-column side-by-side even on mobile) */}
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center sm:text-left">
+            <div className="rounded-xl bg-white border border-border/80 p-2.5 sm:p-3 flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 shadow-2xs">
+              <div className="w-7 h-7 rounded-full bg-mustard-soft text-mustard-dark flex items-center justify-center shrink-0">
+                <Package className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </div>
+              <span className="text-[11px] sm:text-xs font-medium text-charcoal leading-tight">
+                Small-batch made
+              </span>
             </div>
-            <div className="rounded-xl bg-white border border-border/80 p-3 flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-leaf shrink-0" />
-              <span>Sealed food-grade pack</span>
+            <div className="rounded-xl bg-white border border-border/80 p-2.5 sm:p-3 flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 shadow-2xs">
+              <div className="w-7 h-7 rounded-full bg-mustard-soft text-mustard-dark flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </div>
+              <span className="text-[11px] sm:text-xs font-medium text-charcoal leading-tight">
+                Sealed fresh pack
+              </span>
             </div>
-            <div className="rounded-xl bg-white border border-border/80 p-3 flex items-center gap-2.5">
-              <MessageCircle className="w-4 h-4 text-leaf shrink-0" />
-              <span>Direct WhatsApp support</span>
+            <div className="rounded-xl bg-white border border-border/80 p-2.5 sm:p-3 flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 shadow-2xs">
+              <div className="w-7 h-7 rounded-full bg-mustard-soft text-mustard-dark flex items-center justify-center shrink-0">
+                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </div>
+              <span className="text-[11px] sm:text-xs font-medium text-charcoal leading-tight">
+                WhatsApp support
+              </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Product Description Sections (6 structured sections) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 space-y-6">
-          <div className="rounded-2xl bg-white border border-border p-6">
-            <h2 className="font-serif text-xl font-bold text-forest mb-2.5">
-              1. Product Overview
-            </h2>
-            <p className="text-sm sm:text-base text-muted leading-relaxed">
-              {product.overview}
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white border border-border p-6">
-            <h2 className="font-serif text-xl font-bold text-forest mb-2.5">
-              2. Ingredients
-            </h2>
-            <p className="text-sm sm:text-base text-muted leading-relaxed">
-              {product.ingredientsNote}
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white border border-border p-6">
-            <h2 className="font-serif text-xl font-bold text-forest mb-2.5">
-              3. Preparation Information
-            </h2>
-            <p className="text-sm sm:text-base text-muted leading-relaxed">
-              {product.preparationInfo}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="rounded-2xl bg-white border border-border p-6">
-              <h2 className="font-serif text-lg font-bold text-forest mb-2">
-                4. Packaging Details
-              </h2>
-              <p className="text-sm text-muted leading-relaxed">
-                {product.packagingDetails}
-              </p>
-            </div>
-
-            <div className="rounded-2xl bg-white border border-border p-6">
-              <h2 className="font-serif text-lg font-bold text-forest mb-2">
-                5. Storage Instructions
-              </h2>
-              <p className="text-sm text-muted leading-relaxed">
-                {product.storageInstructions}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* 6. Frequently Asked Questions */}
-        <div className="lg:col-span-5">
-          <div className="rounded-2xl bg-white border border-border p-6">
-            <h2 className="font-serif text-xl font-bold text-forest mb-4">
-              6. Frequently Asked Questions
-            </h2>
-            <div className="divide-y divide-border">
-              {product.faqs.map((faq, idx) => {
-                const isOpen = openFaq === idx;
-                return (
-                  <div key={faq.question} className="py-3.5 first:pt-0 last:pb-0">
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full flex items-center justify-between gap-3 text-left text-sm font-semibold text-charcoal hover:text-forest cursor-pointer"
-                    >
-                      <span>{faq.question}</span>
-                      <ChevronDown
-                        className={`w-4 h-4 shrink-0 transition-transform ${
-                          isOpen ? "rotate-180" : ""
-                        }`}
-                      />
-                    </button>
-                    {isOpen && (
-                      <p className="mt-2 text-sm text-muted leading-relaxed">
-                        {faq.answer}
-                      </p>
-                    )}
+      {/* Compact, Interactive Product Details Accordion + FAQs */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-7 rounded-2xl bg-white border border-border overflow-hidden shadow-xs divide-y divide-border/80">
+          {[
+            {
+              id: "overview",
+              title: "Product Overview",
+              icon: Sparkles,
+              content: product.overview,
+            },
+            {
+              id: "ingredients",
+              title: "Ingredients",
+              icon: Leaf,
+              content: product.ingredientsNote,
+            },
+            {
+              id: "preparation",
+              title: "Preparation",
+              icon: Utensils,
+              content: product.preparationInfo,
+            },
+            {
+              id: "packaging",
+              title: "Packaging & Storage",
+              icon: Package,
+              content: `${product.packagingDetails} ${product.storageInstructions}`,
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            const isOpen = openSection === item.id;
+            return (
+              <div key={item.id}>
+                <button
+                  type="button"
+                  onClick={() => setOpenSection(isOpen ? null : item.id)}
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 sm:py-4 text-left hover:bg-cream/50 transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-7 h-7 rounded-full bg-mustard-soft text-mustard-dark flex items-center justify-center shrink-0">
+                      <Icon className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="font-serif text-base sm:text-lg font-bold text-forest">
+                      {item.title}
+                    </span>
+                  </span>
+                  <ChevronDown
+                    className={`w-4 h-4 text-muted shrink-0 transition-transform duration-200 ${
+                      isOpen ? "rotate-180 text-forest" : ""
+                    }`}
+                  />
+                </button>
+                {isOpen && (
+                  <div className="px-4 sm:px-6 pb-4 pt-0.5 text-sm text-muted leading-relaxed animate-fade-in">
+                    {item.content}
                   </div>
-                );
-              })}
-            </div>
-          </div>
+                )}
+              </div>
+            );
+          })}
         </div>
-      </div>
 
-      {/* Sticky Mobile Bottom WhatsApp Order Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-border px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
-        <div className="flex items-center justify-between gap-3 max-w-lg mx-auto">
-          <div className="min-w-0">
-            <p className="text-[11px] font-medium text-muted truncate">
-              {product.name} ({selectedSize.label})
-            </p>
-            <p className="text-lg font-bold text-forest leading-tight">
-              ₹{selectedSize.price}
-            </p>
+        {/* Compact FAQs */}
+        <div className="lg:col-span-5 rounded-2xl bg-white border border-border p-4 sm:p-6 shadow-xs">
+          <div className="flex items-center gap-2.5 mb-3">
+            <span className="w-7 h-7 rounded-full bg-leaf-soft text-forest flex items-center justify-center shrink-0">
+              <HelpCircle className="w-3.5 h-3.5" />
+            </span>
+            <h2 className="font-serif text-base sm:text-lg font-bold text-forest">
+              Frequently Asked Questions
+            </h2>
           </div>
-          <WhatsAppButton
-            message={waMessage}
-            label="Order on WhatsApp"
-            location="product_sticky_mobile_bar"
-            productName={product.name}
-            size={selectedSize.label}
-            variant="primary"
-            className="shrink-0 py-2.5 px-5 text-sm"
-          />
+          <div className="divide-y divide-border/80">
+            {product.faqs.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={faq.question} className="py-3 first:pt-1 last:pb-1">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? null : idx)}
+                    className="w-full flex items-center justify-between gap-3 text-left text-sm font-semibold text-charcoal hover:text-forest cursor-pointer"
+                  >
+                    <span>{faq.question}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 shrink-0 transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <p className="mt-1.5 text-xs sm:text-sm text-muted leading-relaxed animate-fade-in">
+                      {faq.answer}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>

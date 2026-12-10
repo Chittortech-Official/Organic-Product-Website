@@ -5,15 +5,16 @@
   --color-cream-dark: #f2ebe0;
   --color-forest: #1b4332;
   --color-forest-deep: #122e22;
-  --color-leaf: #40916c;
+  --color-leaf: #2d6a4f;
   --color-leaf-soft: #e6f0ea;
-  --color-mustard: #c89320;
+  --color-mustard: #d49b27;
+  --color-mustard-dark: #8c620b;
   --color-mustard-soft: #f7eed6;
   --color-charcoal: #1c2620;
-  --color-muted: #526058;
+  --color-muted: #4c5951;
   --color-border: #e3dcd0;
-  --color-whatsapp: #1f8a4c;
-  --color-whatsapp-hover: #176f3c;
+  --color-whatsapp: #1b7f44;
+  --color-whatsapp-hover: #156636;
 
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
@@ -27,7 +28,25 @@ body {
   background-color: #faf7f2;
   color: #1c2620;
   font-family: var(--font-sans);
+  font-size: 1rem; /* 16px minimum on mobile */
+  line-height: 1.6;
   overflow-x: hidden;
+}
+
+/* Fluid Typography Scale */
+.text-fluid-hero {
+  font-size: clamp(1.85rem, 4.2vw, 3.35rem);
+  line-height: 1.14;
+}
+
+.text-fluid-h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  line-height: 1.2;
+}
+
+.text-fluid-h3 {
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.35;
 }
 
 /* Hide scrollbars for horizontal mobile swipe strips */
@@ -39,11 +58,11 @@ body {
   scrollbar-width: none;
 }
 
-/* Smooth entrance & micro-interaction animations */
+/* Motion-safe animations only */
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -71,11 +90,8 @@ body {
   }
 }
 
-@keyframes slowZoom {
+@keyframes kenBurnsZoom {
   0% {
-    transform: scale(1);
-  }
-  50% {
     transform: scale(1.05);
   }
   100% {
@@ -86,31 +102,33 @@ body {
 @keyframes whatsappPulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(31, 138, 76, 0.45);
+    box-shadow: 0 0 0 0 rgba(27, 127, 68, 0.45);
   }
   50% {
-    box-shadow: 0 0 0 10px rgba(31, 138, 76, 0);
+    box-shadow: 0 0 0 10px rgba(27, 127, 68, 0);
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-up {
+    animation: fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 
-.animate-fade-in {
-  animation: fadeIn 0.45s ease-out both;
-}
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out both;
+  }
 
-.animate-slide-down {
-  animation: slideDown 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
+  .animate-slide-down {
+    animation: slideDown 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
 
-.animate-slow-zoom {
-  animation: slowZoom 18s ease-in-out infinite;
-}
+  .animate-ken-burns {
+    animation: kenBurnsZoom 8s ease-out forwards;
+  }
 
-.animate-wa-pulse {
-  animation: whatsappPulse 2.4s infinite;
+  .animate-wa-pulse {
+    animation: whatsappPulse 2.6s infinite;
+  }
 }
 
 /* Subtle custom scrollbar */
@@ -128,5 +146,5 @@ body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #40916c;
+  background: #2d6a4f;
 }

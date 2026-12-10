@@ -22,7 +22,7 @@ export const categories: Category[] = [
     image: "/images/products/traditional-mango-pickle.jpg",
     imageAlt: "Homemade Indian Pickles in glass jars",
     showOnHomepage: true,
-    seoTitle: "Homemade Indian Pickles | Aangan Naturals",
+    seoTitle: "Homemade Indian Pickles | Rajasthan Organics",
     metaDescription:
       "Explore homemade Indian pickles, including amla, mango, lemon, chilli and mixed vegetable varieties. Enquire and order directly on WhatsApp.",
     h1: "Explore Our Homemade Pickles Collection",
@@ -37,7 +37,7 @@ export const categories: Category[] = [
     image: "/images/products/homemade-amla-pickle.jpg",
     imageAlt: "Homemade Amla Pickle and Amla Products",
     showOnHomepage: true,
-    seoTitle: "Amla Products & Homemade Amla Pickle | Aangan Naturals",
+    seoTitle: "Amla Products & Homemade Amla Pickle | Rajasthan Organics",
     metaDescription:
       "Explore our collection of amla-based traditional food products including Homemade Amla Pickle. Check sizes and order on WhatsApp.",
     h1: "Explore Our Amla Products Collection",
@@ -52,7 +52,7 @@ export const categories: Category[] = [
     image: "/images/products/traditional-mango-pickle.jpg",
     imageAlt: "Traditional Homemade Mango Pickle jar",
     showOnHomepage: true,
-    seoTitle: "Homemade Mango Pickle | Aangan Naturals",
+    seoTitle: "Homemade Mango Pickle | Rajasthan Organics",
     metaDescription:
       "Discover traditional homemade mango pickle prepared with classic Indian spices. View available jar sizes and enquire on WhatsApp.",
     h1: "Traditional Homemade Mango Pickles",
@@ -67,7 +67,7 @@ export const categories: Category[] = [
     image: "/images/products/lemon-pickle.jpg",
     imageAlt: "Homemade Lemon Pickle jar",
     showOnHomepage: false,
-    seoTitle: "Homemade Lemon Pickle | Aangan Naturals",
+    seoTitle: "Homemade Lemon Pickle | Rajasthan Organics",
     metaDescription:
       "Explore our homemade lemon pickle prepared in small batches. View sizes, prices and order directly on WhatsApp.",
     h1: "Homemade Lemon Pickles",
@@ -82,7 +82,7 @@ export const categories: Category[] = [
     image: "/images/products/homemade-turmeric-pickle.jpg",
     imageAlt: "Homemade Turmeric Pickle jar",
     showOnHomepage: false,
-    seoTitle: "Homemade Turmeric Pickle | Aangan Naturals",
+    seoTitle: "Homemade Turmeric Pickle | Rajasthan Organics",
     metaDescription:
       "Discover homemade raw turmeric pickle crafted with traditional Indian spices. Check jar sizes and enquire on WhatsApp.",
     h1: "Homemade Turmeric Pickles",
@@ -97,7 +97,7 @@ export const categories: Category[] = [
     image: "/images/products/green-chilli-pickle.jpg",
     imageAlt: "Homemade Green Chilli Pickle jar",
     showOnHomepage: false,
-    seoTitle: "Homemade Green Chilli Pickle | Aangan Naturals",
+    seoTitle: "Homemade Green Chilli Pickle | Rajasthan Organics",
     metaDescription:
       "Explore homemade green chilli pickle prepared with traditional spices. View available sizes and order on WhatsApp.",
     h1: "Homemade Green Chilli Pickles",
@@ -112,7 +112,7 @@ export const categories: Category[] = [
     image: "/images/products/mixed-vegetable-pickle.jpg",
     imageAlt: "Homemade Mixed Vegetable Pickle jar",
     showOnHomepage: false,
-    seoTitle: "Mixed Vegetable Pickle | Aangan Naturals",
+    seoTitle: "Mixed Vegetable Pickle | Rajasthan Organics",
     metaDescription:
       "Discover homemade mixed vegetable pickle with traditional Indian spices. View available sizes and enquire on WhatsApp.",
     h1: "Homemade Mixed Vegetable Pickles",
@@ -127,9 +127,9 @@ export const categories: Category[] = [
     image: "/images/products/homemade-turmeric-powder.jpg",
     imageAlt: "Traditional Homemade Indian Spices and Masalas",
     showOnHomepage: false,
-    seoTitle: "Homemade Indian Spices & Masalas | Aangan Naturals",
+    seoTitle: "Homemade Indian Spices & Masalas | Rajasthan Organics",
     metaDescription:
-      "Discover traditional Indian spices, turmeric powder, red chilli powder and other homemade spice products at Aangan Naturals.",
+      "Discover traditional Indian spices, turmeric powder, red chilli powder and other homemade spice products at Rajasthan Organics.",
     h1: "Traditional Homemade Spices & Masalas",
     primaryKeyword: "Homemade Spices",
   },
@@ -142,7 +142,7 @@ export const categories: Category[] = [
     image: "/images/products/homemade-red-chilli-powder.jpg",
     imageAlt: "Traditional Indian Spices",
     showOnHomepage: true,
-    seoTitle: "Traditional Indian Spices | Aangan Naturals",
+    seoTitle: "Traditional Indian Spices | Rajasthan Organics",
     metaDescription:
       "Explore homemade turmeric powder, red chilli powder and traditional Indian spices. Enquire and order directly via WhatsApp.",
     h1: "Traditional Indian Spices",
@@ -157,9 +157,9 @@ export const categories: Category[] = [
     image: "/images/products/traditional-spice-mix.jpg",
     imageAlt: "Homemade Indian Masalas and Spice Mix",
     showOnHomepage: true,
-    seoTitle: "Homemade Indian Masalas | Aangan Naturals",
+    seoTitle: "Homemade Indian Masalas | Rajasthan Organics",
     metaDescription:
-      "Discover traditional homemade Indian masalas and spice mixes at Aangan Naturals. Check pack sizes and order on WhatsApp.",
+      "Discover traditional homemade Indian masalas and spice mixes at Rajasthan Organics. Check pack sizes and order on WhatsApp.",
     h1: "Traditional Homemade Masalas",
     primaryKeyword: "Homemade Masala",
   },
@@ -172,9 +172,9 @@ export const categories: Category[] = [
     image: "/images/editorial/homemade-collection.jpg",
     imageAlt: "Natural Food Products Collection",
     showOnHomepage: true,
-    seoTitle: "Natural Food Products | Aangan Naturals",
+    seoTitle: "Natural Food Products | Rajasthan Organics",
     metaDescription:
-      "Explore natural food products, homemade pickles and traditional spices at Aangan Naturals. Enquire on WhatsApp.",
+      "Explore natural food products, homemade pickles and traditional spices at Rajasthan Organics. Enquire on WhatsApp.",
     h1: "Natural Food Products",
     primaryKeyword: "Natural Food Products",
   },
@@ -187,7 +187,7 @@ export const categories: Category[] = [
     image: "/images/products/homemade-amla-pickle.jpg",
     imageAlt: "Traditional Homemade Food Products",
     showOnHomepage: true,
-    seoTitle: "Traditional Homemade Products | Aangan Naturals",
+    seoTitle: "Traditional Homemade Products | Rajasthan Organics",
     metaDescription:
       "Discover traditional homemade food products inspired by classic Indian kitchens. View our range and order on WhatsApp.",
     h1: "Traditional Homemade Food Products",
@@ -200,11 +200,11 @@ export const categories: Category[] = [
     introContent:
       "Browse our curated collections—bringing together bestselling pickles, amla specialities, and traditional spices for your kitchen or gifting.",
     image: "/images/products/traditional-spice-mix.jpg",
-    imageAlt: "Special Collections by Aangan Naturals",
+    imageAlt: "Special Collections by Rajasthan Organics",
     showOnHomepage: true,
-    seoTitle: "Special Collections | Aangan Naturals",
+    seoTitle: "Special Collections | Rajasthan Organics",
     metaDescription:
-      "Explore curated pickle, spice and amla collections from Aangan Naturals. Enquire on WhatsApp for assortment details.",
+      "Explore curated pickle, spice and amla collections from Rajasthan Organics. Enquire on WhatsApp for assortment details.",
     h1: "Special Collections",
     primaryKeyword: "Homemade Spice Collection",
   },

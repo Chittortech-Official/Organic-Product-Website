@@ -106,7 +106,7 @@ export const products: Product[] = [
     whatsappCustomMessage:
       "Hello, I am interested in Homemade Amla Pickle. Please share its price, available sizes and ordering details.",
     seo: {
-      title: "Homemade Amla Pickle | Aangan Naturals",
+      title: "Homemade Amla Pickle | Rajasthan Organics",
       metaDescription:
         "Explore our traditional homemade amla pickle. Check available sizes (250g, 500g, 1kg), product information and ordering details via WhatsApp.",
       primaryKeyword: "Homemade Amla Pickle",
@@ -172,7 +172,7 @@ export const products: Product[] = [
     whatsappCustomMessage:
       "Hello, I am interested in your Homemade Mango Pickle. Please share the price and available sizes.",
     seo: {
-      title: "Traditional Mango Pickle | Aangan Naturals",
+      title: "Traditional Mango Pickle | Rajasthan Organics",
       metaDescription:
         "Explore Traditional Mango Pickle prepared with classic Indian spices. Check jar sizes, prices and order directly on WhatsApp.",
       primaryKeyword: "Homemade Mango Pickle",
@@ -226,7 +226,7 @@ export const products: Product[] = [
       },
     ],
     seo: {
-      title: "Homemade Turmeric Pickle | Aangan Naturals",
+      title: "Homemade Turmeric Pickle | Rajasthan Organics",
       metaDescription:
         "Discover Homemade Turmeric Pickle prepared from fresh raw turmeric and traditional spices. Check sizes and enquire on WhatsApp.",
       primaryKeyword: "Turmeric Pickle",
@@ -281,7 +281,7 @@ export const products: Product[] = [
       },
     ],
     seo: {
-      title: "Homemade Lemon Pickle | Aangan Naturals",
+      title: "Homemade Lemon Pickle | Rajasthan Organics",
       metaDescription:
         "Explore Homemade Lemon Pickle prepared in small batches. View sizes, pricing and order on WhatsApp.",
       primaryKeyword: "Homemade Lemon Pickle",
@@ -333,7 +333,7 @@ export const products: Product[] = [
       },
     ],
     seo: {
-      title: "Homemade Green Chilli Pickle | Aangan Naturals",
+      title: "Homemade Green Chilli Pickle | Rajasthan Organics",
       metaDescription:
         "Explore Homemade Green Chilli Pickle with traditional mustard and fennel spices. Check sizes and order on WhatsApp.",
       primaryKeyword: "Green Chilli Pickle",
@@ -386,7 +386,7 @@ export const products: Product[] = [
       },
     ],
     seo: {
-      title: "Mixed Vegetable Pickle | Aangan Naturals",
+      title: "Mixed Vegetable Pickle | Rajasthan Organics",
       metaDescription:
         "Explore Homemade Mixed Vegetable Pickle prepared with seasonal vegetables and traditional spices. Order directly on WhatsApp.",
       primaryKeyword: "Mixed Vegetable Pickle",
@@ -441,7 +441,7 @@ export const products: Product[] = [
     whatsappCustomMessage:
       "Hello, I would like to know more about your Homemade Turmeric Powder. Please share the price and product details.",
     seo: {
-      title: "Homemade Turmeric Powder | Aangan Naturals",
+      title: "Homemade Turmeric Powder | Rajasthan Organics",
       metaDescription:
         "Discover Homemade Turmeric Powder (Haldi) for everyday Indian cooking. Check pack sizes and enquire on WhatsApp.",
       primaryKeyword: "Homemade Turmeric Powder",
@@ -492,7 +492,7 @@ export const products: Product[] = [
       },
     ],
     seo: {
-      title: "Homemade Red Chilli Powder | Aangan Naturals",
+      title: "Homemade Red Chilli Powder | Rajasthan Organics",
       metaDescription:
         "Explore Homemade Red Chilli Powder prepared for everyday Indian kitchens. Check pack sizes and order via WhatsApp.",
       primaryKeyword: "Red Chilli Powder",
@@ -547,7 +547,7 @@ export const products: Product[] = [
       },
     ],
     seo: {
-      title: "Traditional Spice Mix | Aangan Naturals",
+      title: "Traditional Spice Mix | Rajasthan Organics",
       metaDescription:
         "Discover Traditional Spice Mix (Homemade Masala) prepared in small batches. View sizes and order directly on WhatsApp.",
       primaryKeyword: "Traditional Indian Masala",
@@ -609,9 +609,9 @@ export const products: Product[] = [
     whatsappCustomMessage:
       "Hello, I am interested in Moringa Powder. Please share the available pack sizes, price and ordering details.",
     seo: {
-      title: "Moringa Powder | Aangan Naturals",
+      title: "Moringa Powder | Rajasthan Organics",
       metaDescription:
-        "Explore Moringa Powder prepared in small batches at Aangan Naturals. Check available sizes (100g, 250g, 500g) and order directly via WhatsApp.",
+        "Explore Moringa Powder prepared in small batches at Rajasthan Organics. Check available sizes (100g, 250g, 500g) and order directly via WhatsApp.",
       primaryKeyword: "Moringa Powder",
       secondaryKeywords: [
         "Homemade Moringa Powder",

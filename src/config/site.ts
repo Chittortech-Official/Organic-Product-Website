@@ -13,32 +13,30 @@ export interface VerifiedReview {
 }
 
 export const siteConfig = {
-  // Replace with final brand name, tagline, and domain when ready
-  brandName: "Aangan Naturals",
+  brandName: "Rajasthan Organics",
   brandSubtext: "Homemade & Traditional Foods",
   tagline: "Bringing the Taste of Tradition to Your Home.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://aangannaturals.com",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://rajasthanorganics.com",
 
   // Central WhatsApp Configuration (replace with actual business number)
   // Format: international country code + number, NO '+' sign, NO spaces or dashes.
   whatsapp: {
-    number: "919876543210",
-    displayNumber: "+91 98765 43210",
+    number: "917597901057",
+    displayNumber: "+91 7597901057",
     defaultMessage:
-      "Hello, I am visiting Aangan Naturals and would like to know more about your homemade products.",
+      "Hello, I am visiting Rajasthan Organics and would like to know more about your homemade products.",
   },
 
-  // Business Contact Details (replace with confirmed details later)
+  // Business Contact Details
   contact: {
-    phoneDisplay: "+91 98765 43210",
-    email: "hello@aangannaturals.com",
-    // Keep address & hours empty/null until confirmed, or update here when ready
+    phoneDisplay: "+91 7597901057",
+    email: "hello@rajasthanorganics.com",
     address: "",
     operatingHours: "Mon – Sat, 9:30 AM – 6:30 PM IST",
     deliveryAreas: "Pan-India shipping enquiries via WhatsApp",
   },
 
-  // Social Media Links (replace '#' with actual profile URLs when live)
+  // Social Media Links
   social: {
     instagram: "https://instagram.com",
     facebook: "https://facebook.com",
@@ -69,15 +67,11 @@ export const siteConfig = {
     },
   ] as AnnouncementItem[],
 
-  // Verified Customer Reviews:
-  // Add genuine customer testimonials here when provided.
-  // Kept empty intentionally — no fabricated reviews or ratings.
+  // Verified Customer Reviews (kept empty intentionally until genuine testimonials are provided)
   verifiedReviews: [] as VerifiedReview[],
 
-  // Analytics / Search Console placeholders (set via environment variables)
   analytics: {
     gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "",
     googleSiteVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
   },
 } as const;
-

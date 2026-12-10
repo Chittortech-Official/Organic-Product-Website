@@ -9,7 +9,7 @@ interface WhatsAppButtonProps {
   location: string;
   productName?: string;
   size?: string;
-  variant?: "primary" | "outline" | "compact" | "header" | "dark";
+  variant?: "primary" | "outline" | "outlineLight" | "compact" | "header" | "dark";
   className?: string;
   fullWidth?: boolean;
 }
@@ -26,16 +26,21 @@ export function WhatsAppButton({
 }: WhatsAppButtonProps) {
   const href = buildWhatsAppUrl(message);
 
-  const variantClasses: Record<NonNullable<WhatsAppButtonProps["variant"]>, string> = {
+  const variantClasses: Record<
+    NonNullable<WhatsAppButtonProps["variant"]>,
+    string
+  > = {
     primary:
-      "bg-whatsapp hover:bg-whatsapp-hover text-white shadow-sm hover:shadow transition-all",
-    dark: "bg-forest hover:bg-forest-deep text-white shadow-sm hover:shadow transition-all",
+      "bg-whatsapp hover:bg-whatsapp-hover text-white shadow-sm hover:shadow transition-colors duration-200",
+    dark: "bg-forest hover:bg-forest-deep text-white shadow-sm hover:shadow transition-colors duration-200",
     outline:
-      "border border-whatsapp text-whatsapp hover:bg-whatsapp hover:text-white transition-all",
+      "border-2 border-whatsapp text-whatsapp hover:bg-whatsapp hover:text-white transition-colors duration-200",
+    outlineLight:
+      "border-2 border-white/80 bg-forest-deep/40 text-white hover:bg-white hover:text-forest-deep transition-colors duration-200",
     compact:
-      "bg-whatsapp hover:bg-whatsapp-hover text-white text-xs sm:text-sm py-2 px-3 transition-all",
+      "bg-whatsapp hover:bg-whatsapp-hover text-white text-xs sm:text-sm py-2 px-3 transition-colors duration-200",
     header:
-      "bg-forest hover:bg-forest-deep text-white text-sm py-2 px-3.5 transition-all",
+      "bg-forest hover:bg-forest-deep text-white text-sm py-2.5 px-4 transition-colors duration-200",
   };
 
   return (
@@ -44,8 +49,8 @@ export function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackWhatsAppClick({ location, productName, size })}
-      className={`inline-flex items-center justify-center gap-2 rounded-full font-medium cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/50 ${
-        variant === "compact" ? "" : "px-5 py-2.5 text-sm"
+      className={`inline-flex items-center justify-center gap-2 rounded-full font-medium cursor-pointer active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard ${
+        variant === "compact" ? "" : "px-5 py-2.5 text-sm min-h-[44px]"
       } ${variantClasses[variant]} ${fullWidth ? "w-full" : ""} ${className}`}
     >
       <WhatsAppIcon className="w-4 h-4 shrink-0" />
@@ -53,4 +58,3 @@ export function WhatsAppButton({
     </a>
   );
 }
-

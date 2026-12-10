@@ -20,7 +20,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "different-types-of-traditional-indian-pickles",
     title: "Different Types of Traditional Indian Pickles",
-    seoTitle: "Different Types of Traditional Indian Pickles | Aangan Naturals",
+    seoTitle: "Different Types of Traditional Indian Pickles | Rajasthan Organics",
     metaDescription:
       "Explore popular varieties of traditional Indian homemade pickles—from raw mango and amla to lemon, green chilli, and mixed vegetable achar.",
     publishedAt: "2026-11-15",
@@ -55,7 +55,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-store-homemade-pickles-properly",
     title: "How to Store Homemade Pickles Properly",
-    seoTitle: "How to Store Homemade Pickles Properly | Aangan Naturals",
+    seoTitle: "How to Store Homemade Pickles Properly | Rajasthan Organics",
     metaDescription:
       "Practical kitchen tips to store homemade Indian pickles so they stay fresh, aromatic, and flavourful for longer.",
     publishedAt: "2026-11-22",
@@ -89,7 +89,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "guide-to-amla-based-food-products",
     title: "A Guide to Amla-Based Traditional Food Products",
-    seoTitle: "A Guide to Amla-Based Traditional Food Products | Aangan Naturals",
+    seoTitle: "A Guide to Amla-Based Traditional Food Products | Rajasthan Organics",
     metaDescription:
       "Learn about traditional Indian gooseberry (amla) food preparations, including homemade amla pickle, and how to enjoy them in everyday meals.",
     publishedAt: "2026-11-28",
@@ -113,7 +113,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "how-to-choose-and-store-indian-spices",
     title: "How to Choose and Store Indian Spices",
-    seoTitle: "How to Choose and Store Indian Spices | Aangan Naturals",
+    seoTitle: "How to Choose and Store Indian Spices | Rajasthan Organics",
     metaDescription:
       "Practical tips on selecting aromatic turmeric powder, red chilli powder, and spice mixes and storing them to retain freshness.",
     publishedAt: "2026-12-03",

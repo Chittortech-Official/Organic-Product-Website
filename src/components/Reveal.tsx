@@ -20,6 +20,15 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
 
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
+      setVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -29,7 +38,7 @@ export function Reveal({
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
 
     observer.observe(el);
@@ -40,12 +49,13 @@ export function Reveal({
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out will-change-transform ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
+      className={`motion-safe:transition-all motion-safe:duration-700 motion-safe:ease-out will-change-transform ${
+        visible
+          ? "opacity-100 translate-y-0"
+          : "motion-safe:opacity-0 motion-safe:translate-y-6 opacity-100 translate-y-0"
       } ${className}`}
     >
       {children}
     </div>
   );
 }
-

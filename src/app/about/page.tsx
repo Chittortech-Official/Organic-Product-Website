@@ -10,7 +10,7 @@ import { getBreadcrumbSchema } from "@/lib/seo";
 export const metadata: Metadata = {
   title: `About Us — Homemade Food Brand | ${siteConfig.brandName}`,
   description:
-    "Learn about Aangan Naturals, our approach to traditional Indian homemade pickles, spices, and natural food products, and our commitment to quality.",
+    "Learn about Rajasthan Organics, our approach to traditional Indian homemade pickles, spices, and natural food products, and our commitment to quality.",
   alternates: {
     canonical: "/about",
   },
