@@ -30,31 +30,29 @@ async function ShopContent({
   return (
     <>
       {/* Header */}
-      <div className="max-w-3xl mb-8">
-        <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
+      <div className="max-w-2xl mb-5">
+        <p className="text-[11px] font-semibold uppercase tracking-widest text-leaf mb-1">
           {siteConfig.brandName} Collection
         </p>
-        <h1 className="font-serif text-3xl sm:text-4xl font-bold text-forest mb-3">
+        <h1 className="font-serif text-2xl sm:text-4xl font-bold text-forest mb-1.5">
           {query
-            ? `Search Results for "${query}"`
+            ? `Results for "${query}"`
             : filter === "bestsellers"
-            ? "Bestselling Homemade Products"
+            ? "Bestselling Products"
             : filter === "offers"
-            ? "Featured Picks & Special Offers"
-            : "Explore All Homemade Products"}
+            ? "Featured Picks"
+            : "Shop All Products"}
         </h1>
-        <p className="text-base text-muted leading-relaxed">
-          Explore our complete range of homemade pickles, amla specialities,
-          and traditional Indian spices. Select any product to view sizes and
-          order directly on WhatsApp.
+        <p className="text-sm sm:text-base text-muted">
+          100% Organic homemade pickles, amla murabba &amp; moringa powder.
         </p>
       </div>
 
-      {/* Category Quick Pills */}
-      <div className="flex flex-wrap gap-2 mb-8">
+      {/* Category Quick Pills (single-row horizontal swipe on mobile) */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 mb-5">
         <Link
           href="/shop"
-          className={`rounded-full px-4 py-1.5 text-xs font-medium border transition-colors ${
+          className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium border transition-colors ${
             category === "all-products" && filter === "all"
               ? "bg-forest text-white border-forest"
               : "bg-white text-charcoal border-border hover:border-forest"
@@ -62,15 +60,27 @@ async function ShopContent({
         >
           All Products
         </Link>
-        {categories.slice(0, 8).map((cat) => (
-          <Link
-            key={cat.slug}
-            href={`/category/${cat.slug}`}
-            className="rounded-full px-4 py-1.5 text-xs font-medium bg-white text-charcoal border border-border hover:border-forest hover:text-forest transition-colors"
-          >
-            {cat.name}
-          </Link>
-        ))}
+        {categories
+          .filter((cat) =>
+            [
+              "homemade-pickles",
+              "amla-products",
+              "mango-pickles",
+              "turmeric-pickles",
+              "lemon-pickles",
+              "green-chilli-pickles",
+              "natural-food-products",
+            ].includes(cat.slug)
+          )
+          .map((cat) => (
+            <Link
+              key={cat.slug}
+              href={`/category/${cat.slug}`}
+              className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium bg-white text-charcoal border border-border hover:border-forest hover:text-forest transition-colors"
+            >
+              {cat.name}
+            </Link>
+          ))}
       </div>
 
       <ProductCatalog

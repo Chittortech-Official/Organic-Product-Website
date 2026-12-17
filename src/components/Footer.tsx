@@ -5,12 +5,17 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export function Footer() {
   const waHref = buildWhatsAppUrl(siteConfig.whatsapp.defaultMessage);
+  const hasSocial = Boolean(
+    siteConfig.social.instagram ||
+      siteConfig.social.facebook ||
+      siteConfig.social.youtube
+  );
 
   return (
     <footer className="bg-forest-deep text-cream/90 border-t border-forest">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-24 sm:py-12">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7 text-center lg:text-left">
-          {/* Column 1: Brand (centered on mobile, left-aligned on desktop) */}
+          {/* Column 1: Brand */}
           <div className="col-span-2 lg:col-span-1 pb-5 border-b border-white/15 lg:border-b-0 lg:pb-0 flex flex-col items-center lg:items-start">
             <Link
               href="/"
@@ -27,6 +32,11 @@ export function Footer() {
               {siteConfig.tagline} Homemade pickles, traditional Indian spices,
               and natural food products.
             </p>
+            {siteConfig.fssaiNumber && (
+              <p className="mt-2.5 text-xs font-medium text-mustard-soft">
+                FSSAI Reg. No.: {siteConfig.fssaiNumber}
+              </p>
+            )}
           </div>
 
           {/* Column 2: Shop Links */}
@@ -61,10 +71,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/category/spices-and-masalas"
+                  href="/product/amla-murabba"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Spices &amp; Masalas
+                  Amla Murabba
                 </Link>
               </li>
               <li>
@@ -105,15 +115,7 @@ export function Footer() {
                   href="/shipping-information"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Shipping Info
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/return-policy"
-                  className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
-                >
-                  Return Policy
+                  Shipping &amp; Return Policy
                 </Link>
               </li>
               <li>
@@ -138,7 +140,7 @@ export function Footer() {
           {/* Column 4: Contact & Social */}
           <div className="col-span-2 lg:col-span-1 pt-5 border-t border-white/15 lg:border-t-0 lg:pt-0 flex flex-col items-center lg:items-start">
             <h3 className="font-serif text-base font-semibold text-white mb-2">
-              Contact &amp; Social
+              Contact{hasSocial ? " & Social" : ""}
             </h3>
             <ul className="space-y-0.5 text-xs sm:text-sm text-cream/85 mb-3">
               <li>
@@ -163,44 +165,52 @@ export function Footer() {
               </li>
             </ul>
 
-            <div className="flex items-center justify-center lg:justify-start gap-2.5 pt-1">
-              <a
-                href={siteConfig.social.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Rajasthan Organics on Instagram"
-                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-cream/25 text-cream hover:bg-mustard hover:text-forest-deep hover:border-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-4 h-4">
-                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                </svg>
-              </a>
-              <a
-                href={siteConfig.social.facebook}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Follow Rajasthan Organics on Facebook"
-                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-cream/25 text-cream hover:bg-mustard hover:text-forest-deep hover:border-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-4 h-4">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a>
-              <a
-                href={siteConfig.social.youtube}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Subscribe to Rajasthan Organics on YouTube"
-                className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-cream/25 text-cream hover:bg-mustard hover:text-forest-deep hover:border-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-4 h-4">
-                  <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-                  <path d="m10 15 5-3-5-3v6Z" />
-                </svg>
-              </a>
-            </div>
+            {hasSocial && (
+              <div className="flex items-center justify-center lg:justify-start gap-2.5 pt-1">
+                {siteConfig.social.instagram && (
+                  <a
+                    href={siteConfig.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Rajasthan Organics on Instagram"
+                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-cream/25 text-cream hover:bg-mustard hover:text-forest-deep hover:border-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-4 h-4">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                  </a>
+                )}
+                {siteConfig.social.facebook && (
+                  <a
+                    href={siteConfig.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Follow Rajasthan Organics on Facebook"
+                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-cream/25 text-cream hover:bg-mustard hover:text-forest-deep hover:border-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-4 h-4">
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                    </svg>
+                  </a>
+                )}
+                {siteConfig.social.youtube && (
+                  <a
+                    href={siteConfig.social.youtube}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Subscribe to Rajasthan Organics on YouTube"
+                    className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-full border border-cream/25 text-cream hover:bg-mustard hover:text-forest-deep hover:border-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="w-4 h-4">
+                      <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                      <path d="m10 15 5-3-5-3v6Z" />
+                    </svg>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         </div>
 

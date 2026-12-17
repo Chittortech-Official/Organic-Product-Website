@@ -27,21 +27,11 @@ export interface NavGroup {
 
 export const PICKLE_SUBLINKS = [
   { label: "All Homemade Pickles", href: "/category/homemade-pickles" },
-  { label: "Mango Pickles", href: "/category/mango-pickles" },
-  { label: "Amla Pickles", href: "/category/amla-products" },
-  { label: "Lemon Pickles", href: "/category/lemon-pickles" },
-  { label: "Turmeric Pickles", href: "/category/turmeric-pickles" },
-  { label: "Green Chilli Pickles", href: "/category/green-chilli-pickles" },
-  { label: "Mixed Vegetable Pickles", href: "/category/mixed-vegetable-pickles" },
-];
-
-export const SPICE_SUBLINKS = [
-  { label: "All Spices & Masalas", href: "/category/spices-and-masalas" },
-  { label: "Traditional Spices", href: "/category/traditional-spices" },
-  { label: "Homemade Masalas", href: "/category/masalas" },
-  { label: "Homemade Turmeric Powder", href: "/product/homemade-turmeric-powder" },
-  { label: "Homemade Red Chilli Powder", href: "/product/homemade-red-chilli-powder" },
-  { label: "Traditional Spice Mix", href: "/product/traditional-spice-mix" },
+  { label: "Amla Pickle", href: "/product/homemade-amla-pickle" },
+  { label: "Raw Mango Pickle", href: "/product/traditional-mango-pickle" },
+  { label: "Turmeric Pickle", href: "/product/homemade-turmeric-pickle" },
+  { label: "Lemon Pickle", href: "/product/lemon-pickle" },
+  { label: "Mirchi Pickle", href: "/product/green-chilli-pickle" },
 ];
 
 export const desktopNavItems: NavItem[] = [
@@ -54,19 +44,9 @@ export const desktopNavItems: NavItem[] = [
     children: PICKLE_SUBLINKS,
   },
   { label: "Amla Products", href: "/category/amla-products", icon: "leaf" },
-  {
-    label: "Spices & Masalas",
-    href: "/category/spices-and-masalas",
-    icon: "flame",
-    children: SPICE_SUBLINKS,
-  },
-  {
-    label: "Traditional Products",
-    href: "/category/traditional-homemade-products",
-    icon: "sparkles",
-  },
+  { label: "Amla Murabba", href: "/product/amla-murabba", icon: "sparkles" },
+  { label: "Moringa Powder", href: "/product/moringa-powder", icon: "leaf" },
   { label: "Bestsellers", href: "/shop?filter=bestsellers", icon: "award" },
-  { label: "Offers", href: "/shop?filter=offers", icon: "tag" },
   { label: "About Us", href: "/about", icon: "info" },
   { label: "Contact Us", href: "/contact", icon: "phone" },
 ];
@@ -83,19 +63,9 @@ export const mobileNavGroups: NavGroup[] = [
         children: PICKLE_SUBLINKS,
       },
       { label: "Amla Products", href: "/category/amla-products", icon: "leaf" },
-      {
-        label: "Spices & Masalas",
-        href: "/category/spices-and-masalas",
-        icon: "flame",
-        children: SPICE_SUBLINKS,
-      },
-      {
-        label: "Traditional Products",
-        href: "/category/traditional-homemade-products",
-        icon: "sparkles",
-      },
+      { label: "Amla Murabba", href: "/product/amla-murabba", icon: "sparkles" },
+      { label: "Moringa Powder", href: "/product/moringa-powder", icon: "leaf" },
       { label: "Bestsellers", href: "/shop?filter=bestsellers", icon: "award" },
-      { label: "Offers", href: "/shop?filter=offers", icon: "tag" },
     ],
   },
   {
@@ -110,8 +80,11 @@ export const mobileNavGroups: NavGroup[] = [
     heading: "Help",
     items: [
       { label: "Contact Us", href: "/contact", icon: "phone" },
-      { label: "Shipping Information", href: "/shipping-information", icon: "truck" },
-      { label: "Return Policy", href: "/return-policy", icon: "refresh" },
+      {
+        label: "Shipping & Return Policy",
+        href: "/shipping-information",
+        icon: "truck",
+      },
     ],
   },
 ];

@@ -71,7 +71,7 @@ export function ContactForm() {
             type="tel"
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
-            placeholder="+91 98765 43210"
+            placeholder="+91 75979 01057"
             className="w-full rounded-xl border border-border bg-cream/40 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-forest"
           />
         </div>
@@ -106,7 +106,7 @@ export function ContactForm() {
           rows={4}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us which pickles or spices you would like to enquire about..."
+          placeholder="Tell us which pickles, amla murabba, or moringa powder packs you would like to enquire about..."
           className="w-full rounded-xl border border-border bg-cream/40 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-forest"
         />
       </div>

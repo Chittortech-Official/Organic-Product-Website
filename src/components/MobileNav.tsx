@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown, Leaf, Phone, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { mobileNavGroups } from "@/config/navigation";
+import { trackCallClick } from "@/lib/whatsapp";
 import { NavLink } from "./NavLink";
 import { WhatsAppButton } from "./WhatsAppButton";
 
@@ -207,6 +208,7 @@ export function MobileNav({ open, onClose, toggleButtonRef }: MobileNavProps) {
         <div className="p-4 border-t border-border bg-cream/60 space-y-2.5">
           <a
             href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
+            onClick={() => trackCallClick("mobile_drawer")}
             className="flex items-center justify-center gap-2 min-h-[44px] rounded-full border border-border bg-white text-sm font-medium text-charcoal hover:text-forest transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
           >
             <Phone className="w-4 h-4 text-leaf" />

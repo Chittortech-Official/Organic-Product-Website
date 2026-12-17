@@ -85,12 +85,12 @@ const SPECIAL_COLLECTIONS = [
     alt: "Pickle Collection by Rajasthan Organics",
   },
   {
-    title: "Traditional Spice Collection",
+    title: "Amla Murabba",
     description:
-      "Everyday golden turmeric powder, crimson red chilli powder, and aromatic spice blends.",
-    href: "/category/spices-and-masalas",
-    image: "/images/products/homemade-turmeric-powder.jpg",
-    alt: "Traditional Spice Collection by Rajasthan Organics",
+      "Traditional whole Indian gooseberry murabba slow-cooked in small batches.",
+    href: "/product/amla-murabba",
+    image: "/images/products/amla-murabba.jpg",
+    alt: "Amla Murabba by Rajasthan Organics",
   },
   {
     title: "Amla Collection",

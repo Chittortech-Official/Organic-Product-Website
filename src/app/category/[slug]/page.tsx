@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { siteConfig } from "@/config/site";
 import { categories, getCategoryBySlug } from "@/data/categories";
 import { getProductsByCategory } from "@/data/products";
 import { ProductCatalog } from "@/components/ProductCatalog";
@@ -21,6 +22,9 @@ export async function generateMetadata({
   const category = getCategoryBySlug(slug);
   if (!category) return {};
 
+  const canonicalUrl = `${siteConfig.siteUrl}/category/${category.slug}`;
+  const ogImage = `${siteConfig.siteUrl}${category.image}`;
+
   return {
     title: category.seoTitle,
     description: category.metaDescription,
@@ -28,9 +32,17 @@ export async function generateMetadata({
       canonical: `/category/${category.slug}`,
     },
     openGraph: {
+      type: "website",
+      url: canonicalUrl,
       title: category.seoTitle,
       description: category.metaDescription,
-      images: [category.image],
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: category.seoTitle,
+      description: category.metaDescription,
+      images: [ogImage],
     },
   };
 }

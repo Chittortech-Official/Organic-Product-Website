@@ -16,9 +16,10 @@ export const siteConfig = {
   brandName: "Rajasthan Organics",
   brandSubtext: "Homemade & Traditional Foods",
   tagline: "Bringing the Taste of Tradition to Your Home.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://rajasthanorganics.com",
+  siteUrl:
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.rajasthanorganics.in",
 
-  // Central WhatsApp Configuration (replace with actual business number)
+  // Central WhatsApp Configuration
   // Format: international country code + number, NO '+' sign, NO spaces or dashes.
   whatsapp: {
     number: "917597901057",
@@ -30,24 +31,27 @@ export const siteConfig = {
   // Business Contact Details
   contact: {
     phoneDisplay: "+91 7597901057",
-    email: "hello@rajasthanorganics.com",
-    address: "",
+    email: "lavsharma.cor@gmail.com",
+    address: "Chittorgarh, Rajasthan, India",
     operatingHours: "Mon – Sat, 9:30 AM – 6:30 PM IST",
     deliveryAreas: "Pan-India shipping enquiries via WhatsApp",
   },
 
-  // Social Media Links
+  // Compliance (add your FSSAI Registration / License number when available)
+  fssaiNumber: "",
+
+  // Social Media Links (leave empty until real profile URLs are provided)
   social: {
-    instagram: "https://instagram.com",
-    facebook: "https://facebook.com",
-    youtube: "https://youtube.com",
+    instagram: "",
+    facebook: "",
+    youtube: "",
   },
 
   // Editable Top Announcement Bar Messages
   announcements: [
     {
       id: "traditional",
-      text: "Traditional Homemade Products — Prepared with Care",
+      text: "100% Organic Homemade Pickles, Amla Murabba & Moringa Powder",
       href: "/shop",
     },
     {
@@ -57,8 +61,8 @@ export const siteConfig = {
     },
     {
       id: "natural",
-      text: "Explore Natural Food Products & Traditional Spices",
-      href: "/category/spices-and-masalas",
+      text: "Explore Amla Murabba & Pure Moringa Leaf Powder",
+      href: "/product/moringa-powder",
     },
     {
       id: "whatsapp",

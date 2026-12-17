@@ -52,12 +52,12 @@ export function getBreadcrumbSchema(
 }
 
 export function getProductSchema(product: Product) {
-  const prices = product.sizes.map((s) => s.price);
-  const lowPrice = Math.min(...prices);
-  const highPrice = Math.max(...prices);
+  const prices = product.sizes
+    .map((s) => s.price)
+    .filter((p): p is number => typeof p === "number");
   const inStock = product.availability === "In Stock";
 
-  return {
+  const baseSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
@@ -68,12 +68,20 @@ export function getProductSchema(product: Product) {
       name: siteConfig.brandName,
     },
     category: product.primaryCategoryName,
+  };
+
+  if (prices.length === 0) {
+    return baseSchema;
+  }
+
+  return {
+    ...baseSchema,
     offers: {
       "@type": "AggregateOffer",
       priceCurrency: "INR",
-      lowPrice: lowPrice,
-      highPrice: highPrice,
-      offerCount: product.sizes.length,
+      lowPrice: Math.min(...prices),
+      highPrice: Math.max(...prices),
+      offerCount: prices.length,
       availability: inStock
         ? "https://schema.org/InStock"
         : "https://schema.org/LimitedAvailability",

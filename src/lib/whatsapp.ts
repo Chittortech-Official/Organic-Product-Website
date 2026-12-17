@@ -35,6 +35,10 @@ export function buildProductWhatsAppMessage(params: {
   return `Hello, I am interested in ${productName}. Please share its price, available sizes and ordering details.`;
 }
 
+export function buildBulkWhatsAppMessage(productName: string): string {
+  return `Hello, I am interested in bulk / larger packaging (above 2kg) for ${productName}. Please share bulk pricing and availability details.`;
+}
+
 /**
  * Optional analytics hook for tracking WhatsApp enquiry clicks (GA4 / GTM).
  */
@@ -65,6 +69,32 @@ export function trackWhatsAppClick(context: {
       location: context.location,
       product_name: context.productName,
       size: context.size,
+    });
+  }
+}
+
+/**
+ * Tracks phone call link clicks as leads in GA4 / GTM.
+ */
+export function trackCallClick(location: string): void {
+  if (typeof window === "undefined") return;
+  const win = window as unknown as {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: Record<string, unknown>[];
+  };
+
+  if (typeof win.gtag === "function") {
+    win.gtag("event", "phone_call_click", {
+      event_category: "Contact",
+      event_label: location,
+      location,
+    });
+  }
+
+  if (Array.isArray(win.dataLayer)) {
+    win.dataLayer.push({
+      event: "phone_call_click",
+      location,
     });
   }
 }

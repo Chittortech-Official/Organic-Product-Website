@@ -140,7 +140,10 @@ export function SearchBar({
                       {product.name}
                     </p>
                     <p className="text-xs text-muted truncate">
-                      {product.primaryCategoryName} · From ₹{getLowestPrice(product)}
+                      {product.primaryCategoryName} ·{" "}
+                      {getLowestPrice(product) !== null
+                        ? `From ₹${getLowestPrice(product)}`
+                        : "Price on WhatsApp"}
                     </p>
                   </div>
                 </Link>

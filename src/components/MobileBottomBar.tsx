@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Phone, ShoppingBag } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, trackCallClick, trackWhatsAppClick } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function MobileBottomBar() {
@@ -47,6 +47,7 @@ export function MobileBottomBar() {
         {/* 3. Call Us */}
         <a
           href={telHref}
+          onClick={() => trackCallClick("mobile_bottom_bar")}
           className="flex flex-col items-center justify-center gap-0.5 min-h-[46px] rounded-xl text-[11px] font-semibold text-charcoal hover:bg-cream transition-colors"
         >
           <Phone className="w-4.5 h-4.5 text-forest" />

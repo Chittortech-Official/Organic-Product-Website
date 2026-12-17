@@ -15,13 +15,18 @@ import {
   Utensils,
 } from "lucide-react";
 import { Product } from "@/data/products";
-import { buildProductWhatsAppMessage } from "@/lib/whatsapp";
+import {
+  buildBulkWhatsAppMessage,
+  buildProductWhatsAppMessage,
+} from "@/lib/whatsapp";
 import { CREAM_BLUR_DATA_URL } from "@/lib/image-utils";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 export function ProductDetailView({ product }: { product: Product }) {
   const [selectedSizeIndex, setSelectedSizeIndex] = useState(0);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [policyAccepted, setPolicyAccepted] = useState(false);
+  const [policyError, setPolicyError] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>("overview");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
@@ -33,14 +38,15 @@ export function ProductDetailView({ product }: { product: Product }) {
     selectedSize: selectedSize.label,
     selectedPrice: selectedSize.price,
   });
+  const bulkWaMessage = buildBulkWhatsAppMessage(product.name);
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-10 sm:space-y-14">
       {/* Top 2-Column Product Showcase */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
         {/* Left: Product Gallery */}
-        <div className="lg:col-span-6 space-y-4">
-          <div className="relative aspect-square w-full rounded-3xl overflow-hidden bg-white border border-border shadow-xs">
+        <div className="lg:col-span-6 space-y-3">
+          <div className="relative aspect-square w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-border shadow-xs">
             <Image
               src={activeImage.src}
               alt={`${product.name} — Rajasthan Organics`}
@@ -51,21 +57,30 @@ export function ProductDetailView({ product }: { product: Product }) {
               blurDataURL={CREAM_BLUR_DATA_URL}
               className="object-cover object-center"
             />
-            {(product.isBestseller || product.offerLabel) && (
-              <span className="absolute top-4 left-4 rounded-full bg-forest text-white text-xs font-medium px-3 py-1.5 shadow-xs">
-                {product.offerLabel || "Bestseller"}
-              </span>
+            {(product.isOrganic || product.isBestseller || product.offerLabel) && (
+              <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex flex-wrap gap-1.5 sm:gap-2">
+                {product.isOrganic && (
+                  <span className="rounded-full bg-leaf text-white text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 sm:py-1.5 shadow-xs">
+                    100% Organic
+                  </span>
+                )}
+                {(product.isBestseller || product.offerLabel) && (
+                  <span className="rounded-full bg-forest text-white text-[11px] sm:text-xs font-medium px-2.5 sm:px-3 py-1 sm:py-1.5 shadow-xs">
+                    {product.offerLabel || "Bestseller"}
+                  </span>
+                )}
+              </div>
             )}
           </div>
 
           {product.images.length > 1 && (
-            <div className="flex items-center gap-3 overflow-x-auto pb-1">
+            <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
               {product.images.map((img, idx) => (
                 <button
                   key={img.src}
                   type="button"
                   onClick={() => setSelectedImageIndex(idx)}
-                  className={`relative w-20 h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
+                  className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
                     idx === selectedImageIndex
                       ? "border-forest ring-2 ring-forest/20"
                       : "border-border hover:border-forest/50"
@@ -84,9 +99,9 @@ export function ProductDetailView({ product }: { product: Product }) {
           )}
         </div>
 
-        {/* Right: Product Info & WhatsApp Ordering */}
-        <div className="lg:col-span-6">
-          <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-leaf">
+        {/* Right: Product Info & Unified Order Card */}
+        <div className="lg:col-span-6 text-center lg:text-left">
+          <div className="mb-1.5 flex items-center justify-center lg:justify-start gap-2 text-[11px] font-semibold uppercase tracking-wider text-leaf">
             <Link
               href={`/category/${product.categorySlugs[0]}`}
               className="hover:underline"
@@ -97,82 +112,167 @@ export function ProductDetailView({ product }: { product: Product }) {
             <span>{product.productType}</span>
           </div>
 
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-forest mb-3">
+          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-forest leading-tight mb-2">
             {product.name}
           </h1>
 
-          <p className="text-base text-muted leading-relaxed mb-5">
+          <p className="text-sm sm:text-base text-muted leading-relaxed mb-4 max-w-md mx-auto lg:mx-0">
             {product.shortDescription}
           </p>
 
-          {/* Price & Availability */}
-          <div className="flex items-baseline gap-4 pb-5 mb-6 border-b border-border">
-            <span className="text-3xl font-bold text-forest">
-              ₹{selectedSize.price}
-            </span>
-            <span className="text-sm text-muted">
-              for {selectedSize.label}
-            </span>
-            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-leaf-soft text-forest text-xs font-semibold px-3 py-1">
-              <Check className="w-3.5 h-3.5" />
-              {product.availability}
-            </span>
-          </div>
-
-          {/* Size Selector */}
-          <div className="mb-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-charcoal mb-3">
-              Select Weight / Size
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {product.sizes.map((size, idx) => {
-                const isSelected = idx === selectedSizeIndex;
-                return (
-                  <button
-                    key={size.label}
-                    type="button"
-                    onClick={() => setSelectedSizeIndex(idx)}
-                    className={`rounded-xl border px-4 py-2.5 text-left transition-all cursor-pointer ${
-                      isSelected
-                        ? "border-forest bg-forest text-white shadow-xs"
-                        : "border-border bg-white text-charcoal hover:border-forest"
-                    }`}
-                  >
-                    <span className="block text-sm font-semibold">
-                      {size.label}
+          {/* Unified Price, Packaging, Order & Bulk Card */}
+          <div className="rounded-2xl bg-white border border-border p-4 sm:p-5 mb-4 shadow-xs space-y-4">
+            {/* Price & Availability Row */}
+            <div className="pb-3.5 border-b border-border/80 text-center lg:text-left">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 items-center">
+                <div className="flex items-baseline justify-center lg:justify-start gap-2">
+                  {typeof selectedSize.price === "number" ? (
+                    <>
+                      <span className="text-2xl sm:text-3xl font-bold text-forest">
+                        ₹{selectedSize.price.toLocaleString("en-IN")}
+                      </span>
+                      <span className="text-xs sm:text-sm font-medium text-muted">
+                        / {selectedSize.label}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-lg sm:text-xl font-bold text-forest">
+                      Price on WhatsApp ({selectedSize.label})
                     </span>
-                    <span
-                      className={`block text-xs ${
-                        isSelected ? "text-cream/85" : "text-muted"
+                  )}
+                </div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-leaf-soft text-forest text-[11px] font-semibold px-2.5 py-1 shrink-0">
+                  <Check className="w-3 h-3" />
+                  {product.availability}
+                </span>
+              </div>
+              <p className="text-[11px] text-muted mt-1.5">
+                + Delivery charges extra (confirmed by pin code on WhatsApp)
+              </p>
+            </div>
+
+            {/* Size Selector */}
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted mb-2">
+                Select Packaging Size
+              </p>
+              <div className="grid grid-cols-3 gap-2">
+                {product.sizes.map((size, idx) => {
+                  const isSelected = idx === selectedSizeIndex;
+                  return (
+                    <button
+                      key={size.label}
+                      type="button"
+                      onClick={() => setSelectedSizeIndex(idx)}
+                      className={`rounded-xl border px-2.5 py-2 text-center transition-all cursor-pointer ${
+                        isSelected
+                          ? "border-forest bg-forest text-white shadow-xs ring-2 ring-forest/15"
+                          : "border-border bg-cream/40 text-charcoal hover:border-forest"
                       }`}
                     >
-                      ₹{size.price}
-                    </span>
-                  </button>
-                );
-              })}
+                      <span className="block text-sm font-bold leading-tight">
+                        {size.label}
+                      </span>
+                      <span
+                        className={`block text-[11px] mt-0.5 ${
+                          isSelected ? "text-mustard-soft" : "text-muted"
+                        }`}
+                      >
+                        {typeof size.price === "number"
+                          ? `₹${size.price.toLocaleString("en-IN")}`
+                          : "Enquire"}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
 
-          {/* Primary WhatsApp CTA */}
-          <div className="rounded-2xl bg-white border border-border p-5 mb-6 shadow-xs">
-            <WhatsAppButton
-              message={waMessage}
-              label={`Order on WhatsApp (${selectedSize.label})`}
-              location="product_detail"
-              productName={product.name}
-              size={selectedSize.label}
-              variant="primary"
-              fullWidth
-              className="py-3.5 text-base"
-            />
-            <p className="text-xs text-muted text-center mt-3">
-              Clicking above opens WhatsApp with a pre-filled enquiry for{" "}
-              <span className="font-medium text-charcoal">
-                {product.name} ({selectedSize.label})
-              </span>
-              .
-            </p>
+            {/* Policy Summary & Acknowledgement Checkbox before Order */}
+            <div
+              className={`rounded-xl border p-3 text-left transition-colors ${
+                policyError && !policyAccepted
+                  ? "border-red-400 bg-red-50/70"
+                  : "border-border/80 bg-cream/60"
+              }`}
+            >
+              <p className="text-[11px] text-muted leading-relaxed mb-2">
+                <strong className="text-charcoal">Order Note:</strong> Delivery
+                charges are extra. Food items are generally non-returnable after
+                delivery; approved genuine damage/defect claims may be eligible
+                for up to 50% product refund (subject to Indian consumer laws).
+              </p>
+              <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                <input
+                  type="checkbox"
+                  checked={policyAccepted}
+                  onChange={(e) => {
+                    setPolicyAccepted(e.target.checked);
+                    if (e.target.checked) setPolicyError(false);
+                  }}
+                  className="mt-0.5 w-4 h-4 rounded border-border text-forest focus:ring-forest accent-forest shrink-0 cursor-pointer"
+                />
+                <span className="text-xs text-charcoal leading-snug">
+                  I agree to the{" "}
+                  <Link
+                    href="/shipping-information"
+                    target="_blank"
+                    className="font-semibold text-forest underline hover:text-leaf"
+                  >
+                    Shipping, Return &amp; Refund Policy
+                  </Link>
+                  .
+                </span>
+              </label>
+              {policyError && !policyAccepted && (
+                <p className="text-[11px] font-medium text-red-700 mt-1.5">
+                  Please tick the policy acknowledgement box above to proceed.
+                </p>
+              )}
+            </div>
+
+            {/* Primary WhatsApp CTA */}
+            {policyAccepted ? (
+              <WhatsAppButton
+                message={waMessage}
+                label={`Order on WhatsApp (${selectedSize.label})`}
+                location="product_detail"
+                productName={product.name}
+                size={selectedSize.label}
+                variant="primary"
+                fullWidth
+                className="py-3 text-sm sm:text-base font-semibold"
+              />
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPolicyError(true)}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp/85 hover:bg-whatsapp text-white font-semibold text-sm sm:text-base py-3 px-5 min-h-[44px] shadow-sm transition-colors cursor-pointer"
+              >
+                <span>Order on WhatsApp ({selectedSize.label})</span>
+              </button>
+            )}
+
+            {/* Compact Bulk (>2kg) Strip inside same card */}
+            {product.bulkAvailable && (
+              <div className="pt-3 border-t border-border/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <p className="text-xs text-muted">
+                  <span className="font-semibold text-forest">
+                    Above 2kg / Bulk?
+                  </span>{" "}
+                  Larger packs available on request.
+                </p>
+                <WhatsAppButton
+                  message={bulkWaMessage}
+                  label="Contact Us on WhatsApp for Pricing"
+                  location="product_detail_bulk"
+                  productName={product.name}
+                  size="Bulk (>2kg)"
+                  variant="outline"
+                  className="w-full sm:w-auto text-xs py-2 px-3.5 min-h-[38px]"
+                />
+              </div>
+            )}
           </div>
 
           {/* Highlights (3-column side-by-side even on mobile) */}
@@ -232,6 +332,13 @@ export function ProductDetailView({ product }: { product: Product }) {
               title: "Packaging & Storage",
               icon: Package,
               content: `${product.packagingDetails} ${product.storageInstructions}`,
+            },
+            {
+              id: "shipping",
+              title: "Shelf Life & Shipping",
+              icon: ShieldCheck,
+              content:
+                "Best-before and batch details are printed on every pack. Delivery charges are extra (calculated by pin code and weight) and confirmed directly on WhatsApp.",
             },
           ].map((item) => {
             const Icon = item.icon;

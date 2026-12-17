@@ -28,7 +28,25 @@ export function ProductCard({
 
   return (
     <article className="group flex flex-col rounded-2xl bg-white border border-border/80 overflow-hidden shadow-xs md:hover:-translate-y-1 md:hover:shadow-lg active:scale-[0.98] motion-safe:transition-all motion-safe:duration-200">
-      {/* Product Image */}
+      {/* Clean Text Tag Bar Above Image */}
+      <div className="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-1.5 min-h-[28px] bg-white">
+        {product.isOrganic ? (
+          <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-leaf">
+            100% Organic
+          </span>
+        ) : (
+          <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted">
+            {product.productType}
+          </span>
+        )}
+        {(product.isBestseller || product.offerLabel) && (
+          <span className="text-[10px] sm:text-[11px] font-semibold text-mustard-dark">
+            ★ {product.offerLabel || "Bestseller"}
+          </span>
+        )}
+      </div>
+
+      {/* Product Image (clean, unobstructed) */}
       <Link
         href={`/product/${product.slug}`}
         className="relative aspect-square w-full overflow-hidden bg-cream block focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
@@ -54,17 +72,11 @@ export function ProductCard({
             </span>
           </div>
         )}
-
-        {(product.isBestseller || product.offerLabel) && (
-          <span className="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 rounded-full bg-forest/95 text-white text-[10px] sm:text-[11px] font-medium tracking-wide px-2.5 py-1 shadow-xs">
-            {product.offerLabel || "Bestseller"}
-          </span>
-        )}
       </Link>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col p-3 sm:p-5">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-leaf mb-1 truncate">
+      <div className="flex flex-1 flex-col p-3 sm:p-4.5">
+        <span className="hidden sm:block text-[11px] font-semibold uppercase tracking-wider text-leaf mb-1 truncate">
           {product.primaryCategoryName}
         </span>
 
@@ -72,28 +84,33 @@ export function ProductCard({
           href={`/product/${product.slug}`}
           className="group-hover:text-forest focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-sm"
         >
-          <h3 className="font-serif text-[15px] sm:text-lg font-semibold text-charcoal leading-snug mb-1 line-clamp-2 transition-colors duration-200">
+          <h3 className="font-serif text-[14px] sm:text-lg font-semibold text-charcoal leading-snug mb-1 line-clamp-2 transition-colors duration-200">
             {product.name}
           </h3>
         </Link>
 
-        <p className="text-xs sm:text-sm text-muted line-clamp-1 mb-3">
+        <p className="hidden sm:line-clamp-1 text-xs sm:text-sm text-muted mb-2.5">
           {product.shortDescription}
         </p>
 
         {/* Price & Sizes */}
-        <div className="mt-auto pt-2.5 border-t border-border/60">
-          <div className="flex items-baseline justify-between gap-1 mb-0.5">
-            <span className="text-base font-bold text-forest">
-              From ₹{lowestPrice}
-            </span>
-            <span className="text-[11px] text-muted font-medium">
+        <div className="mt-auto pt-2 sm:pt-2.5 border-t border-border/60">
+          <div className="flex items-center justify-between gap-1.5 mb-1">
+            {lowestPrice !== null ? (
+              <span className="text-[15px] sm:text-base font-bold text-forest whitespace-nowrap">
+                From ₹{lowestPrice}
+              </span>
+            ) : (
+              <span className="text-xs sm:text-sm font-semibold text-forest whitespace-nowrap">
+                Enquire Price
+              </span>
+            )}
+            <span className="hidden sm:inline text-[11px] text-muted font-medium whitespace-nowrap">
               {product.availability}
             </span>
           </div>
-          <p className="text-[11px] text-muted mb-3 truncate">
-            Sizes:{" "}
-            <span className="text-charcoal font-medium">{weightOptions}</span>
+          <p className="text-[11px] text-muted mb-2.5 sm:mb-3 truncate">
+            {weightOptions}
           </p>
 
           {/* Actions: Sleek single-row Order on WhatsApp + compact Info ("i") button */}

@@ -72,14 +72,20 @@ export function ProductCatalog({
 
     // Price range (based on starting price)
     if (priceRange === "under-200") {
-      list = list.filter((p) => getLowestPrice(p) < 200);
+      list = list.filter((p) => {
+        const min = getLowestPrice(p);
+        return min !== null && min < 200;
+      });
     } else if (priceRange === "200-350") {
       list = list.filter((p) => {
         const min = getLowestPrice(p);
-        return min >= 200 && min <= 350;
+        return min !== null && min >= 200 && min <= 350;
       });
     } else if (priceRange === "above-350") {
-      list = list.filter((p) => getLowestPrice(p) > 350);
+      list = list.filter((p) => {
+        const min = getLowestPrice(p);
+        return min !== null && min > 350;
+      });
     }
 
     // Sorting
@@ -88,9 +94,15 @@ export function ProductCatalog({
     } else if (sortBy === "new") {
       list.sort((a, b) => Number(b.isNewArrival) - Number(a.isNewArrival));
     } else if (sortBy === "price-asc") {
-      list.sort((a, b) => getLowestPrice(a) - getLowestPrice(b));
+      list.sort(
+        (a, b) =>
+          (getLowestPrice(a) ?? Number.MAX_SAFE_INTEGER) -
+          (getLowestPrice(b) ?? Number.MAX_SAFE_INTEGER)
+      );
     } else if (sortBy === "price-desc") {
-      list.sort((a, b) => getLowestPrice(b) - getLowestPrice(a));
+      list.sort(
+        (a, b) => (getLowestPrice(b) ?? -1) - (getLowestPrice(a) ?? -1)
+      );
     }
 
     return list;
@@ -126,26 +138,22 @@ export function ProductCatalog({
 
   return (
     <div>
-      {/* Top Toolbar: Filter Toggle, Search Input, Result Count, Sort */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-border">
-        <div className="flex flex-wrap items-center gap-3">
+      {/* Compact Single-Row Toolbar: Filter + Sort + Count */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 pb-4 mb-5 border-b border-border">
+        <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((prev) => !prev)}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-2 text-sm font-medium text-charcoal hover:border-forest transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3.5 py-1.5 text-xs sm:text-sm font-medium text-charcoal hover:border-forest transition-colors cursor-pointer min-h-[38px]"
           >
-            <SlidersHorizontal className="w-4 h-4 text-forest" />
-            <span>{mobileFiltersOpen ? "Hide Filters" : "Filter Products"}</span>
+            <SlidersHorizontal className="w-3.5 h-3.5 text-forest" />
+            <span>{mobileFiltersOpen ? "Hide Filters" : "Filter"}</span>
           </button>
 
-          <input
-            type="search"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter by name..."
-            aria-label="Filter products by name"
-            className="rounded-full border border-border bg-white px-4 py-2 text-sm text-charcoal placeholder:text-muted focus:outline-none focus:border-forest w-52 sm:w-64"
-          />
+          <span className="text-xs text-muted">
+            <strong className="text-charcoal">{filteredProducts.length}</strong>{" "}
+            {filteredProducts.length === 1 ? "item" : "items"}
+          </span>
 
           {hasActiveFilters && (
             <button
@@ -154,36 +162,26 @@ export function ProductCatalog({
               className="inline-flex items-center gap-1 text-xs font-semibold text-leaf hover:text-forest cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
-              <span>Clear Filters</span>
+              <span>Clear</span>
             </button>
           )}
         </div>
 
-        <div className="flex items-center justify-between md:justify-end gap-4">
-          <p className="text-sm text-muted">
-            Showing{" "}
-            <span className="font-semibold text-charcoal">
-              {filteredProducts.length}
-            </span>{" "}
-            {filteredProducts.length === 1 ? "product" : "products"}
-          </p>
-
-          <div className="flex items-center gap-2">
-            <label htmlFor="sort-select" className="text-xs font-medium text-muted">
-              Sort:
-            </label>
-            <select
-              id="sort-select"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="rounded-full border border-border bg-white px-3.5 py-2 text-sm text-charcoal focus:outline-none focus:border-forest cursor-pointer"
-            >
-              <option value="featured">Featured Products</option>
-              <option value="new">New Arrivals</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-            </select>
-          </div>
+        <div className="flex items-center gap-1.5">
+          <label htmlFor="sort-select" className="text-xs font-medium text-muted hidden sm:inline">
+            Sort:
+          </label>
+          <select
+            id="sort-select"
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value as SortOption)}
+            className="rounded-full border border-border bg-white px-3 py-1.5 text-xs sm:text-sm text-charcoal focus:outline-none focus:border-forest cursor-pointer min-h-[38px]"
+          >
+            <option value="featured">Featured</option>
+            <option value="new">New Arrivals</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
         </div>
       </div>
 
@@ -249,8 +247,7 @@ export function ProductCatalog({
             >
               <option value="all">All Types</option>
               <option value="Pickle">Pickles</option>
-              <option value="Spice">Spices</option>
-              <option value="Masala">Masalas</option>
+              <option value="Murabba">Murabba</option>
               <option value="Natural Powder">Natural Powders</option>
             </select>
           </div>

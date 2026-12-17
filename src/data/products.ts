@@ -1,6 +1,6 @@
 export interface ProductSize {
   label: string;
-  price: number;
+  price?: number;
   inStock: boolean;
 }
 
@@ -17,7 +17,9 @@ export interface Product {
   overview: string;
   categorySlugs: string[];
   primaryCategoryName: string;
-  productType: "Pickle" | "Spice" | "Masala" | "Natural Powder";
+  productType: "Pickle" | "Spice" | "Masala" | "Natural Powder" | "Murabba";
+  isOrganic?: boolean;
+  bulkAvailable?: boolean;
   sizes: ProductSize[];
   images: {
     src: string;
@@ -48,29 +50,30 @@ export const products: Product[] = [
   {
     id: "prod-amla-pickle",
     slug: "homemade-amla-pickle",
-    name: "Homemade Amla Pickle",
+    name: "Amla Pickle",
     shortDescription:
-      "Traditional Indian gooseberry pickle prepared with balanced spices for everyday meals.",
+      "100% Organic homemade Indian gooseberry pickle prepared with balanced spices.",
     overview:
-      "Our Homemade Amla Pickle is prepared in small batches using whole Indian gooseberries and classic pantry spices. Designed for everyday pairing with rotis, parathas, and dal-chawal, it brings a familiar tangy and mildly spiced profile to your dining table.",
+      "Our 100% Organic Amla Pickle is prepared in small batches using whole Indian gooseberries and classic pantry spices. Available in 500g, 1kg, and 2kg packs, with larger quantities available on request.",
     categorySlugs: [
       "homemade-pickles",
       "amla-products",
       "natural-food-products",
-      "traditional-homemade-products",
       "special-collections",
     ],
     primaryCategoryName: "Amla Products",
     productType: "Pickle",
+    isOrganic: true,
+    bulkAvailable: true,
     sizes: [
-      { label: "250g", price: 199, inStock: true },
-      { label: "500g", price: 369, inStock: true },
-      { label: "1kg", price: 689, inStock: true },
+      { label: "500g", price: 200, inStock: true },
+      { label: "1kg", price: 400, inStock: true },
+      { label: "2kg", price: 800, inStock: true },
     ],
     images: [
       {
         src: "/images/products/homemade-amla-pickle.jpg",
-        alt: "Homemade Amla Pickle in a clear glass jar",
+        alt: "100% Organic Amla Pickle in a clear glass jar — Rajasthan Organics",
         label: "Main Product View",
       },
       {
@@ -84,18 +87,18 @@ export const products: Product[] = [
     isFeatured: true,
     isNewArrival: false,
     ingredientsNote:
-      "Prepared with Indian gooseberry (amla), traditional whole spices, and edible oil. Exact batch ingredient list is printed on the product label and shared on WhatsApp upon enquiry.",
+      "100% Organic Indian gooseberry (amla), traditional whole spices, and edible oil. Exact batch ingredient list is printed on the product label.",
     preparationInfo:
       "Prepared in small batches following traditional home-style pickling methods with attention to cleanliness and flavour balance.",
     packagingDetails:
-      "Packed in food-grade sealed jars to help retain freshness and prevent leakage during transit.",
+      "Available in 500g, 1kg, and 2kg food-grade sealed jars/packs. Larger bulk packets above 2kg are available on request.",
     storageInstructions:
       "Store in a cool, dry place away from direct sunlight. Always use a clean, dry spoon when serving.",
     faqs: [
       {
-        question: "What sizes are available for Homemade Amla Pickle?",
+        question: "What packaging sizes and prices are available for Amla Pickle?",
         answer:
-          "It is available in 250g, 500g, and 1kg jar options. You can select your preferred size and click Order on WhatsApp to confirm availability.",
+          "Standard sizes are 500g (₹200), 1kg (₹400), and 2kg (₹800). For larger packets above 2kg, click Contact Us on WhatsApp for Pricing.",
       },
       {
         question: "How should I store the pickle after opening?",
@@ -104,49 +107,52 @@ export const products: Product[] = [
       },
     ],
     whatsappCustomMessage:
-      "Hello, I am interested in Homemade Amla Pickle. Please share its price, available sizes and ordering details.",
+      "Hello, I am interested in 100% Organic Amla Pickle (500g / 1kg / 2kg). Please share availability and ordering details.",
     seo: {
-      title: "Homemade Amla Pickle | Rajasthan Organics",
+      title: "100% Organic Amla Pickle (आंवले का अचार) | Rajasthan Organics",
       metaDescription:
-        "Explore our traditional homemade amla pickle. Check available sizes (250g, 500g, 1kg), product information and ordering details via WhatsApp.",
-      primaryKeyword: "Homemade Amla Pickle",
+        "Order 100% Organic homemade Rajasthani amla pickle (आंवले का अचार) in 500g (₹200), 1kg (₹400) & 2kg (₹800) packs. Bulk orders on WhatsApp.",
+      primaryKeyword: "homemade amla pickle",
       secondaryKeywords: [
-        "Amla Pickle",
-        "Amla Pickle Online",
-        "Indian Gooseberry Pickle",
+        "amla achar",
+        "amla pickle online",
+        "Rajasthani amla pickle",
+        "amla pickle 1kg price",
+        "आंवले का अचार",
       ],
     },
   },
   {
     id: "prod-mango-pickle",
     slug: "traditional-mango-pickle",
-    name: "Traditional Mango Pickle",
+    name: "Raw Mango Pickle (Kairi Pickle)",
     shortDescription:
-      "Classic raw mango achar coated in aromatic spices and traditional oil.",
+      "100% Organic raw mango achar coated in traditional spices and oil.",
     overview:
-      "A timeless staple of Indian households, our Traditional Mango Pickle brings together firm raw mango pieces with a rich, aromatic spice blend. Carefully prepared to deliver a balanced tangy and savoury taste alongside daily meals.",
+      "A timeless staple of Indian households, our 100% Organic Raw Mango Pickle (Kairi Pickle) brings together firm raw mango pieces with a rich, aromatic spice blend. Available in 500g (₹200), 1kg (₹400), and 2kg (₹780) packs, with larger bulk quantities on request.",
     categorySlugs: [
       "homemade-pickles",
       "mango-pickles",
-      "traditional-homemade-products",
       "special-collections",
     ],
     primaryCategoryName: "Mango Pickles",
     productType: "Pickle",
+    isOrganic: true,
+    bulkAvailable: true,
     sizes: [
-      { label: "250g", price: 189, inStock: true },
-      { label: "500g", price: 349, inStock: true },
-      { label: "1kg", price: 649, inStock: true },
+      { label: "500g", price: 200, inStock: true },
+      { label: "1kg", price: 400, inStock: true },
+      { label: "2kg", price: 780, inStock: true },
     ],
     images: [
       {
         src: "/images/products/traditional-mango-pickle.jpg",
-        alt: "Traditional Mango Pickle in glass jar with raw mango",
+        alt: "100% Organic Raw Mango Pickle (Kairi Pickle) in glass jar — Rajasthan Organics",
         label: "Main Product View",
       },
       {
-        src: "/images/editorial/homemade-collection.jpg",
-        alt: "Traditional Mango Pickle in homemade collection",
+        src: "/images/editorial/homemade-collection.png".replace(".png", ".jpg"),
+        alt: "Raw Mango Pickle in homemade collection",
         label: "Collection View",
       },
     ],
@@ -155,54 +161,62 @@ export const products: Product[] = [
     isFeatured: true,
     isNewArrival: false,
     ingredientsNote:
-      "Prepared with raw mango pieces, traditional pickling spices, and edible oil. Full ingredient details are provided on the pack.",
+      "100% Organic raw mango (kairi) pieces, traditional pickling spices, and edible oil. Full ingredient details are provided on the pack.",
     preparationInfo:
       "Prepared using traditional sun-cured and small-batch home methods for authentic taste and texture.",
     packagingDetails:
-      "Supplied in securely sealed, food-safe jars suitable for home pantries and gifting.",
+      "Standard 500g, 1kg, and 2kg sealed food-grade packs. Larger quantities above 2kg are available on request.",
     storageInstructions:
       "Keep in a cool, dry place. Use a clean, dry spoon every time to maintain freshness.",
     faqs: [
       {
-        question: "How do I order Traditional Mango Pickle?",
+        question: "What are the sizes and prices for Raw Mango Pickle?",
         answer:
-          "Select your desired weight (250g, 500g, or 1kg) and click the Order on WhatsApp button to message us directly.",
+          "Raw Mango Pickle (Kairi Pickle) is available in 500g (₹200), 1kg (₹400), and 2kg (₹780). Larger bulk packs are available on WhatsApp.",
       },
     ],
     whatsappCustomMessage:
-      "Hello, I am interested in your Homemade Mango Pickle. Please share the price and available sizes.",
+      "Hello, I am interested in 100% Organic Raw Mango Pickle (Kairi Pickle) (500g / 1kg / 2kg). Please share availability and ordering details.",
     seo: {
-      title: "Traditional Mango Pickle | Rajasthan Organics",
+      title: "100% Organic Raw Mango Pickle (Kairi) | Rajasthan Organics",
       metaDescription:
-        "Explore Traditional Mango Pickle prepared with classic Indian spices. Check jar sizes, prices and order directly on WhatsApp.",
-      primaryKeyword: "Homemade Mango Pickle",
-      secondaryKeywords: ["Traditional Mango Pickle", "Mango Achar"],
+        "Order 100% Organic Raw Mango Pickle / Kairi Pickle (आम का अचार) in 500g (₹200), 1kg (₹400) & 2kg (₹780) via WhatsApp.",
+      primaryKeyword: "homemade mango pickle",
+      secondaryKeywords: [
+        "kairi pickle",
+        "mango pickle online",
+        "aam ka achar",
+        "Rajasthani mango pickle",
+        "आम का अचार",
+      ],
     },
   },
   {
     id: "prod-turmeric-pickle",
     slug: "homemade-turmeric-pickle",
-    name: "Homemade Turmeric Pickle",
+    name: "Turmeric Pickle",
     shortDescription:
-      "Earthy raw turmeric root pickle with warm, traditional Indian spices.",
+      "100% Organic raw turmeric root pickle with traditional Indian spices.",
     overview:
-      "Crafted from fresh raw turmeric roots, our Homemade Turmeric Pickle offers a distinctive golden colour and warm, peppery flavour. A popular seasonal favourite that pairs wonderfully with hot rotis and simple home meals.",
+      "Crafted from fresh raw turmeric roots, our 100% Organic Turmeric Pickle offers a distinctive golden colour and warm, earthy flavour. Available in 500g (₹200), 1kg (₹400), and 2kg (₹800) packs, with larger quantities available on request.",
     categorySlugs: [
       "homemade-pickles",
       "turmeric-pickles",
       "natural-food-products",
-      "traditional-homemade-products",
     ],
     primaryCategoryName: "Turmeric Pickles",
     productType: "Pickle",
+    isOrganic: true,
+    bulkAvailable: true,
     sizes: [
-      { label: "250g", price: 219, inStock: true },
-      { label: "500g", price: 399, inStock: true },
+      { label: "500g", price: 200, inStock: true },
+      { label: "1kg", price: 400, inStock: true },
+      { label: "2kg", price: 800, inStock: true },
     ],
     images: [
       {
         src: "/images/products/homemade-turmeric-pickle.jpg",
-        alt: "Homemade Turmeric Pickle in glass jar",
+        alt: "100% Organic Turmeric Pickle in glass jar — Rajasthan Organics",
         label: "Main Product View",
       },
     ],
@@ -211,347 +225,157 @@ export const products: Product[] = [
     isFeatured: true,
     isNewArrival: true,
     ingredientsNote:
-      "Made with fresh raw turmeric, traditional spices, and edible oil. Exact ingredient list is provided on the jar label.",
+      "100% Organic fresh raw turmeric, traditional spices, and edible oil. Exact ingredient list is provided on the jar label.",
     preparationInfo:
       "Sliced and pickled in small batches to preserve the natural texture of raw turmeric.",
     packagingDetails:
-      "Packed in airtight food-grade jars for safe delivery and convenient storage.",
+      "Standard 500g, 1kg, and 2kg airtight food-grade packs. Larger packs above 2kg available on request.",
     storageInstructions:
       "Store in a cool, dry place away from moisture. Always use a dry spoon.",
     faqs: [
       {
-        question: "Is Homemade Turmeric Pickle available year-round?",
+        question: "What pack sizes and prices are available for Turmeric Pickle?",
         answer:
-          "Availability may vary by seasonal batch. Message us on WhatsApp to check current stock.",
+          "Turmeric Pickle is ₹400/kg: 500g (₹200), 1kg (₹400), and 2kg (₹800), plus larger bulk quantities on request via WhatsApp.",
       },
     ],
+    whatsappCustomMessage:
+      "Hello, I am interested in 100% Organic Turmeric Pickle (500g / 1kg / 2kg). Please share availability and ordering details.",
     seo: {
-      title: "Homemade Turmeric Pickle | Rajasthan Organics",
+      title: "100% Organic Turmeric Pickle (कच्ची हल्दी का अचार) | Rajasthan Organics",
       metaDescription:
-        "Discover Homemade Turmeric Pickle prepared from fresh raw turmeric and traditional spices. Check sizes and enquire on WhatsApp.",
-      primaryKeyword: "Turmeric Pickle",
-      secondaryKeywords: ["Homemade Turmeric Pickle", "Haldi Pickle"],
+        "Order 100% Organic raw turmeric pickle (कच्ची हल्दी का अचार) at ₹400/kg — 500g (₹200), 1kg (₹400) & 2kg (₹800) via WhatsApp.",
+      primaryKeyword: "raw turmeric pickle",
+      secondaryKeywords: [
+        "haldi ka achar",
+        "kachi haldi achar",
+        "fresh turmeric pickle online",
+        "कच्ची हल्दी का अचार",
+      ],
     },
   },
   {
-    id: "prod-lemon-pickle",
-    slug: "lemon-pickle",
-    name: "Lemon Pickle",
+    id: "prod-amla-murabba",
+    slug: "amla-murabba",
+    name: "Amla Murabba",
     shortDescription:
-      "Zesty, tangy homemade lemon pickle with a rich traditional masala.",
+      "Traditional whole Indian gooseberry murabba prepared in small batches.",
     overview:
-      "Our Homemade Lemon Pickle delivers bright citrus tang balanced with warm, aromatic spices. Prepared with care for everyday dining, it adds instant zest to plain rice, khichdi, and parathas.",
+      "Our traditional Amla Murabba is prepared from whole, carefully selected Indian gooseberries slowly simmered for a rich, mellow sweetness. Available in 1kg (₹1,000), 2kg (₹1,800), and 5kg (₹4,500) packs, with larger bulk quantities available on request.",
     categorySlugs: [
-      "homemade-pickles",
-      "lemon-pickles",
-      "traditional-homemade-products",
+      "amla-products",
+      "natural-food-products",
+      "special-collections",
     ],
-    primaryCategoryName: "Lemon Pickles",
-    productType: "Pickle",
+    primaryCategoryName: "Amla Products",
+    productType: "Murabba",
+    isOrganic: false,
+    bulkAvailable: true,
     sizes: [
-      { label: "250g", price: 179, inStock: true },
-      { label: "500g", price: 329, inStock: true },
-      { label: "1kg", price: 619, inStock: true },
+      { label: "1kg", price: 1000, inStock: true },
+      { label: "2kg", price: 1800, inStock: true },
+      { label: "5kg", price: 4500, inStock: true },
     ],
     images: [
       {
-        src: "/images/products/lemon-pickle.jpg",
-        alt: "Homemade Lemon Pickle in glass jar",
+        src: "/images/products/amla-murabba.jpg",
+        alt: "Traditional Amla Murabba in a clear glass jar — Rajasthan Organics",
         label: "Main Product View",
       },
     ],
     availability: "In Stock",
     isBestseller: true,
-    isFeatured: false,
-    isNewArrival: false,
-    isSpecialOffer: true,
-    offerLabel: "Popular Pick",
+    isFeatured: true,
+    isNewArrival: true,
     ingredientsNote:
-      "Prepared with fresh lemons and traditional Indian spices. Detailed ingredient list is shared on the product label.",
+      "Prepared with whole Indian gooseberries (amla) and traditional sweetening base. Full batch ingredient list is printed on the pack.",
     preparationInfo:
-      "Cured slowly in small batches to develop a rich, mellow citrus flavour.",
+      "Slow-cooked in small batches so whole amla fruits remain tender and flavourful.",
     packagingDetails:
-      "Packed in sealed glass/food-grade jars designed for leak-free handling.",
+      "Available in 1kg, 2kg, and 5kg sealed food-grade jars/packs. Larger bulk packs above 5kg are available on request.",
     storageInstructions:
-      "Store in a cool, dry spot. Keep the lid tightly closed and use a dry spoon.",
+      "Keep tightly closed in a cool, dry place away from direct sunlight. Always use a clean, dry spoon.",
     faqs: [
       {
-        question: "What jar sizes are available for Lemon Pickle?",
-        answer: "Available in 250g, 500g, and 1kg sizes.",
+        question: "What are the sizes and prices for Amla Murabba?",
+        answer:
+          "Available in 1kg (₹1,000), 2kg (₹1,800), and 5kg (₹4,500). For larger bulk orders, click Contact Us on WhatsApp for Pricing.",
       },
     ],
+    whatsappCustomMessage:
+      "Hello, I am interested in Amla Murabba (1kg / 2kg / 5kg). Please share availability and ordering details.",
     seo: {
-      title: "Homemade Lemon Pickle | Rajasthan Organics",
+      title: "Traditional Amla Murabba (आंवला मुरब्बा) | Rajasthan Organics",
       metaDescription:
-        "Explore Homemade Lemon Pickle prepared in small batches. View sizes, pricing and order on WhatsApp.",
-      primaryKeyword: "Homemade Lemon Pickle",
-      secondaryKeywords: ["Lemon Pickle", "Nimbu Achar"],
+        "Order homemade Amla Murabba (आंवला मुरब्बा) in 1kg (₹1,000), 2kg (₹1,800) and 5kg (₹4,500) packs at Rajasthan Organics. Bulk enquiries on WhatsApp.",
+      primaryKeyword: "amla murabba",
+      secondaryKeywords: [
+        "homemade amla murabba",
+        "amla murabba 1kg price",
+        "आंवला मुरब्बा",
+      ],
     },
   },
   {
     id: "prod-green-chilli-pickle",
     slug: "green-chilli-pickle",
-    name: "Green Chilli Pickle",
+    name: "Mirchi Pickle",
     shortDescription:
-      "Crisp green chillies pickled with mustard, fennel, and warm spices.",
+      "100% Organic green chillies pickled with mustard, fennel, and warm spices.",
     overview:
-      "Crafted for spice lovers, our Green Chilli Pickle pairs fresh green chillies with coarse-ground mustard and fennel spices. It brings a lively, flavourful kick to any meal.",
+      "Crafted for spice lovers, our 100% Organic Mirchi Pickle pairs fresh green chillies with coarse-ground mustard and fennel spices. Available in 1kg (₹200), 2kg (₹380), and 5kg (₹900) packs, with larger quantities on request.",
     categorySlugs: [
       "homemade-pickles",
       "green-chilli-pickles",
-      "traditional-homemade-products",
     ],
     primaryCategoryName: "Green Chilli Pickles",
     productType: "Pickle",
+    isOrganic: true,
+    bulkAvailable: true,
     sizes: [
-      { label: "250g", price: 179, inStock: true },
-      { label: "500g", price: 329, inStock: true },
+      { label: "1kg", price: 200, inStock: true },
+      { label: "2kg", price: 380, inStock: true },
+      { label: "5kg", price: 900, inStock: true },
     ],
     images: [
       {
         src: "/images/products/green-chilli-pickle.jpg",
-        alt: "Homemade Green Chilli Pickle in glass jar",
+        alt: "100% Organic Mirchi Pickle in glass jar — Rajasthan Organics",
         label: "Main Product View",
       },
     ],
     availability: "In Stock",
     isBestseller: false,
-    isFeatured: false,
+    isFeatured: true,
     isNewArrival: true,
     ingredientsNote:
-      "Prepared with fresh green chillies, traditional pickling spices, and edible oil.",
+      "100% Organic green chillies, traditional pickling spices, and edible oil.",
     preparationInfo:
       "Prepared in small batches to retain crispness and balanced spice aroma.",
-    packagingDetails: "Sealed food-grade jar packaging.",
+    packagingDetails:
+      "Standard 1kg, 2kg, and 5kg sealed food-grade packs. Larger bulk packets above 5kg available on request.",
     storageInstructions:
       "Store in a cool, dry place. Always use a clean, dry spoon.",
     faqs: [
       {
-        question: "How spicy is the Green Chilli Pickle?",
+        question: "What are the sizes and prices for Mirchi Pickle?",
         answer:
-          "It has a medium-to-high spice level balanced with aromatic pickling spices. Feel free to ask us on WhatsApp before ordering.",
-      },
-    ],
-    seo: {
-      title: "Homemade Green Chilli Pickle | Rajasthan Organics",
-      metaDescription:
-        "Explore Homemade Green Chilli Pickle with traditional mustard and fennel spices. Check sizes and order on WhatsApp.",
-      primaryKeyword: "Green Chilli Pickle",
-      secondaryKeywords: ["Homemade Green Chilli Pickle", "Mirch Achar"],
-    },
-  },
-  {
-    id: "prod-mixed-veg-pickle",
-    slug: "mixed-vegetable-pickle",
-    name: "Mixed Vegetable Pickle",
-    shortDescription:
-      "Crunchy seasonal vegetables tossed in a classic homemade spice blend.",
-    overview:
-      "Our Mixed Vegetable Pickle combines crisp seasonal vegetables in a hearty, traditional masala. Each spoonful offers a satisfying crunch and well-rounded spice flavour.",
-    categorySlugs: [
-      "homemade-pickles",
-      "mixed-vegetable-pickles",
-      "traditional-homemade-products",
-    ],
-    primaryCategoryName: "Mixed Vegetable Pickles",
-    productType: "Pickle",
-    sizes: [
-      { label: "250g", price: 185, inStock: true },
-      { label: "500g", price: 339, inStock: true },
-      { label: "1kg", price: 629, inStock: true },
-    ],
-    images: [
-      {
-        src: "/images/products/mixed-vegetable-pickle.jpg",
-        alt: "Homemade Mixed Vegetable Pickle in glass jar",
-        label: "Main Product View",
-      },
-    ],
-    availability: "In Stock",
-    isBestseller: false,
-    isFeatured: true,
-    isNewArrival: false,
-    ingredientsNote:
-      "Prepared with assorted seasonal vegetables, traditional spices, and edible oil.",
-    preparationInfo:
-      "Prepared in small batches for consistent crunch and flavour.",
-    packagingDetails: "Airtight, food-safe jar packaging.",
-    storageInstructions:
-      "Keep away from moisture and direct sunlight. Use a dry spoon.",
-    faqs: [
-      {
-        question: "What vegetables are typically included?",
-        answer:
-          "Seasonal batches typically include carrot, cauliflower, turnip, and raw mango. Confirm current batch details on WhatsApp.",
-      },
-    ],
-    seo: {
-      title: "Mixed Vegetable Pickle | Rajasthan Organics",
-      metaDescription:
-        "Explore Homemade Mixed Vegetable Pickle prepared with seasonal vegetables and traditional spices. Order directly on WhatsApp.",
-      primaryKeyword: "Mixed Vegetable Pickle",
-      secondaryKeywords: ["Homemade Mix Achar", "Traditional Indian Pickles"],
-    },
-  },
-  {
-    id: "prod-turmeric-powder",
-    slug: "homemade-turmeric-powder",
-    name: "Homemade Turmeric Powder",
-    shortDescription:
-      "Vibrant, aromatic golden haldi powder for everyday Indian cooking.",
-    overview:
-      "Our Homemade Turmeric Powder (Haldi) is carefully prepared to bring rich natural colour and warm earthy aroma to your daily dals, curries, and tadkas.",
-    categorySlugs: [
-      "spices-and-masalas",
-      "traditional-spices",
-      "natural-food-products",
-      "special-collections",
-    ],
-    primaryCategoryName: "Traditional Spices",
-    productType: "Spice",
-    sizes: [
-      { label: "200g", price: 139, inStock: true },
-      { label: "500g", price: 319, inStock: true },
-    ],
-    images: [
-      {
-        src: "/images/products/homemade-turmeric-powder.jpg",
-        alt: "Homemade Turmeric Powder in glass jar with turmeric root",
-        label: "Main Product View",
-      },
-    ],
-    availability: "In Stock",
-    isBestseller: true,
-    isFeatured: true,
-    isNewArrival: false,
-    ingredientsNote:
-      "Single-spice turmeric powder. Batch details are listed on the packaging.",
-    preparationInfo:
-      "Cleaned, dried, and ground in small batches to preserve natural colour and aroma.",
-    packagingDetails:
-      "Moisture-protected sealed packaging to maintain freshness.",
-    storageInstructions:
-      "Store in an airtight container in a cool, dry place away from steam and sunlight.",
-    faqs: [
-      {
-        question: "What pack sizes are available for Turmeric Powder?",
-        answer: "Available in 200g and 500g packs.",
+          "Mirchi Pickle is available in 1kg (₹200), 2kg (₹380), and 5kg (₹900). Larger bulk quantities are available on WhatsApp.",
       },
     ],
     whatsappCustomMessage:
-      "Hello, I would like to know more about your Homemade Turmeric Powder. Please share the price and product details.",
+      "Hello, I am interested in 100% Organic Mirchi Pickle (1kg / 2kg / 5kg). Please share availability and ordering details.",
     seo: {
-      title: "Homemade Turmeric Powder | Rajasthan Organics",
+      title: "100% Organic Mirchi Pickle (हरी मिर्च का अचार) | Rajasthan Organics",
       metaDescription:
-        "Discover Homemade Turmeric Powder (Haldi) for everyday Indian cooking. Check pack sizes and enquire on WhatsApp.",
-      primaryKeyword: "Homemade Turmeric Powder",
-      secondaryKeywords: ["Haldi Powder", "Homemade Spices"],
-    },
-  },
-  {
-    id: "prod-red-chilli-powder",
-    slug: "homemade-red-chilli-powder",
-    name: "Homemade Red Chilli Powder",
-    shortDescription:
-      "Rich crimson lal mirch powder for authentic colour and balanced heat.",
-    overview:
-      "Prepared from carefully selected dried red chillies, our Homemade Red Chilli Powder adds vibrant colour and clean, balanced heat to curries, chutneys, and dry sabzis.",
-    categorySlugs: [
-      "spices-and-masalas",
-      "traditional-spices",
-      "natural-food-products",
-    ],
-    primaryCategoryName: "Traditional Spices",
-    productType: "Spice",
-    sizes: [
-      { label: "200g", price: 149, inStock: true },
-      { label: "500g", price: 339, inStock: true },
-    ],
-    images: [
-      {
-        src: "/images/products/homemade-red-chilli-powder.jpg",
-        alt: "Homemade Red Chilli Powder in glass jar",
-        label: "Main Product View",
-      },
-    ],
-    availability: "In Stock",
-    isBestseller: false,
-    isFeatured: false,
-    isNewArrival: true,
-    ingredientsNote: "Ground dried red chillies. Full pack details provided on label.",
-    preparationInfo:
-      "Sorted and ground in small batches for consistent colour and aroma.",
-    packagingDetails: "Sealed, moisture-resistant food-grade packaging.",
-    storageInstructions:
-      "Keep in an airtight container in a cool, dark cupboard.",
-    faqs: [
-      {
-        question: "How can I enquire about bulk or family packs?",
-        answer:
-          "Click Order on WhatsApp and let us know your required quantity—we will be happy to assist.",
-      },
-    ],
-    seo: {
-      title: "Homemade Red Chilli Powder | Rajasthan Organics",
-      metaDescription:
-        "Explore Homemade Red Chilli Powder prepared for everyday Indian kitchens. Check pack sizes and order via WhatsApp.",
-      primaryKeyword: "Red Chilli Powder",
-      secondaryKeywords: ["Homemade Red Chilli Powder", "Lal Mirch Powder"],
-    },
-  },
-  {
-    id: "prod-traditional-spice-mix",
-    slug: "traditional-spice-mix",
-    name: "Traditional Spice Mix",
-    shortDescription:
-      "Aromatic homemade masala blend crafted for everyday Indian dishes.",
-    overview:
-      "Our Traditional Spice Mix brings together warm, aromatic whole spices into a balanced everyday masala. Ideal for finishing dals, vegetable curries, and festive recipes.",
-    categorySlugs: [
-      "spices-and-masalas",
-      "masalas",
-      "traditional-homemade-products",
-      "special-collections",
-    ],
-    primaryCategoryName: "Masalas",
-    productType: "Masala",
-    sizes: [
-      { label: "100g", price: 129, inStock: true },
-      { label: "250g", price: 279, inStock: true },
-    ],
-    images: [
-      {
-        src: "/images/products/traditional-spice-mix.jpg",
-        alt: "Traditional Spice Mix in glass jar with whole spices",
-        label: "Main Product View",
-      },
-    ],
-    availability: "In Stock",
-    isBestseller: true,
-    isFeatured: true,
-    isNewArrival: false,
-    isSpecialOffer: true,
-    offerLabel: "Kitchen Essential",
-    ingredientsNote:
-      "A traditional blend of whole Indian spices. Exact spice composition is printed on the label.",
-    preparationInfo:
-      "Slow-roasted and ground in small batches to lock in natural spice oils and aroma.",
-    packagingDetails: "Airtight sealed packaging to preserve freshness.",
-    storageInstructions:
-      "Store tightly sealed in a cool, dry place away from direct heat.",
-    faqs: [
-      {
-        question: "How is Traditional Spice Mix best used?",
-        answer:
-          "Add a small pinch towards the end of cooking curries, dals, or dry vegetable dishes for a warm aromatic finish.",
-      },
-    ],
-    seo: {
-      title: "Traditional Spice Mix | Rajasthan Organics",
-      metaDescription:
-        "Discover Traditional Spice Mix (Homemade Masala) prepared in small batches. View sizes and order directly on WhatsApp.",
-      primaryKeyword: "Traditional Indian Masala",
-      secondaryKeywords: ["Homemade Masala", "Traditional Spice Mix"],
+        "Order 100% Organic Mirchi Pickle (हरी मिर्च का अचार) in 1kg (₹200), 2kg (₹380) & 5kg (₹900) packs. Bulk enquiries on WhatsApp.",
+      primaryKeyword: "green chilli pickle",
+      secondaryKeywords: [
+        "mirchi pickle",
+        "hari mirch ka achar",
+        "homemade chilli pickle online",
+        "हरी मिर्च का अचार",
+      ],
     },
   },
   {
@@ -561,62 +385,121 @@ export const products: Product[] = [
     shortDescription:
       "Fine green moringa leaf powder prepared in small batches for everyday pantry use.",
     overview:
-      "Our Moringa Powder is prepared from carefully cleaned and shade-dried moringa leaves, finely ground into a vibrant green powder. Suitable for everyday kitchen use—stir into warm water, smoothies, soups, or daily home recipes.",
+      "Our Moringa Powder is prepared from carefully cleaned and shade-dried moringa leaves, finely ground into a vibrant green powder. Available in 100g (₹150), 500g (₹700), and 1kg (₹1,300) packs, with larger quantities available on request.",
     categorySlugs: [
       "natural-food-products",
-      "traditional-homemade-products",
       "special-collections",
     ],
     primaryCategoryName: "Natural Food Products",
     productType: "Natural Powder",
+    isOrganic: false,
+    bulkAvailable: true,
     sizes: [
-      { label: "100g", price: 159, inStock: true },
-      { label: "250g", price: 349, inStock: true },
-      { label: "500g", price: 649, inStock: true },
+      { label: "100g", price: 150, inStock: true },
+      { label: "500g", price: 700, inStock: true },
+      { label: "1kg", price: 1300, inStock: true },
     ],
     images: [
       {
         src: "/images/products/moringa-powder.jpg",
-        alt: "Moringa Powder in a clear glass jar with fresh moringa leaves",
+        alt: "Moringa Powder in a clear glass jar with fresh moringa leaves — Rajasthan Organics",
         label: "Main Product View",
       },
     ],
     availability: "In Stock",
-    isBestseller: false,
+    isBestseller: true,
     isFeatured: true,
     isNewArrival: true,
-    isSpecialOffer: false,
     ingredientsNote:
       "Prepared from dried moringa leaves. Full batch details are printed on the pack label and shared on WhatsApp upon enquiry.",
     preparationInfo:
       "Cleaned, dried, and finely ground in small batches to retain natural green colour and aroma.",
     packagingDetails:
-      "Packed in airtight, moisture-resistant food-grade jars or pouches to preserve freshness.",
+      "Available in 100g, 500g, and 1kg airtight, moisture-resistant food-grade packs. Larger bulk packets available on request.",
     storageInstructions:
       "Store in an airtight container in a cool, dry place away from direct sunlight and moisture.",
     faqs: [
       {
-        question: "What pack sizes are available for Moringa Powder?",
+        question: "What pack sizes and prices are available for Moringa Powder?",
         answer:
-          "It is available in 100g, 250g, and 500g options. Select your preferred size and click Order on WhatsApp to confirm availability.",
-      },
-      {
-        question: "How should I store Moringa Powder?",
-        answer:
-          "Keep the container tightly sealed in a cool, dry cupboard and always use a dry spoon.",
+          "Available in 100g (₹150), 500g (₹700), and 1kg (₹1,300). For bulk or larger packs, click Contact Us on WhatsApp for Pricing.",
       },
     ],
     whatsappCustomMessage:
-      "Hello, I am interested in Moringa Powder. Please share the available pack sizes, price and ordering details.",
+      "Hello, I am interested in Moringa Powder (100g / 500g / 1kg). Please share availability and ordering details.",
     seo: {
-      title: "Moringa Powder | Rajasthan Organics",
+      title: "Moringa Leaf Powder (सहजन पाउडर) | Rajasthan Organics",
       metaDescription:
-        "Explore Moringa Powder prepared in small batches at Rajasthan Organics. Check available sizes (100g, 250g, 500g) and order directly via WhatsApp.",
-      primaryKeyword: "Moringa Powder",
+        "Order pure moringa leaf powder (सहजन पाउडर) in 100g (₹150), 500g (₹700) & 1kg (₹1,300) packs at Rajasthan Organics. Bulk orders via WhatsApp.",
+      primaryKeyword: "moringa powder",
       secondaryKeywords: [
-        "Homemade Moringa Powder",
-        "Moringa Leaf Powder",
-        "Natural Food Products",
+        "moringa leaf powder",
+        "sahjan powder",
+        "drumstick leaf powder",
+        "moringa powder online India",
+        "सहजन पाउडर",
+        "मोरिंगा पाउडर",
+      ],
+    },
+  },
+  {
+    id: "prod-lemon-pickle",
+    slug: "lemon-pickle",
+    name: "Lemon Pickle",
+    shortDescription:
+      "100% Organic tangy homemade lemon pickle with a rich traditional masala.",
+    overview:
+      "Our 100% Organic Homemade Lemon Pickle delivers bright citrus tang balanced with warm, aromatic spices. Available in 1kg (₹300), 2kg (₹580), and 5kg (₹1,350) packs, with larger quantities available on request.",
+    categorySlugs: [
+      "homemade-pickles",
+      "lemon-pickles",
+    ],
+    primaryCategoryName: "Lemon Pickles",
+    productType: "Pickle",
+    isOrganic: true,
+    bulkAvailable: true,
+    sizes: [
+      { label: "1kg", price: 300, inStock: true },
+      { label: "2kg", price: 580, inStock: true },
+      { label: "5kg", price: 1350, inStock: true },
+    ],
+    images: [
+      {
+        src: "/images/products/lemon-pickle.jpg",
+        alt: "100% Organic Homemade Lemon Pickle in glass jar — Rajasthan Organics",
+        label: "Main Product View",
+      },
+    ],
+    availability: "In Stock",
+    isBestseller: false,
+    isFeatured: false,
+    isNewArrival: false,
+    ingredientsNote:
+      "100% Organic fresh lemons and traditional Indian spices. Detailed ingredient list is shared on the product label.",
+    preparationInfo:
+      "Cured slowly in small batches to develop a rich, mellow citrus flavour.",
+    packagingDetails:
+      "Standard 1kg, 2kg, and 5kg sealed food-grade jars. Larger bulk quantities available on request.",
+    storageInstructions:
+      "Store in a cool, dry spot. Keep the lid tightly closed and use a dry spoon.",
+    faqs: [
+      {
+        question: "What jar sizes and prices are available for Lemon Pickle?",
+        answer:
+          "Lemon Pickle is available in 1kg (₹300), 2kg (₹580), and 5kg (₹1,350). Larger bulk quantities are available on WhatsApp.",
+      },
+    ],
+    whatsappCustomMessage:
+      "Hello, I am interested in 100% Organic Lemon Pickle (1kg / 2kg / 5kg). Please share availability and ordering details.",
+    seo: {
+      title: "100% Organic Lemon Pickle (नींबू का अचार) | Rajasthan Organics",
+      metaDescription:
+        "Order 100% Organic homemade lemon pickle (नींबू का अचार) in 1kg (₹300), 2kg (₹580) & 5kg (₹1,350) packs. Bulk enquiries on WhatsApp.",
+      primaryKeyword: "homemade lemon pickle",
+      secondaryKeywords: [
+        "lemon pickle online",
+        "nimbu ka achar",
+        "नींबू का अचार",
       ],
     },
   },
@@ -641,6 +524,10 @@ export function getRelatedProducts(product: Product, limit = 4): Product[] {
     .slice(0, limit);
 }
 
-export function getLowestPrice(product: Product): number {
-  return Math.min(...product.sizes.map((s) => s.price));
+export function getLowestPrice(product: Product): number | null {
+  const prices = product.sizes
+    .map((s) => s.price)
+    .filter((p): p is number => typeof p === "number");
+  if (prices.length === 0) return null;
+  return Math.min(...prices);
 }

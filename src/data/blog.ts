@@ -18,128 +18,189 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: "different-types-of-traditional-indian-pickles",
-    title: "Different Types of Traditional Indian Pickles",
-    seoTitle: "Different Types of Traditional Indian Pickles | Rajasthan Organics",
+    slug: "how-our-amla-pickle-is-made",
+    title: "How Our Homemade Amla Pickle Is Made",
+    seoTitle: "How Our Homemade Amla Pickle Is Made | Rajasthan Organics",
     metaDescription:
-      "Explore popular varieties of traditional Indian homemade pickles—from raw mango and amla to lemon, green chilli, and mixed vegetable achar.",
-    publishedAt: "2026-11-15",
-    readTime: "4 min read",
-    category: "Traditional Pickles",
-    coverImage: "/images/editorial/homemade-collection.jpg",
-    coverAlt: "Assortment of traditional Indian homemade pickles and spices",
-    excerpt:
-      "From tangy raw mango and zesty lemon to earthy raw turmeric and seasonal mixed vegetables, Indian kitchens have perfected regional pickling traditions over generations.",
-    sections: [
-      {
-        heading: "A Staple of the Indian Dining Table",
-        paragraphs: [
-          "Across India, a simple meal of dal, rice, or warm rotis feels complete with a small spoonful of achar on the side. Traditional homemade pickles are crafted to balance tang, spice, and aroma using seasonal produce and pantry spices.",
-          "While every region has its own signature style, several classic varieties remain favourites in households nationwide.",
-        ],
-      },
-      {
-        heading: "Classic Varieties to Explore",
-        paragraphs: [
-          "Traditional Mango Pickle remains the most iconic variety, pairing firm raw mangoes with mustard, fenugreek, and red chilli. Lemon Pickle offers bright citrus tang that mellows beautifully over time.",
-          "Amla Pickle brings the crisp tartness of Indian gooseberries into a spiced everyday condiment, while Green Chilli Pickle and Turmeric Pickle add bold warmth and crunch.",
-        ],
-      },
-    ],
-    relatedProductSlugs: [
-      "traditional-mango-pickle",
-      "homemade-amla-pickle",
-      "lemon-pickle",
-    ],
-  },
-  {
-    slug: "how-to-store-homemade-pickles-properly",
-    title: "How to Store Homemade Pickles Properly",
-    seoTitle: "How to Store Homemade Pickles Properly | Rajasthan Organics",
-    metaDescription:
-      "Practical kitchen tips to store homemade Indian pickles so they stay fresh, aromatic, and flavourful for longer.",
-    publishedAt: "2026-11-22",
-    readTime: "3 min read",
-    category: "Kitchen Care",
-    coverImage: "/images/products/homemade-amla-pickle.jpg",
-    coverAlt: "Glass jar of homemade amla pickle stored properly",
-    excerpt:
-      "Simple everyday habits—like using a dry spoon and choosing the right jar—make all the difference in keeping homemade pickles fresh and flavourful.",
-    sections: [
-      {
-        heading: "1. Always Use a Clean, Dry Spoon",
-        paragraphs: [
-          "Moisture is the most common reason homemade pickles spoil prematurely. Always ensure the spoon you dip into the jar is completely clean and dry.",
-        ],
-      },
-      {
-        heading: "2. Keep Jars in a Cool, Dry Cupboard",
-        paragraphs: [
-          "Store your pickle jars away from direct sunlight, stove steam, and damp kitchen corners. Glass jars with tight-fitting lids help preserve aroma and prevent moisture entry.",
-          "If you keep a smaller jar on the dining table for daily use, refill it periodically from your main storage jar.",
-        ],
-      },
-    ],
-    relatedProductSlugs: [
-      "homemade-amla-pickle",
-      "mixed-vegetable-pickle",
-      "homemade-turmeric-pickle",
-    ],
-  },
-  {
-    slug: "guide-to-amla-based-food-products",
-    title: "A Guide to Amla-Based Traditional Food Products",
-    seoTitle: "A Guide to Amla-Based Traditional Food Products | Rajasthan Organics",
-    metaDescription:
-      "Learn about traditional Indian gooseberry (amla) food preparations, including homemade amla pickle, and how to enjoy them in everyday meals.",
-    publishedAt: "2026-11-28",
+      "See how we prepare small-batch homemade amla pickle (आंवले का अचार) using whole Indian gooseberries, roasted spices, and traditional kitchen care.",
+    publishedAt: "2026-12-01",
     readTime: "4 min read",
     category: "Amla Products",
     coverImage: "/images/products/homemade-amla-pickle.jpg",
-    coverAlt: "Homemade Amla Pickle in glass jar",
+    coverAlt: "Homemade Amla Pickle in a clear glass jar — Rajasthan Organics",
     excerpt:
-      "Indian gooseberry, or amla, holds a special place in traditional Indian kitchens—featured in seasonal pickles, preserves, and everyday accompaniments.",
+      "From selecting firm seasonal Indian gooseberries to balancing roasted mustard, fennel, and fenugreek spices—a look inside our small-batch amla achar.",
     sections: [
       {
-        heading: "Why Amla Is Cherished in Indian Kitchens",
+        heading: "Selecting Fresh Seasonal Amla",
         paragraphs: [
-          "Known for its distinct tart and slightly astringent taste, amla pairs remarkably well with warm Indian spices such as mustard, fennel, turmeric, and fenugreek.",
-          "When prepared as a homemade pickle, amla softens slightly while absorbing aromatic spice notes, making it an easy accompaniment to parathas, khichdi, and lunch tiffins.",
+          "Great homemade amla pickle (आंवले का अचार) starts with firm, unblemished Indian gooseberries harvested in season. Each batch is washed thoroughly and air-dried completely so no surface moisture remains.",
+        ],
+      },
+      {
+        heading: "Coarse-Ground Spices & Slow Curing",
+        paragraphs: [
+          "Whole pantry spices—including mustard, fenugreek, fennel, and turmeric—are lightly roasted to bring out their natural aroma before being coarsely ground.",
+          "The amla pieces are tossed with the spice blend and edible oil, then packed into clean, sealed food-grade jars ready for your dining table.",
         ],
       },
     ],
     relatedProductSlugs: ["homemade-amla-pickle", "homemade-turmeric-pickle"],
   },
   {
-    slug: "how-to-choose-and-store-indian-spices",
-    title: "How to Choose and Store Indian Spices",
-    seoTitle: "How to Choose and Store Indian Spices | Rajasthan Organics",
+    slug: "raw-turmeric-pickle-recipe",
+    title: "Traditional Raw Turmeric (Kachi Haldi) Pickle Guide",
+    seoTitle: "Raw Turmeric Pickle Guide (Kachi Haldi Achar) | Rajasthan Organics",
     metaDescription:
-      "Practical tips on selecting aromatic turmeric powder, red chilli powder, and spice mixes and storing them to retain freshness.",
-    publishedAt: "2026-12-03",
+      "Discover how traditional kachi haldi ka achar (कच्ची हल्दी का अचार) is prepared with fresh raw turmeric roots, lemon tang, and warm Rajasthani spices.",
+    publishedAt: "2026-12-04",
     readTime: "4 min read",
-    category: "Spices & Masalas",
-    coverImage: "/images/products/homemade-turmeric-powder.jpg",
-    coverAlt: "Homemade Turmeric Powder in glass jar",
+    category: "Traditional Pickles",
+    coverImage: "/images/products/homemade-turmeric-pickle.jpg",
+    coverAlt: "Homemade Raw Turmeric Pickle jar — Rajasthan Organics",
     excerpt:
-      "Good home cooking starts with aromatic spices. Here is how to keep your turmeric, red chilli, and garam masala vibrant in your kitchen.",
+      "Earthy, vibrant, and deeply aromatic—kachi haldi ka achar is a winter favourite across Rajasthani kitchens, pairing wonderfully with hot rotis and bajra.",
     sections: [
       {
-        heading: "Look for Natural Colour and Aroma",
+        heading: "Preparing Fresh Raw Turmeric Roots",
         paragraphs: [
-          "Freshly ground spices—whether golden turmeric powder, crimson red chilli powder, or a balanced traditional spice mix—should have a clean, inviting aroma without mustiness.",
+          "Unlike dried turmeric powder, raw turmeric (kachi haldi) has a crisp bite and bright golden-orange colour. Roots are peeled, washed, and sliced into even pieces or thin juliennes before drying off all moisture.",
         ],
       },
       {
-        heading: "Store Away from Heat and Steam",
+        heading: "Balancing Earthy Spice Notes",
         paragraphs: [
-          "Avoid keeping spice jars directly above the cooking stove where rising steam can cause clumping. Airtight glass or food-grade containers stored in a cool, dark drawer keep spices fragrant for months.",
+          "In traditional Rajasthani kitchens, raw turmeric is paired with mustard seeds, fenugreek, red chilli, and a touch of citrus tang. Resting the pickle allows the spices to mellow and coat every slice evenly.",
+        ],
+      },
+    ],
+    relatedProductSlugs: ["homemade-turmeric-pickle", "homemade-turmeric-powder"],
+  },
+  {
+    slug: "how-to-store-pickle-for-a-year",
+    title: "How to Store Homemade Pickle for a Year",
+    seoTitle: "How to Store Homemade Pickle for a Year | Rajasthan Organics",
+    metaDescription:
+      "Practical kitchen habits to store homemade Indian pickles properly so they stay fresh, aromatic, and flavourful throughout the year.",
+    publishedAt: "2026-12-06",
+    readTime: "3 min read",
+    category: "Kitchen Care",
+    coverImage: "/images/editorial/homemade-collection.jpg",
+    coverAlt: "Glass jars of homemade Indian pickles stored cleanly — Rajasthan Organics",
+    excerpt:
+      "Simple everyday habits—from using a dry spoon to keeping jars away from stove steam—help homemade pickles retain their taste and texture for months.",
+    sections: [
+      {
+        heading: "1. Keep Moisture Completely Out",
+        paragraphs: [
+          "Moisture is the main cause of spoilage in homemade achar. Always use a clean, bone-dry spoon when serving, and wipe the jar rim if needed before closing the lid tightly.",
+        ],
+      },
+      {
+        heading: "2. Store in a Cool, Dark Cupboard",
+        paragraphs: [
+          "Keep your main pickle jar in a cool, dry shelf away from direct sunlight and cooking steam. For daily meals, transfer a week's portion into a smaller dining-table jar.",
         ],
       },
     ],
     relatedProductSlugs: [
-      "homemade-turmeric-powder",
-      "homemade-red-chilli-powder",
+      "traditional-mango-pickle",
+      "homemade-amla-pickle",
+      "mixed-vegetable-pickle",
+    ],
+  },
+  {
+    slug: "ways-to-use-moringa-powder-in-cooking",
+    title: "Simple Ways to Use Moringa Powder in Everyday Cooking",
+    seoTitle: "Ways to Use Moringa Powder in Cooking | Rajasthan Organics",
+    metaDescription:
+      "Easy everyday ways to add moringa leaf powder (सहजन पाउडर) to rotis, dals, soups, chutneys, and morning drinks in an Indian kitchen.",
+    publishedAt: "2026-12-08",
+    readTime: "4 min read",
+    category: "Natural Powders",
+    coverImage: "/images/products/moringa-powder.jpg",
+    coverAlt: "Moringa Leaf Powder in glass jar — Rajasthan Organics",
+    excerpt:
+      "Moringa leaf powder (sahjan powder) blends effortlessly into everyday Indian home cooking—from kneading into paratha dough to stirring into warm dal.",
+    sections: [
+      {
+        heading: "1. Knead Into Roti or Paratha Dough",
+        paragraphs: [
+          "Add half a teaspoon of moringa powder per cup of whole wheat flour along with a pinch of ajwain and salt for vibrant green rotis or parathas.",
+        ],
+      },
+      {
+        heading: "2. Stir Into Dals, Soups & Chutneys",
+        paragraphs: [
+          "Mix a small pinch into finished dal, vegetable soups, or fresh coriander-mint chutney right before serving so its natural green colour stays bright.",
+        ],
+      },
+    ],
+    relatedProductSlugs: ["moringa-powder", "homemade-turmeric-powder"],
+  },
+  {
+    slug: "rajasthani-pickle-traditions",
+    title: "Rajasthani Pickle Traditions & Everyday Meals",
+    seoTitle: "Rajasthani Pickle Traditions & Achar | Rajasthan Organics",
+    metaDescription:
+      "Explore the heritage of Rajasthani homemade pickles—from raw mango and amla to stuffed green chilli and kachi haldi achar.",
+    publishedAt: "2026-12-10",
+    readTime: "4 min read",
+    category: "Traditions",
+    coverImage: "/images/products/traditional-mango-pickle.jpg",
+    coverAlt: "Traditional Rajasthani Mango Pickle jar — Rajasthan Organics",
+    excerpt:
+      "In Rajasthan, achar is more than a side dish—it is a craft of sun-curing, whole-spice roasting, and seasonal preservation passed down through families.",
+    sections: [
+      {
+        heading: "Built for Warm Climates & Everyday Travel",
+        paragraphs: [
+          "Traditional Rajasthani pickles rely on sun-drying, mustard oil, and generous whole spices so a small spoonful brings bold, familiar flavour to simple dal-baati, khichdi, or travel tiffins.",
+        ],
+      },
+      {
+        heading: "Seasonal Staples Across the Year",
+        paragraphs: [
+          "Summer brings raw mango (aam ka achar) and lemon pickles, while winter brings fresh amla and raw turmeric (kachi haldi)—each crafted to match the season's produce.",
+        ],
+      },
+    ],
+    relatedProductSlugs: [
+      "traditional-mango-pickle",
+      "green-chilli-pickle",
+      "lemon-pickle",
+    ],
+  },
+  {
+    slug: "choosing-pickle-gift-hampers",
+    title: "Choosing Homemade Pickle Gift Hampers for Weddings & Festivals",
+    seoTitle: "Choosing Homemade Pickle Gift Hampers | Rajasthan Organics",
+    metaDescription:
+      "Planning wedding return gifts or festive food hampers? Learn how to pick homemade pickle and spice combo packs for family and corporate gifting.",
+    publishedAt: "2026-12-12",
+    readTime: "3 min read",
+    category: "Gifting & Bulk",
+    coverImage: "/images/editorial/homemade-collection.jpg",
+    coverAlt: "Assorted homemade pickles and spices for gifting — Rajasthan Organics",
+    excerpt:
+      "Thoughtful, practical, and universally loved—curated assortments of homemade pickles and traditional spices make memorable wedding return gifts and festive hampers.",
+    sections: [
+      {
+        heading: "Pair Classic & Seasonal Flavours",
+        paragraphs: [
+          "A balanced gift box typically pairs an all-time favourite like Traditional Mango Pickle or Lemon Pickle with a distinctive jar such as Homemade Amla Pickle or Raw Turmeric Pickle.",
+        ],
+      },
+      {
+        heading: "Enquire Early for Bulk & Custom Packs",
+        paragraphs: [
+          "For weddings, family functions, or corporate gifting in Rajasthan and across India, message us on WhatsApp with your required jar sizes and quantity so we can prepare fresh batches on time.",
+        ],
+      },
+    ],
+    relatedProductSlugs: [
+      "homemade-amla-pickle",
+      "traditional-mango-pickle",
       "traditional-spice-mix",
     ],
   },
@@ -148,4 +209,3 @@ export const blogPosts: BlogPost[] = [
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return blogPosts.find((post) => post.slug === slug);
 }
-

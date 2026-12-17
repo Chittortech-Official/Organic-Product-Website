@@ -7,6 +7,7 @@ import {
   getProductBySlug,
   getRelatedProducts,
 } from "@/data/products";
+import { siteConfig } from "@/config/site";
 import { ProductDetailView } from "@/components/ProductDetailView";
 import { ProductCard } from "@/components/ProductCard";
 import { JsonLd } from "@/components/JsonLd";
@@ -25,6 +26,9 @@ export async function generateMetadata({
   const product = getProductBySlug(slug);
   if (!product) return {};
 
+  const canonicalUrl = `${siteConfig.siteUrl}/product/${product.slug}`;
+  const ogImage = `${siteConfig.siteUrl}${product.images[0].src}`;
+
   return {
     title: product.seo.title,
     description: product.seo.metaDescription,
@@ -33,9 +37,17 @@ export async function generateMetadata({
       canonical: `/product/${product.slug}`,
     },
     openGraph: {
+      type: "website",
+      url: canonicalUrl,
       title: product.seo.title,
       description: product.seo.metaDescription,
-      images: [product.images[0].src],
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: product.seo.title,
+      description: product.seo.metaDescription,
+      images: [ogImage],
     },
   };
 }

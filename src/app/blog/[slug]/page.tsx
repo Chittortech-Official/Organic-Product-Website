@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { siteConfig } from "@/config/site";
 import { blogPosts, getBlogPostBySlug } from "@/data/blog";
 import { products } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
@@ -22,6 +23,9 @@ export async function generateMetadata({
   const post = getBlogPostBySlug(slug);
   if (!post) return {};
 
+  const canonicalUrl = `${siteConfig.siteUrl}/blog/${post.slug}`;
+  const ogImage = `${siteConfig.siteUrl}${post.coverImage}`;
+
   return {
     title: post.seoTitle,
     description: post.metaDescription,
@@ -30,9 +34,16 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "article",
+      url: canonicalUrl,
       title: post.seoTitle,
       description: post.metaDescription,
-      images: [post.coverImage],
+      images: [ogImage],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.seoTitle,
+      description: post.metaDescription,
+      images: [ogImage],
     },
   };
 }

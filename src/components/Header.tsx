@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronDown, Leaf, Menu, Phone, Search, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { desktopNavItems } from "@/config/navigation";
+import { trackCallClick } from "@/lib/whatsapp";
 import { SearchBar } from "./SearchBar";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { NavLink } from "./NavLink";
@@ -38,11 +39,10 @@ export function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-40 bg-cream/95 backdrop-blur-md transition-shadow duration-200 ${
-          scrolled
+        className={`sticky top-0 z-40 bg-cream/95 backdrop-blur-md transition-shadow duration-200 ${scrolled
             ? "border-b border-border shadow-md"
             : "border-b border-border/70 shadow-none"
-        }`}
+          }`}
       >
         {/* Top Announcement Bar */}
         <div className="bg-forest text-white text-[11px] sm:text-xs py-1.5 px-3 text-center">
@@ -57,8 +57,8 @@ export function Header() {
         </div>
 
         {/* Main Header Row (~64px height on mobile) */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-2.5 sm:gap-4 h-16 lg:h-[72px]">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-1.5 sm:gap-4 h-16 lg:h-[72px]">
             {/* Left: Mobile Menu Button + Brand Logo */}
             <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-1 lg:flex-initial">
               <button
@@ -71,20 +71,20 @@ export function Header() {
                 aria-label="Open menu"
                 aria-expanded={mobileOpen}
                 aria-controls="mobile-nav-drawer"
-                className="lg:hidden min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full border border-border bg-white text-charcoal hover:text-forest hover:border-forest active:scale-95 transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
+                className="lg:hidden min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-full border border-border bg-white text-charcoal hover:text-forest hover:border-forest active:scale-95 transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
               >
-                <Menu className="w-4.5 h-4.5" />
+                <Menu className="w-4 h-4" />
               </button>
 
               <Link
                 href="/"
                 className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-lg"
               >
-                <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-forest text-white flex items-center justify-center shadow-xs group-hover:bg-leaf transition-colors shrink-0">
+                <div className="w-6 h-6 sm:w-10 sm:h-10 rounded-full bg-forest text-white flex items-center justify-center shadow-xs group-hover:bg-leaf transition-colors shrink-0">
                   <Leaf className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
                 </div>
                 <div className="min-w-0">
-                  <span className="font-serif text-[15px] sm:text-2xl font-bold text-forest tracking-tight block leading-none whitespace-nowrap">
+                  <span className="font-serif text-[clamp(13px,3.7vw,17px)] sm:text-2xl font-bold text-forest tracking-tight block leading-none truncate">
                     {siteConfig.brandName}
                   </span>
                   <span className="hidden sm:block text-[11px] uppercase tracking-widest text-muted mt-0.5 truncate">
@@ -100,9 +100,10 @@ export function Header() {
             </div>
 
             {/* Right: Phone + Search Toggle (Mobile) + WhatsApp */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
               <a
                 href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
+                onClick={() => trackCallClick("header_desktop")}
                 className="hidden xl:inline-flex items-center gap-1.5 text-sm font-medium text-charcoal hover:text-forest transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md px-1.5 py-1"
               >
                 <Phone className="w-4 h-4 text-leaf" />
@@ -117,11 +118,10 @@ export function Header() {
                 }}
                 aria-label={mobileSearchOpen ? "Close search" : "Search products"}
                 aria-expanded={mobileSearchOpen}
-                className={`lg:hidden min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-full border transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard ${
-                  mobileSearchOpen
+                className={`lg:hidden min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-full border transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard ${mobileSearchOpen
                     ? "border-forest bg-forest text-white"
                     : "border-border bg-white text-charcoal hover:text-forest"
-                }`}
+                  }`}
               >
                 {mobileSearchOpen ? (
                   <X className="w-4 h-4" />
@@ -135,7 +135,7 @@ export function Header() {
                   label="Order"
                   location="header_mobile"
                   variant="compact"
-                  className="min-h-[40px] px-2.5 text-xs font-semibold shadow-xs"
+                  className="min-h-[36px] px-2.5 gap-1 text-xs font-semibold shadow-xs"
                 />
               </div>
 
