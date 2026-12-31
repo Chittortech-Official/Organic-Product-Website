@@ -17,6 +17,7 @@ import {
 import { siteConfig } from "@/config/site";
 import { CREAM_BLUR_DATA_URL } from "@/lib/image-utils";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { T } from "@/components/T";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { getBreadcrumbSchema } from "@/lib/seo";
@@ -155,20 +156,26 @@ export default function AboutPage() {
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/12 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 text-xs font-medium tracking-wider uppercase text-mustard-soft mb-4">
               <MapPin className="w-3.5 h-3.5 text-mustard shrink-0" />
-              <span>{siteConfig.contact.address}</span>
+              <span>
+                <T
+                  en="Rajasthan Govt. Approved Startup · Women-Led · Chittorgarh"
+                  hi="राजस्थान सरकार द्वारा अनुमोदित स्टार्टअप · महिला उद्यम · चित्तौड़गढ़"
+                />
+              </span>
             </span>
 
             <h1 className="font-serif text-fluid-hero font-bold tracking-tight text-white mb-4">
-              Rooted in Rajasthan. Grown with Nature. Prepared with Love.
-              Delivered to Your Home.
+              <T
+                en="Rooted in Rajasthan. Grown with Nature. Prepared with Love. Delivered to Your Home."
+                hi="राजस्थान की मिट्टी से जुड़ा। प्रकृति के साथ उगाया गया। प्रेम से तैयार। सीधे आपके घर तक।"
+              />
             </h1>
 
             <p className="text-base sm:text-lg text-cream/90 leading-relaxed mb-7 max-w-2xl">
-              Operating from the historic land of{" "}
-              <strong className="text-white">Chittorgarh, Rajasthan</strong>,{" "}
-              {siteConfig.brandName} brings together real agricultural roots,
-              traditional Indian recipes, and honest homemade foods—from our
-              farm to your family.
+              <T
+                en="Rajasthan Organics is a Rajasthan Government Approved Startup and a proudly women-led enterprise under the leadership of Mrs. Vijaylakshmi Sharma. Based in Chittorgarh, Rajasthan, we are dedicated to preserving traditional Rajasthani food heritage and bringing authentic homemade food products directly to your home."
+                hi="राजस्थान ऑर्गेनिक्स राजस्थान सरकार द्वारा अनुमोदित एक स्टार्टअप एवं श्रीमती विजयलक्ष्मी शर्मा के नेतृत्व में संचालित महिला उद्यम है। चित्तौड़गढ़, राजस्थान में स्थापित हमारा उद्यम राजस्थान की पारंपरिक खाद्य विरासत को संरक्षित करने और प्रामाणिक घरेलू खाद्य उत्पाद सीधे आपके घर तक पहुँचाने के लिए समर्पित है।"
+              />
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3">
@@ -176,7 +183,9 @@ export default function AboutPage() {
                 href="/shop"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-mustard hover:bg-mustard/90 text-forest-deep font-semibold text-sm sm:text-base px-7 min-h-[48px] shadow-sm transition-colors"
               >
-                <span>Explore Our Products</span>
+                <span>
+                  <T en="Explore Our Products" hi="हमारे उत्पाद देखें" />
+                </span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <WhatsAppButton

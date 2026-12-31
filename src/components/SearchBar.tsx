@@ -6,14 +6,25 @@ import Link from "next/link";
 import Image from "next/image";
 import { Search, X } from "lucide-react";
 import { products, getLowestPrice } from "@/data/products";
+import { useLanguage } from "@/context/LanguageContext";
+import { getLocalizedProduct } from "@/i18n/catalog-hi";
 
-const QUICK_SUGGESTIONS = [
+const QUICK_SUGGESTIONS_EN = [
   "Amla Pickle",
   "Mango Pickle",
   "Turmeric Pickle",
   "Moringa Powder",
-  "Turmeric Powder",
-  "Spices",
+  "Amla Murabba",
+  "Lemon Pickle",
+];
+
+const QUICK_SUGGESTIONS_HI = [
+  "आँवला अचार",
+  "आम का अचार",
+  "कच्ची हल्दी",
+  "सहजन पाउडर",
+  "आँवला मुरब्बा",
+  "नींबू का अचार",
 ];
 
 export function SearchBar({
@@ -23,6 +34,7 @@ export function SearchBar({
   onNavigate?: () => void;
   className?: string;
 }) {
+  const { locale, t } = useLanguage();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const router = useRouter();
@@ -30,13 +42,18 @@ export function SearchBar({
 
   const trimmed = query.trim().toLowerCase();
   const matches = trimmed
-    ? products.filter(
-        (p) =>
+    ? products.filter((p) => {
+        const hi = getLocalizedProduct(p, "hi");
+        return (
           p.name.toLowerCase().includes(trimmed) ||
+          p.hindiName.toLowerCase().includes(trimmed) ||
+          hi.name.toLowerCase().includes(trimmed) ||
           p.shortDescription.toLowerCase().includes(trimmed) ||
+          hi.shortDescription.toLowerCase().includes(trimmed) ||
           p.primaryCategoryName.toLowerCase().includes(trimmed) ||
           p.productType.toLowerCase().includes(trimmed)
-      )
+        );
+      })
     : [];
 
   useEffect(() => {
@@ -75,8 +92,11 @@ export function SearchBar({
             setQuery(e.target.value);
             setOpen(true);
           }}
-          placeholder="Search pickles, amla, spices..."
-          aria-label="Search products"
+          placeholder={t(
+            "Search pickles, amla, spices...",
+            "अचार, आँवला, सहजन खोजें..."
+          )}
+          aria-label={t("Search products", "उत्पाद खोजें")}
           className="w-full rounded-full border border-border bg-white pl-10 pr-9 py-2 text-sm text-charcoal placeholder:text-muted/80 focus:outline-none focus:border-forest transition-colors"
         />
         {query && (
@@ -96,10 +116,13 @@ export function SearchBar({
           {!trimmed ? (
             <div className="p-4">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted mb-2.5">
-                Popular Searches
+                {t("Popular Searches", "लोकप्रिय खोजें")}
               </p>
               <div className="flex flex-wrap gap-1.5">
-                {QUICK_SUGGESTIONS.map((item) => (
+                {(locale === "hi"
+                  ? QUICK_SUGGESTIONS_HI
+                  : QUICK_SUGGESTIONS_EN
+                ).map((item) => (
                   <button
                     key={item}
                     type="button"

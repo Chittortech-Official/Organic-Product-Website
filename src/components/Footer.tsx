@@ -1,11 +1,20 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { useLanguage } from "@/context/LanguageContext";
 
 export function Footer() {
-  const waHref = buildWhatsAppUrl(siteConfig.whatsapp.defaultMessage);
+  const { t } = useLanguage();
+  const waHref = buildWhatsAppUrl(
+    t(
+      siteConfig.whatsapp.defaultMessage,
+      "नमस्ते, मैं राजस्थान ऑर्गेनिक्स के उत्पादों के बारे में जानकारी लेना चाहता/चाहती हूँ।"
+    )
+  );
   const hasSocial = Boolean(
     siteConfig.social.instagram ||
       siteConfig.social.facebook ||
@@ -36,8 +45,10 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-xs sm:text-sm text-cream/80 leading-relaxed max-w-sm">
-              {siteConfig.tagline} Homemade pickles, traditional Indian spices,
-              and natural food products.
+              {t(
+                "Rajasthan Government Approved Startup | Women-Led by Mrs. Vijaylakshmi Sharma. Homemade pickles, traditional Indian spices, and natural food products.",
+                "राजस्थान सरकार द्वारा अनुमोदित स्टार्टअप | श्रीमती विजयलक्ष्मी शर्मा के नेतृत्व में महिला उद्यम। घर पर बने अचार, पारंपरिक मसाले एवं प्राकृतिक खाद्य उत्पाद।"
+              )}
             </p>
             {siteConfig.fssaiNumber && (
               <p className="mt-2.5 text-xs font-medium text-mustard-soft">
@@ -49,7 +60,7 @@ export function Footer() {
           {/* Column 2: Shop Links */}
           <div className="flex flex-col items-center lg:items-start">
             <h3 className="font-serif text-base font-semibold text-white mb-2">
-              Shop
+              {t("Shop", "खरीदारी")}
             </h3>
             <ul className="space-y-0.5 text-xs sm:text-sm text-cream/80 w-full">
               <li>
@@ -57,7 +68,7 @@ export function Footer() {
                   href="/shop"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Shop All
+                  {t("Shop All", "सभी उत्पाद देखें")}
                 </Link>
               </li>
               <li>
@@ -65,7 +76,7 @@ export function Footer() {
                   href="/category/homemade-pickles"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Homemade Pickles
+                  {t("Homemade Pickles", "घरेलू अचार")}
                 </Link>
               </li>
               <li>
@@ -73,7 +84,7 @@ export function Footer() {
                   href="/category/amla-products"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Amla Products
+                  {t("Amla Products", "आँवला उत्पाद")}
                 </Link>
               </li>
               <li>
@@ -81,7 +92,7 @@ export function Footer() {
                   href="/product/amla-murabba"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Amla Murabba
+                  {t("Amla Murabba", "आँवला मुरब्बा")}
                 </Link>
               </li>
               <li>
@@ -89,7 +100,7 @@ export function Footer() {
                   href="/product/moringa-powder"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Moringa Powder
+                  {t("Moringa Powder", "सहजन पाउडर")}
                 </Link>
               </li>
               <li>
@@ -97,7 +108,7 @@ export function Footer() {
                   href="/pickle-combo-packs"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Combo Packs &amp; Hampers
+                  {t("Combo Packs & Hampers", "कॉम्बो पैक एवं गिफ्ट हैम्पर")}
                 </Link>
               </li>
               <li>
@@ -105,7 +116,7 @@ export function Footer() {
                   href="/bulk-orders"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Bulk &amp; Wholesale
+                  {t("Bulk & Wholesale", "थोक एवं बड़े ऑर्डर")}
                 </Link>
               </li>
             </ul>
@@ -114,7 +125,7 @@ export function Footer() {
           {/* Column 3: Help & Policies */}
           <div className="flex flex-col items-center lg:items-start">
             <h3 className="font-serif text-base font-semibold text-white mb-2">
-              Explore &amp; Policies
+              {t("Explore & Policies", "जानकारी एवं नीतियाँ")}
             </h3>
             <ul className="space-y-0.5 text-xs sm:text-sm text-cream/80 w-full">
               <li>
@@ -122,7 +133,7 @@ export function Footer() {
                   href="/our-farm"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Our Farm
+                  {t("Our Farm", "हमारा खेत")}
                 </Link>
               </li>
               <li>
@@ -130,7 +141,7 @@ export function Footer() {
                   href="/about"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  About Us
+                  {t("About Us", "हमारे बारे में")}
                 </Link>
               </li>
               <li>
@@ -138,7 +149,7 @@ export function Footer() {
                   href="/faqs"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  FAQs
+                  {t("FAQs", "अक्सर पूछे जाने वाले प्रश्न")}
                 </Link>
               </li>
               <li>
@@ -146,7 +157,7 @@ export function Footer() {
                   href="/blog"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Food Journal
+                  {t("Food Journal", "फूड जर्नल (ब्लॉग)")}
                 </Link>
               </li>
               <li>
@@ -154,7 +165,7 @@ export function Footer() {
                   href="/shipping-information"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Shipping &amp; Return Policy
+                  {t("Shipping & Return Policy", "शिपिंग एवं रिटर्न नीति")}
                 </Link>
               </li>
               <li>
@@ -162,7 +173,7 @@ export function Footer() {
                   href="/homemade-pickles-chittorgarh"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Chittorgarh Local
+                  {t("Chittorgarh Local", "चित्तौड़गढ़ लोकल")}
                 </Link>
               </li>
               <li>
@@ -170,7 +181,7 @@ export function Footer() {
                   href="/privacy-policy"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Privacy Policy
+                  {t("Privacy Policy", "गोपनीयता नीति")}
                 </Link>
               </li>
               <li>
@@ -178,7 +189,7 @@ export function Footer() {
                   href="/terms-and-conditions"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
-                  Terms &amp; Conditions
+                  {t("Terms & Conditions", "नियम एवं शर्तें")}
                 </Link>
               </li>
             </ul>
@@ -187,7 +198,8 @@ export function Footer() {
           {/* Column 4: Contact & Social */}
           <div className="col-span-2 lg:col-span-1 pt-5 border-t border-white/15 lg:border-t-0 lg:pt-0 flex flex-col items-center lg:items-start">
             <h3 className="font-serif text-base font-semibold text-white mb-2">
-              Contact{hasSocial ? " & Social" : ""}
+              {t("Contact", "संपर्क")}
+              {hasSocial ? t(" & Social", " एवं सोशल मीडिया") : ""}
             </h3>
             <ul className="space-y-0.5 text-xs sm:text-sm text-cream/85 mb-3">
               <li>
@@ -277,22 +289,25 @@ export function Footer() {
               <p className="text-sm font-semibold text-white">
                 {siteConfig.brandName} —{" "}
                 <span className="text-mustard-soft">
-                  A Subsidiary of ChittorTech
+                  {t("A Subsidiary of ChittorTech", "ChittorTech की सहायक कंपनी")}
                 </span>
               </p>
               <p className="text-xs text-cream/75 leading-relaxed mt-0.5 max-w-xl">
-                Bringing Traditional Rajasthani Homemade Foods &amp; Farm
-                Produce from Chittorgarh. ChittorTech — Parent Company
-                (Technology | Innovation | Business Development).
+                {t(
+                  "Bringing Traditional Rajasthani Homemade Foods & Farm Produce from Chittorgarh. ChittorTech — Parent Company (Technology | Innovation | Business Development).",
+                  "चित्तौड़गढ़ से पारंपरिक राजस्थानी घरेलू खाद्य उत्पाद एवं कृषि उपज। ChittorTech — मूल कंपनी (टेक्नोलॉजी | इनोवेशन | बिज़नेस डेवलपमेंट)।"
+                )}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
             <span className="text-xs text-cream/75">
-              Other Group Brand:{" "}
+              {t("Other Group Brand:", "अन्य ग्रुप ब्रांड:")}{" "}
               <strong className="text-white">Visit Chittorgarh</strong>{" "}
-              <span className="text-cream/65">(Heritage Tourism)</span>
+              <span className="text-cream/65">
+                {t("(Heritage Tourism)", "(हेरिटेज टूरिज्म)")}
+              </span>
             </span>
             <span className="rounded-lg bg-white/10 border border-white/15 px-3 py-1.5 text-xs font-semibold text-white">
               ChittorTech
@@ -309,10 +324,15 @@ export function Footer() {
         </div>
 
         <div className="mt-6 pt-5 border-t border-cream/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/70 text-center sm:text-left">
-          <p>© 2026 {siteConfig.brandName}. All rights reserved.</p>
           <p>
-            Product showcase &amp; direct WhatsApp ordering, no online payment
-            required on site.
+            © 2026 {siteConfig.brandName}.{" "}
+            {t("All rights reserved.", "सर्वाधिकार सुरक्षित।")}
+          </p>
+          <p>
+            {t(
+              "Product showcase & direct WhatsApp ordering, no online payment required on site.",
+              "उत्पाद प्रदर्शनी एवं सीधा व्हाट्सऐप ऑर्डर, वेबसाइट पर ऑनलाइन भुगतान की आवश्यकता नहीं।"
+            )}
           </p>
         </div>
       </div>

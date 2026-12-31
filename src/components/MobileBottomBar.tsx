@@ -5,14 +5,24 @@ import { usePathname } from "next/navigation";
 import { Package, ShoppingBag } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
+import { useLanguage } from "@/context/LanguageContext";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function MobileBottomBar() {
   const pathname = usePathname();
+  const { t } = useLanguage();
 
-  const waHref = buildWhatsAppUrl(siteConfig.whatsapp.defaultMessage);
+  const waHref = buildWhatsAppUrl(
+    t(
+      siteConfig.whatsapp.defaultMessage,
+      "नमस्ते, मैं राजस्थान ऑर्गेनिक्स के उत्पादों के बारे में जानकारी लेना चाहता/चाहती हूँ।"
+    )
+  );
   const bulkWaHref = buildWhatsAppUrl(
-    "Hello Rajasthan Organics, I would like to enquire about bulk orders or custom product details."
+    t(
+      "Hello Rajasthan Organics, I would like to enquire about bulk orders or custom product details.",
+      "नमस्ते राजस्थान ऑर्गेनिक्स, मैं थोक ऑर्डर या उत्पादों की जानकारी के बारे में पूछना चाहता/चाहती हूँ।"
+    )
   );
 
   return (
@@ -31,7 +41,7 @@ export function MobileBottomBar() {
           }`}
         >
           <ShoppingBag className="w-4.5 h-4.5 text-forest" />
-          <span>Shop All</span>
+          <span>{t("Shop All", "सभी उत्पाद")}</span>
         </Link>
 
         {/* 2. Highlighted Center WhatsApp Order */}
@@ -43,7 +53,7 @@ export function MobileBottomBar() {
           className="flex items-center justify-center gap-1.5 min-h-[46px] rounded-xl bg-whatsapp hover:bg-whatsapp-hover active:scale-[0.98] text-white text-xs font-semibold shadow-sm transition-all px-2"
         >
           <WhatsAppIcon className="w-4 h-4 shrink-0" />
-          <span>WhatsApp</span>
+          <span>{t("WhatsApp", "व्हाट्सऐप")}</span>
         </a>
 
         {/* 3. Bulk / Custom WhatsApp Enquiry */}
@@ -57,7 +67,7 @@ export function MobileBottomBar() {
           className="flex flex-col items-center justify-center gap-0.5 min-h-[46px] rounded-xl text-[11px] font-semibold text-charcoal hover:bg-cream transition-colors"
         >
           <Package className="w-4.5 h-4.5 text-forest" />
-          <span>Bulk Enquire</span>
+          <span>{t("Bulk Enquire", "थोक पूछताछ")}</span>
         </a>
       </div>
     </nav>

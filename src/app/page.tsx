@@ -16,6 +16,8 @@ import { products } from "@/data/products";
 import { CREAM_BLUR_DATA_URL } from "@/lib/image-utils";
 import { ProductCard } from "@/components/ProductCard";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { T } from "@/components/T";
+import { CategoryCard } from "@/components/CategoryCard";
 import { Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { getFAQPageSchema } from "@/lib/seo";
@@ -75,23 +77,35 @@ const TRUST_ITEMS = [
 const HOME_FAQS = [
   {
     question: "How do I place an order at Rajasthan Organics?",
+    questionHi: "राजस्थान ऑर्गेनिक्स पर ऑर्डर कैसे करें?",
     answer:
       "Select your preferred product and pack size on our website, then click Order on WhatsApp. Share your delivery address and PIN code on WhatsApp (+91 7597901057) to confirm availability, delivery charges, and payment.",
+    answerHi:
+      "वेबसाइट पर अपना पसंदीदा उत्पाद और पैक साइज चुनें, फिर 'व्हाट्सऐप पर ऑर्डर करें' पर क्लिक करें। उपलब्धता, डिलीवरी शुल्क और भुगतान कन्फर्म करने के लिए व्हाट्सऐप (+91 7597901057) पर अपना पता और पिन कोड भेजें।",
   },
   {
     question: "Are delivery charges included in the product price?",
+    questionHi: "क्या डिलीवरी शुल्क उत्पाद की कीमत में शामिल है?",
     answer:
       "No, delivery charges are extra and depend on your delivery PIN code, parcel weight, and destination. Our team confirms the shipping amount on WhatsApp before dispatch.",
+    answerHi:
+      "नहीं, डिलीवरी शुल्क अतिरिक्त है और यह आपके पिन कोड, पार्सल के वजन और स्थान पर निर्भर करता है। हमारी टीम डिस्पैच से पहले व्हाट्सऐप पर शिपिंग शुल्क बताती है।",
   },
   {
     question: "Do you offer bulk or wholesale packs above 2kg?",
+    questionHi: "क्या 2 किलो से बड़े थोक या होलसेल पैक उपलब्ध हैं?",
     answer:
       "Yes! Larger packets and bulk orders are available on request for families, events, retailers, and restaurants. Visit our Bulk Orders or Wholesale page to enquire on WhatsApp.",
+    answerHi:
+      "जी हाँ! परिवारों, समारोहों, रिटेलर्स और रेस्टोरेंट्स के लिए अनुरोध पर बड़े पैक और थोक ऑर्डर उपलब्ध हैं। व्हाट्सऐप पर पूछताछ के लिए हमारे थोक ऑर्डर या होलसेल पेज पर जाएं।",
   },
   {
     question: "Where is Rajasthan Organics located?",
+    questionHi: "राजस्थान ऑर्गेनिक्स कहाँ स्थित है?",
     answer:
       "We operate from Chittorgarh, Rajasthan, India, with our own agricultural farm where we cultivate moringa and prepare traditional homemade pickles and amla products.",
+    answerHi:
+      "हमारा संचालन चित्तौड़गढ़, राजस्थान, भारत से होता है, जहाँ हमारे अपने कृषि खेत में सहजन (मोरिंगा) उगाया जाता है और पारंपरिक घरेलू अचार व आँवला उत्पाद तैयार किए जाते हैं।",
   },
 ];
 
@@ -109,25 +123,32 @@ export default function HomePage() {
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/12 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 text-xs font-medium tracking-wider uppercase text-mustard-soft mb-4 animate-fade-up">
               <CheckCircle2 className="w-3.5 h-3.5 text-mustard shrink-0" />
-              <span>Chittorgarh, Rajasthan · Farm-to-Home</span>
+              <span>
+                <T
+                  en="Rajasthan Govt. Approved Startup · Women-Led · Chittorgarh"
+                  hi="राजस्थान सरकार द्वारा अनुमोदित स्टार्टअप · महिला उद्यम · चित्तौड़गढ़"
+                />
+              </span>
             </span>
 
             <h1
               style={{ animationDelay: "100ms" }}
               className="font-serif text-fluid-hero font-bold tracking-tight text-white mb-4 animate-fade-up"
             >
-              Traditional Rajasthani Homemade Pickles &amp; Farm-to-Home Food
-              Products
+              <T
+                en="Traditional Rajasthani Homemade Pickles & Farm-to-Home Food Products"
+                hi="पारंपरिक राजस्थानी घरेलू अचार एवं खेत से सीधे आपके घर तक पहुँचने वाले खाद्य उत्पाद"
+              />
             </h1>
 
             <p
               style={{ animationDelay: "200ms" }}
               className="text-base sm:text-lg text-cream/90 leading-relaxed mb-7 max-w-xl animate-fade-up"
             >
-              Rajasthan Organics brings traditional homemade food products and
-              authentic Rajasthani flavours to your family. Based in
-              Chittorgarh, Rajasthan, we are committed to carefully selected
-              ingredients, traditional preparation and direct customer service.
+              <T
+                en="Rajasthan Organics is a Rajasthan Government Approved Startup led by Mrs. Vijaylakshmi Sharma in Chittorgarh. We bring traditional homemade pickles, amla murabba, and farm-grown moringa powder directly to your home."
+                hi="राजस्थान ऑर्गेनिक्स, चित्तौड़गढ़ में श्रीमती विजयलक्ष्मी शर्मा के नेतृत्व में संचालित राजस्थान सरकार द्वारा अनुमोदित एक महिला उद्यम है। हम पारंपरिक घरेलू अचार, आँवला मुरब्बा और अपने खेत का सहजन पाउडर सीधे आपके घर तक पहुँचाते हैं।"
+              />
             </p>
 
             <div
@@ -138,7 +159,9 @@ export default function HomePage() {
                 href="/shop"
                 className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-mustard hover:bg-mustard/90 active:scale-[0.98] text-forest-deep font-semibold text-base px-7 min-h-[48px] shadow-md transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                <span>Explore Products</span>
+                <span>
+                  <T en="Explore Products" hi="उत्पाद देखें" />
+                </span>
                 <ArrowRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
               </Link>
               <WhatsAppButton
@@ -160,25 +183,7 @@ export default function HomePage() {
         <div className="flex items-start gap-3.5 overflow-x-auto px-5 pr-12 snap-x snap-mandatory no-scrollbar">
           {homepageCategories.map((cat, idx) => (
             <Reveal key={cat.slug} delayMs={idx * 45}>
-              <Link
-                href={`/category/${cat.slug}`}
-                className="snap-start flex flex-col items-center gap-2 shrink-0 w-[76px] text-center active:scale-95 transition-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-xl py-1"
-              >
-                <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-mustard/50 bg-cream shadow-xs">
-                  <Image
-                    src={cat.image}
-                    alt={cat.imageAlt}
-                    fill
-                    sizes="64px"
-                    placeholder="blur"
-                    blurDataURL={CREAM_BLUR_DATA_URL}
-                    className="object-cover object-center"
-                  />
-                </div>
-                <span className="text-xs font-medium text-charcoal leading-tight line-clamp-2">
-                  {cat.name}
-                </span>
-              </Link>
+              <CategoryCard category={cat} variant="mobile" />
             </Reveal>
           ))}
         </div>
@@ -194,17 +199,17 @@ export default function HomePage() {
           <div className="flex items-end justify-between gap-4 mb-8">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
-                Browse Our Pantry
+                <T en="Browse Our Pantry" hi="हमारा संग्रह देखें" />
               </p>
               <h2 className="font-serif text-fluid-h2 font-bold text-forest">
-                Shop by Category
+                <T en="Shop by Category" hi="श्रेणी के अनुसार चुनें" />
               </h2>
             </div>
             <Link
               href="/shop"
               className="group inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf transition-colors min-h-[44px] px-2 shrink-0"
             >
-              <span>View All</span>
+              <span><T en="View All" hi="सभी देखें" /></span>
               <ArrowRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
             </Link>
           </div>
@@ -213,30 +218,7 @@ export default function HomePage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
           {homepageCategories.map((category, idx) => (
             <Reveal key={category.slug} delayMs={(idx % 4) * 70}>
-              <Link
-                href={`/category/${category.slug}`}
-                className="group rounded-2xl bg-white border border-border/80 overflow-hidden shadow-xs md:hover:-translate-y-1 md:hover:shadow-lg active:scale-[0.98] motion-safe:transition-all motion-safe:duration-200 flex flex-col h-full"
-              >
-                <div className="relative aspect-square w-full bg-cream overflow-hidden">
-                  <Image
-                    src={category.image}
-                    alt={category.imageAlt}
-                    fill
-                    sizes="(max-width: 768px) 50vw, 25vw"
-                    placeholder="blur"
-                    blurDataURL={CREAM_BLUR_DATA_URL}
-                    className="object-cover object-center motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500"
-                  />
-                </div>
-                <div className="p-3.5 sm:p-4 flex-1 flex flex-col">
-                  <h3 className="font-serif text-fluid-h3 font-semibold text-charcoal group-hover:text-forest transition-colors">
-                    {category.name}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted mt-1 line-clamp-2">
-                    {category.shortDescription}
-                  </p>
-                </div>
-              </Link>
+              <CategoryCard category={category} variant="desktop" />
             </Reveal>
           ))}
         </div>
@@ -249,17 +231,17 @@ export default function HomePage() {
             <div className="flex items-end justify-between gap-4 mb-8">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
-                  Customer Favourites
+                  <T en="Customer Favourites" hi="ग्राहकों की पसंद" />
                 </p>
                 <h2 className="font-serif text-fluid-h2 font-bold text-forest">
-                  Bestselling Products
+                  <T en="Bestselling Products" hi="सबसे लोकप्रिय उत्पाद" />
                 </h2>
               </div>
               <Link
                 href="/shop?filter=bestsellers"
                 className="group inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf transition-colors min-h-[44px] px-2 shrink-0"
               >
-                <span>See All</span>
+                <span><T en="See All" hi="सभी देखें" /></span>
                 <ArrowRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
               </Link>
             </div>
@@ -296,31 +278,30 @@ export default function HomePage() {
 
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-2">
-                Our Farm in Chittorgarh
+                <T en="Our Farm in Chittorgarh" hi="चित्तौड़गढ़ में हमारा खेत" />
               </p>
               <h2 className="font-serif text-fluid-h2 font-bold text-forest mb-4">
-                From Our Farm to Your Home.
+                <T en="From Our Farm to Your Home." hi="हमारे खेत से सीधे आपके घर तक।" />
               </h2>
               <p className="text-base text-muted leading-relaxed mb-6">
-                We cultivate moringa and agricultural ingredients on our own
-                farm in Chittorgarh, Rajasthan, sun-dry amla through careful
-                traditional methods, and prepare small-batch pickles and murabba
-                by hand—without buying ready-made products from random
-                suppliers.
+                <T
+                  en="We cultivate moringa and agricultural ingredients on our own farm in Chittorgarh, Rajasthan, sun-dry amla through careful traditional methods, and prepare small-batch pickles and murabba by hand—without buying ready-made products from random suppliers."
+                  hi="हम चित्तौड़गढ़, राजस्थान स्थित अपने खेत में सहजन (मोरिंगा) और अन्य कृषि उत्पाद उगाते हैं, आँवले को पारंपरिक तरीके से धूप में सुखाते हैं, और छोटे बैच में हाथ से अचार व मुरब्बा तैयार करते हैं—बिना किसी बाहरी रेडीमेड सप्लायर से खरीदे।"
+                />
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
                   href="/our-farm"
                   className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-forest hover:bg-forest-deep text-white text-sm sm:text-base font-medium px-6 min-h-[48px] transition-colors"
                 >
-                  <span>Explore Our Farm</span>
+                  <span><T en="Explore Our Farm" hi="हमारा खेत देखें" /></span>
                   <ArrowRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
                 </Link>
                 <Link
                   href="/quality-and-preparation"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-forest/30 text-forest hover:bg-forest hover:text-white text-sm sm:text-base font-medium px-6 min-h-[48px] transition-colors"
                 >
-                  <span>How We Prepare</span>
+                  <span><T en="How We Prepare" hi="हम कैसे बनाते हैं" /></span>
                 </Link>
               </div>
             </div>
@@ -334,10 +315,13 @@ export default function HomePage() {
           <Reveal>
             <div className="text-center max-w-2xl mx-auto mb-10">
               <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
-                Quality &amp; Packaging
+                <T en="Quality & Packaging" hi="गुणवत्ता एवं पैकेजिंग" />
               </p>
               <h2 className="font-serif text-fluid-h2 font-bold text-forest">
-                Why Choose {siteConfig.brandName}?
+                <T
+                  en={`Why Choose ${siteConfig.brandName}?`}
+                  hi="राजस्थान ऑर्गेनिक्स क्यों चुनें?"
+                />
               </h2>
             </div>
           </Reveal>
@@ -374,68 +358,71 @@ export default function HomePage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="rounded-2xl bg-white border border-border p-6 shadow-xs flex flex-col">
                 <span className="text-xs font-semibold uppercase tracking-wider text-leaf mb-2">
-                  Retail &amp; Family Packs
+                  <T en="Retail & Family Packs" hi="रिटेल एवं पारिवारिक पैक" />
                 </span>
                 <h2 className="font-serif text-xl font-bold text-forest mb-2">
-                  How to Order
+                  <T en="How to Order" hi="ऑर्डर कैसे करें" />
                 </h2>
                 <p className="text-sm text-muted leading-relaxed mb-4 flex-1">
-                  Pick your pack size (500g, 1kg, 2kg, or 5kg), tap WhatsApp, and
-                  share your PIN code. Delivery charges are extra and confirmed
-                  before dispatch.
+                  <T
+                    en="Pick your pack size (500g, 1kg, 2kg, or 5kg), tap WhatsApp, and share your PIN code. Delivery charges are extra and confirmed before dispatch."
+                    hi="अपना पैक साइज (500 ग्राम, 1 किलो, 2 किलो या 5 किलो) चुनें, व्हाट्सऐप पर टैप करें और अपना पिन कोड भेजें। डिलीवरी शुल्क अतिरिक्त है और डिस्पैच से पहले बताया जाता है।"
+                  />
                 </p>
                 <Link
                   href="/shipping-information"
                   className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf"
                 >
-                  <span>Delivery &amp; Return Policy</span>
+                  <span><T en="Delivery & Return Policy" hi="डिलीवरी एवं रिटर्न नीति" /></span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
 
               <div className="rounded-2xl bg-white border border-border p-6 shadow-xs flex flex-col">
                 <span className="text-xs font-semibold uppercase tracking-wider text-leaf mb-2">
-                  Events &amp; Large Packs
+                  <T en="Events & Large Packs" hi="समारोह एवं बड़े पैक" />
                 </span>
                 <h2 className="font-serif text-xl font-bold text-forest mb-2">
-                  Bulk &amp; Gifting Enquiries
+                  <T en="Bulk & Gifting Enquiries" hi="थोक एवं गिफ्टिंग पूछताछ" />
                 </h2>
                 <p className="text-sm text-muted leading-relaxed mb-4 flex-1">
-                  Need larger packs above 2kg, combo packs, or festive hampers?
-                  Explore our proposed assortments and confirm custom pricing on
-                  WhatsApp.
+                  <T
+                    en="Need larger packs above 2kg, combo packs, or festive hampers? Explore our proposed assortments and confirm custom pricing on WhatsApp."
+                    hi="क्या आपको 2 किलो से बड़े पैक, कॉम्बो पैक या त्योहारों के लिए गिफ्ट हैम्पर चाहिए? हमारे विकल्प देखें और व्हाट्सऐप पर कस्टम कीमत जानें।"
+                  />
                 </p>
                 <div className="flex flex-wrap gap-4 text-sm font-semibold">
                   <Link href="/bulk-orders" className="text-forest hover:text-leaf">
-                    Bulk Orders →
+                    <T en="Bulk Orders →" hi="थोक ऑर्डर →" />
                   </Link>
                   <Link href="/gift-hampers" className="text-forest hover:text-leaf">
-                    Gift Hampers →
+                    <T en="Gift Hampers →" hi="गिफ्ट हैम्पर →" />
                   </Link>
                 </div>
               </div>
 
               <div className="rounded-2xl bg-white border border-border p-6 shadow-xs flex flex-col">
                 <span className="text-xs font-semibold uppercase tracking-wider text-leaf mb-2">
-                  B2B Supply
+                  <T en="B2B Supply" hi="बी2बी (B2B) सप्लाई" />
                 </span>
                 <h2 className="font-serif text-xl font-bold text-forest mb-2">
-                  Wholesale &amp; Distributors
+                  <T en="Wholesale & Distributors" hi="होलसेल एवं डिस्ट्रीब्यूटर्स" />
                 </h2>
                 <p className="text-sm text-muted leading-relaxed mb-4 flex-1">
-                  Grocery stores, organic shops, restaurants, and retailers can
-                  connect directly on WhatsApp for wholesale enquiries and
-                  partnership terms.
+                  <T
+                    en="Grocery stores, organic shops, restaurants, and retailers can connect directly on WhatsApp for wholesale enquiries and partnership terms."
+                    hi="किराना स्टोर, ऑर्गेनिक शॉप, रेस्टोरेंट और रिटेलर्स होलसेल पूछताछ व पार्टनरशिप शर्तों के लिए सीधे व्हाट्सऐप पर संपर्क कर सकते हैं।"
+                  />
                 </p>
                 <div className="flex flex-wrap gap-4 text-sm font-semibold">
                   <Link href="/wholesale" className="text-forest hover:text-leaf">
-                    Wholesale →
+                    <T en="Wholesale →" hi="होलसेल →" />
                   </Link>
                   <Link
                     href="/distributor-partnership"
                     className="text-forest hover:text-leaf"
                   >
-                    Distributors →
+                    <T en="Distributors →" hi="डिस्ट्रीब्यूटर्स →" />
                   </Link>
                 </div>
               </div>
@@ -449,10 +436,10 @@ export default function HomePage() {
         <Reveal>
           <div className="text-center mb-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
-              Common Questions
+              <T en="Common Questions" hi="सामान्य प्रश्न" />
             </p>
             <h2 className="font-serif text-fluid-h2 font-bold text-forest">
-              Frequently Asked Questions
+              <T en="Frequently Asked Questions" hi="अक्सर पूछे जाने वाले प्रश्न" />
             </h2>
           </div>
 
@@ -460,10 +447,10 @@ export default function HomePage() {
             {HOME_FAQS.map((faq) => (
               <div key={faq.question} className="p-5 sm:p-6">
                 <h3 className="font-serif text-base sm:text-lg font-bold text-forest mb-1.5">
-                  {faq.question}
+                  <T en={faq.question} hi={faq.questionHi} />
                 </h3>
                 <p className="text-sm text-muted leading-relaxed">
-                  {faq.answer}
+                  <T en={faq.answer} hi={faq.answerHi} />
                 </p>
               </div>
             ))}
@@ -474,7 +461,7 @@ export default function HomePage() {
               href="/faqs"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf"
             >
-              <span>View All FAQs</span>
+              <span><T en="View All FAQs" hi="सभी प्रश्न देखें" /></span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -487,14 +474,19 @@ export default function HomePage() {
           <Reveal>
             <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3.5 py-1 text-xs font-medium text-mustard-soft mb-4">
               <Leaf className="w-3.5 h-3.5 text-mustard" />
-              <span>Chittorgarh, Rajasthan</span>
+              <span><T en="Chittorgarh, Rajasthan" hi="चित्तौड़गढ़, राजस्थान" /></span>
             </div>
             <h2 className="font-serif text-fluid-h2 font-bold mb-4">
-              Interested in Our Homemade Products?
+              <T
+                en="Interested in Our Homemade Products?"
+                hi="क्या आप हमारे घरेलू उत्पाद खरीदना चाहते हैं?"
+              />
             </h2>
             <p className="text-base sm:text-lg text-cream/90 leading-relaxed mb-8 max-w-2xl mx-auto">
-              Explore our collection and connect with us directly on WhatsApp
-              for product details, availability, and delivery charges.
+              <T
+                en="Explore our collection and connect with us directly on WhatsApp for product details, availability, and delivery charges."
+                hi="हमारा संग्रह देखें और उत्पादों की जानकारी, उपलब्धता व डिलीवरी शुल्क जानने के लिए सीधे व्हाट्सऐप पर जुड़ें।"
+              />
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
               <WhatsAppButton
@@ -507,7 +499,7 @@ export default function HomePage() {
                 href="/homemade-pickles-chittorgarh"
                 className="w-full sm:w-auto inline-flex items-center justify-center rounded-full border-2 border-white/40 hover:bg-white hover:text-forest text-white font-medium text-base px-7 min-h-[48px] transition-colors"
               >
-                Chittorgarh Local Info
+                <T en="Chittorgarh Local Info" hi="चित्तौड़गढ़ लोकल जानकारी" />
               </Link>
             </div>
           </Reveal>

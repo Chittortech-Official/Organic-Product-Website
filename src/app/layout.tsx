@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Noto_Sans_Devanagari,
+  Playfair_Display,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { LanguageProvider } from "@/context/LanguageContext";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
@@ -20,6 +25,12 @@ const playfair = Playfair_Display({
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
+  display: "swap",
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  variable: "--font-devanagari",
   display: "swap",
 });
 
@@ -82,7 +93,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${playfair.variable} ${jakarta.variable} h-full antialiased`}
+      className={`${playfair.variable} ${jakarta.variable} ${notoDevanagari.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream text-charcoal">
         {gaId && (
@@ -108,14 +119,16 @@ gtag('config', '${gaId}');`}
         </a>
         <JsonLd data={getOrganizationSchema()} />
         <JsonLd data={getWebsiteSchema()} />
-        <Header />
-        <main id="main-content" className="flex-1">
-          <PageBackBar />
-          {children}
-        </main>
-        <Footer />
-        <FloatingWhatsApp />
-        <MobileBottomBar />
+        <LanguageProvider>
+          <Header />
+          <main id="main-content" className="flex-1">
+            <PageBackBar />
+            {children}
+          </main>
+          <Footer />
+          <FloatingWhatsApp />
+          <MobileBottomBar />
+        </LanguageProvider>
       </body>
     </html>
   );

@@ -7,6 +7,8 @@ import { ChevronDown, Phone, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { mobileNavGroups } from "@/config/navigation";
 import { trackCallClick } from "@/lib/whatsapp";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateNavLabel } from "@/i18n/nav";
 import { NavLink } from "./NavLink";
 import { WhatsAppButton } from "./WhatsAppButton";
 
@@ -17,6 +19,7 @@ interface MobileNavProps {
 }
 
 export function MobileNav({ open, onClose, toggleButtonRef }: MobileNavProps) {
+  const { locale, t } = useLanguage();
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
@@ -119,7 +122,7 @@ export function MobileNav({ open, onClose, toggleButtonRef }: MobileNavProps) {
                 {siteConfig.brandName}
               </span>
               <span className="text-[10px] uppercase tracking-widest text-muted block truncate">
-                {siteConfig.brandSubtext}
+                {t(siteConfig.brandSubtext, "घरेलू एवं पारंपरिक खाद्य उत्पाद")}
               </span>
             </div>
           </Link>
@@ -143,7 +146,7 @@ export function MobileNav({ open, onClose, toggleButtonRef }: MobileNavProps) {
           {mobileNavGroups.map((group) => (
             <div key={group.heading}>
               <p className="px-3.5 text-[11px] font-bold uppercase tracking-widest text-leaf mb-1.5">
-                {group.heading}
+                {translateNavLabel(group.heading, locale)}
               </p>
               <div className="space-y-0.5">
                 {group.items.map((item) => {
@@ -155,7 +158,7 @@ export function MobileNav({ open, onClose, toggleButtonRef }: MobileNavProps) {
                           <div className="flex-1 min-w-0">
                             <NavLink
                               href={item.href}
-                              label={item.label}
+                              label={translateNavLabel(item.label, locale)}
                               icon={item.icon}
                               variant="mobile"
                               onClick={onClose}

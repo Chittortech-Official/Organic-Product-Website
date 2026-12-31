@@ -1,7 +1,18 @@
 "use client";
 
 import { buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
+import { useLanguage } from "@/context/LanguageContext";
 import { WhatsAppIcon } from "./WhatsAppIcon";
+
+const waLabelHi: Record<string, string> = {
+  "Order on WhatsApp": "व्हाट्सऐप पर ऑर्डर करें",
+  "Chat on WhatsApp": "व्हाट्सऐप पर चैट करें",
+  "Chat With Us on WhatsApp": "व्हाट्सऐप पर हमसे बात करें",
+  "WhatsApp Us": "व्हाट्सऐप करें",
+  "Contact Us on WhatsApp": "व्हाट्सऐप पर संपर्क करें",
+  "Enquire on WhatsApp": "व्हाट्सऐप पर पूछताछ करें",
+  "Order": "ऑर्डर",
+};
 
 interface WhatsAppButtonProps {
   message?: string;
@@ -24,6 +35,8 @@ export function WhatsAppButton({
   className = "",
   fullWidth = false,
 }: WhatsAppButtonProps) {
+  const { locale } = useLanguage();
+  const displayLabel = locale === "hi" ? waLabelHi[label] ?? label : label;
   const href = buildWhatsAppUrl(message);
 
   const variantClasses: Record<
@@ -54,7 +67,7 @@ export function WhatsAppButton({
       } ${variantClasses[variant]} ${fullWidth ? "w-full" : ""} ${className}`}
     >
       <WhatsAppIcon className="w-4 h-4 shrink-0" />
-      <span>{label}</span>
+      <span>{displayLabel}</span>
     </a>
   );
 }

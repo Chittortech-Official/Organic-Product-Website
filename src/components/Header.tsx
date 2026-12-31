@@ -11,20 +11,51 @@ import { SearchBar } from "./SearchBar";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { NavLink } from "./NavLink";
 import { MobileNav } from "./MobileNav";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useLanguage } from "@/context/LanguageContext";
+import { translateNavLabel } from "@/i18n/nav";
 
 export function Header() {
+  const { locale, t } = useLanguage();
   const [announcementIdx, setAnnouncementIdx] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const menuToggleRef = useRef<HTMLButtonElement>(null);
 
+  const announcements = [
+    {
+      id: "gov-women-led",
+      text: t(
+        "Rajasthan Government Approved Startup | Proudly Women-Led by Vijaylakshmi Sharma",
+        "राजस्थान सरकार द्वारा अनुमोदित स्टार्टअप | विजयलक्ष्मी शर्मा के नेतृत्व में महिला उद्यम"
+      ),
+      href: "/about",
+    },
+    {
+      id: "traditional",
+      text: t(
+        "Traditional Homemade Pickles, Amla Murabba & Moringa Powder",
+        "पारंपरिक घरेलू अचार, आँवला मुरब्बा एवं सहजन पाउडर"
+      ),
+      href: "/shop",
+    },
+    {
+      id: "whatsapp",
+      text: t(
+        "Order & Enquire Directly on WhatsApp (+917597901057)",
+        "सीधे व्हाट्सऐप पर ऑर्डर एवं जानकारी प्राप्त करें (+917597901057)"
+      ),
+      href: "/contact",
+    },
+  ];
+
   useEffect(() => {
     const timer = setInterval(() => {
-      setAnnouncementIdx((prev) => (prev + 1) % siteConfig.announcements.length);
+      setAnnouncementIdx((prev) => (prev + 1) % announcements.length);
     }, 4500);
     return () => clearInterval(timer);
-  }, []);
+  }, [announcements.length]);
 
   useEffect(() => {
     function onScroll() {
@@ -35,7 +66,7 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const currentAnnouncement = siteConfig.announcements[announcementIdx];
+  const currentAnnouncement = announcements[announcementIdx % announcements.length];
 
   return (
     <>
@@ -95,7 +126,7 @@ export function Header() {
                     {siteConfig.brandName}
                   </span>
                   <span className="hidden sm:block text-[11px] uppercase tracking-widest text-muted mt-0.5 truncate">
-                    {siteConfig.brandSubtext}
+                    {t(siteConfig.brandSubtext, "घरेलू एवं पारंपरिक खाद्य उत्पाद")}
                   </span>
                 </div>
               </Link>
@@ -106,8 +137,15 @@ export function Header() {
               <SearchBar />
             </div>
 
-            {/* Right: Phone + Search Toggle (Mobile) + WhatsApp */}
-            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+            {/* Right: Language Switcher + Phone + Search Toggle (Mobile) + WhatsApp */}
+            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+              <div className="sm:hidden">
+                <LanguageSwitcher compact />
+              </div>
+              <div className="hidden sm:block">
+                <LanguageSwitcher />
+              </div>
+
               <a
                 href={`tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`}
                 onClick={() => trackCallClick("header_desktop")}
@@ -123,7 +161,11 @@ export function Header() {
                   setMobileSearchOpen((prev) => !prev);
                   setMobileOpen(false);
                 }}
-                aria-label={mobileSearchOpen ? "Close search" : "Search products"}
+                aria-label={
+                  mobileSearchOpen
+                    ? t("Close search", "खोज बंद करें")
+                    : t("Search products", "उत्पाद खोजें")
+                }
                 aria-expanded={mobileSearchOpen}
                 className={`lg:hidden min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-full border transition-all active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard ${mobileSearchOpen
                     ? "border-forest bg-forest text-white"
@@ -139,7 +181,7 @@ export function Header() {
 
               <div className="sm:hidden">
                 <WhatsAppButton
-                  label="Order"
+                  label={t("Order", "ऑर्डर")}
                   location="header_mobile"
                   variant="compact"
                   className="min-h-[36px] px-2.5 gap-1 text-xs font-semibold shadow-xs"
@@ -148,7 +190,7 @@ export function Header() {
 
               <div className="hidden sm:block">
                 <WhatsAppButton
-                  label="WhatsApp Us"
+                  label={t("WhatsApp Us", "व्हाट्सऐप करें")}
                   location="header"
                   variant="header"
                 />
@@ -175,7 +217,7 @@ export function Header() {
                     href={item.href}
                     className="inline-flex items-center gap-1 py-1.5 text-sm font-medium text-charcoal hover:text-forest transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                   >
-                    <span>{item.label}</span>
+                    <span>{translateNavLabel(item.label, locale)}</span>
                     <ChevronDown className="w-3.5 h-3.5 motion-safe:transition-transform group-hover:rotate-180" />
                   </Link>
                   <div className="invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 motion-safe:transition-all motion-safe:duration-150 absolute left-0 top-full pt-2 z-50 w-58">
@@ -186,7 +228,7 @@ export function Header() {
                           href={sub.href}
                           className="block px-4 py-2 text-sm text-charcoal hover:bg-cream hover:text-forest transition-colors"
                         >
-                          {sub.label}
+                          {translateNavLabel(sub.label, locale)}
                         </Link>
                       ))}
                     </div>
@@ -196,7 +238,7 @@ export function Header() {
                 <NavLink
                   key={item.href}
                   href={item.href}
-                  label={item.label}
+                  label={translateNavLabel(item.label, locale)}
                   variant="desktop"
                 />
               )
