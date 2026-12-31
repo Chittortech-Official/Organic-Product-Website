@@ -25,7 +25,7 @@ export const siteConfig = {
     number: "917597901057",
     displayNumber: "+91 7597901057",
     defaultMessage:
-      "Hello, I am visiting Rajasthan Organics and would like to know more about your homemade products.",
+      "Hello Rajasthan Organics, I am visiting your website and would like to know more about your homemade products.",
   },
 
   // Business Contact Details
@@ -37,7 +37,7 @@ export const siteConfig = {
     deliveryAreas: "Pan-India shipping enquiries via WhatsApp",
   },
 
-  // Compliance (add your FSSAI Registration / License number when available)
+  // Compliance (FSSAI registration is currently under process; leave empty until issued)
   fssaiNumber: "",
 
   // Social Media Links (leave empty until real profile URLs are provided)
@@ -51,22 +51,22 @@ export const siteConfig = {
   announcements: [
     {
       id: "traditional",
-      text: "100% Organic Homemade Pickles, Amla Murabba & Moringa Powder",
+      text: "Traditional Homemade Pickles, Amla Murabba & Moringa Powder",
       href: "/shop",
     },
     {
-      id: "pickles",
-      text: "Discover Our Homemade Pickles — Amla, Mango, Lemon & More",
-      href: "/category/homemade-pickles",
+      id: "farm",
+      text: "From Our Farm in Chittorgarh, Rajasthan to Your Home",
+      href: "/our-farm",
     },
     {
-      id: "natural",
-      text: "Explore Amla Murabba & Pure Moringa Leaf Powder",
-      href: "/product/moringa-powder",
+      id: "bulk",
+      text: "Retail & Bulk Orders Available — Enquire on WhatsApp",
+      href: "/bulk-orders",
     },
     {
       id: "whatsapp",
-      text: "Order & Enquire Directly on WhatsApp",
+      text: "Order & Enquire Directly on WhatsApp (+91 7597901057)",
       href: "/contact",
     },
   ] as AnnouncementItem[],
@@ -77,5 +77,6 @@ export const siteConfig = {
   analytics: {
     gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "",
     googleSiteVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
+    bingSiteVerification: process.env.NEXT_PUBLIC_BING_VERIFICATION || "",
   },
 } as const;

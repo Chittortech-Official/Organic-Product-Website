@@ -86,7 +86,7 @@ const FARM_TO_HOME_STEPS = [
 ];
 
 const PURITY_COMMITMENTS = [
-  "100% organic ingredients and products, as represented by our brand.",
+  "Carefully selected farm-sourced and traditional agricultural ingredients.",
   "No intentional adulteration or unnecessary mixing.",
   "Traditional preparation techniques passed down through Indian kitchens.",
   "Careful raw-material selection and hand-prepared small batches.",

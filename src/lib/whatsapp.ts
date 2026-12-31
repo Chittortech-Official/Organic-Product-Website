@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { trackEvent } from "./analytics";
 
 /**
  * Generates an official WhatsApp click-to-chat URL using the central
@@ -12,90 +13,70 @@ export function buildWhatsAppUrl(message?: string): string {
 
 /**
  * Builds a product-specific WhatsApp enquiry message, including the
- * selected weight/size option when provided.
+ * selected weight/size option, quantity, and product page URL when provided.
  */
 export function buildProductWhatsAppMessage(params: {
   productName: string;
   selectedSize?: string;
   selectedPrice?: number;
+  quantity?: number;
+  productSlug?: string;
   customTemplate?: string;
 }): string {
-  const { productName, selectedSize, selectedPrice, customTemplate } = params;
+  const {
+    productName,
+    selectedSize,
+    selectedPrice,
+    quantity,
+    productSlug,
+    customTemplate,
+  } = params;
 
   if (selectedSize) {
+    const qtyText = quantity && quantity > 1 ? `, Qty: ${quantity}` : "";
     const priceText =
       typeof selectedPrice === "number" ? ` (Rs. ${selectedPrice})` : "";
-    return `Hello, I am interested in purchasing ${productName} - ${selectedSize}${priceText}. Please share availability and ordering details.`;
+    const urlText = productSlug
+      ? ` (${siteConfig.siteUrl}/product/${productSlug})`
+      : "";
+    return `Hello Rajasthan Organics, I am interested in ${productName}, ${selectedSize} pack${qtyText}${priceText}. Please confirm availability and delivery charges for my PIN code.${urlText}`;
   }
 
   if (customTemplate) {
     return customTemplate;
   }
 
-  return `Hello, I am interested in ${productName}. Please share its price, available sizes and ordering details.`;
+  return `Hello Rajasthan Organics, I am interested in ${productName}. Please share its price, available sizes and ordering details.`;
 }
 
 export function buildBulkWhatsAppMessage(productName: string): string {
-  return `Hello, I am interested in bulk / larger packaging (above 2kg) for ${productName}. Please share bulk pricing and availability details.`;
+  return `Hello Rajasthan Organics, I am interested in bulk / larger packaging (above 2kg) for ${productName}. Please share bulk pricing and availability details.`;
 }
 
 /**
- * Optional analytics hook for tracking WhatsApp enquiry clicks (GA4 / GTM).
+ * Tracks WhatsApp clicks as enquiry intent (never counted as a confirmed sale).
  */
 export function trackWhatsAppClick(context: {
   location: string;
   productName?: string;
   size?: string;
 }): void {
-  if (typeof window === "undefined") return;
-  const win = window as unknown as {
-    gtag?: (...args: unknown[]) => void;
-    dataLayer?: Record<string, unknown>[];
-  };
-
-  if (typeof win.gtag === "function") {
-    win.gtag("event", "whatsapp_enquiry_click", {
-      event_category: "WhatsApp",
-      event_label: context.productName || context.location,
-      location: context.location,
-      product_name: context.productName,
-      size: context.size,
-    });
-  }
-
-  if (Array.isArray(win.dataLayer)) {
-    win.dataLayer.push({
-      event: "whatsapp_enquiry_click",
-      location: context.location,
-      product_name: context.productName,
-      size: context.size,
-    });
-  }
+  trackEvent("whatsapp_click", {
+    event_category: "WhatsApp",
+    event_label: context.productName || context.location,
+    location: context.location,
+    product_name: context.productName,
+    variant: context.size,
+  });
 }
 
 /**
- * Tracks phone call link clicks as leads in GA4 / GTM.
+ * Tracks phone call link clicks (without exposing caller PII).
  */
 export function trackCallClick(location: string): void {
-  if (typeof window === "undefined") return;
-  const win = window as unknown as {
-    gtag?: (...args: unknown[]) => void;
-    dataLayer?: Record<string, unknown>[];
-  };
-
-  if (typeof win.gtag === "function") {
-    win.gtag("event", "phone_call_click", {
-      event_category: "Contact",
-      event_label: location,
-      location,
-    });
-  }
-
-  if (Array.isArray(win.dataLayer)) {
-    win.dataLayer.push({
-      event: "phone_call_click",
-      location,
-    });
-  }
+  trackEvent("phone_click", {
+    event_category: "Contact",
+    event_label: location,
+    location,
+  });
 }
-

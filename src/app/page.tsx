@@ -7,7 +7,7 @@ import {
   Home,
   Leaf,
   PackageCheck,
-  Quote,
+  Sprout,
   Truck,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -17,13 +17,31 @@ import { CREAM_BLUR_DATA_URL } from "@/lib/image-utils";
 import { ProductCard } from "@/components/ProductCard";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Reveal } from "@/components/Reveal";
+import { JsonLd } from "@/components/JsonLd";
+import { getFAQPageSchema } from "@/lib/seo";
+
+const homeTitle = `Homemade Pickles & Amla Murabba | ${siteConfig.brandName}`;
+const homeDescription =
+  "Discover traditional Rajasthani homemade pickles, amla murabba and moringa powder from Rajasthan Organics, Chittorgarh. Explore products and order on WhatsApp.";
 
 export const metadata: Metadata = {
-  title: `Homemade Pickles, Spices & Traditional Food Products | ${siteConfig.brandName}`,
-  description:
-    "Explore homemade Indian pickles, amla products, traditional spices, moringa powder and natural food products at Rajasthan Organics. Order directly on WhatsApp.",
+  title: homeTitle,
+  description: homeDescription,
   alternates: {
     canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: siteConfig.siteUrl,
+    title: homeTitle,
+    description: homeDescription,
+    images: [`${siteConfig.siteUrl}/images/editorial/hero-banner.jpg`],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: homeDescription,
+    images: [`${siteConfig.siteUrl}/images/editorial/hero-banner.jpg`],
   },
 };
 
@@ -32,13 +50,13 @@ const TRUST_ITEMS = [
     icon: Home,
     title: "Homemade",
     description:
-      "Prepared in small batches inspired by traditional home-style Indian recipes.",
+      "Prepared in small batches inspired by traditional home-style Rajasthani recipes.",
   },
   {
-    icon: Leaf,
-    title: "No preservatives",
+    icon: Sprout,
+    title: "Farm-Sourced",
     description:
-      "Made with carefully selected everyday ingredients and traditional spices.",
+      "Moringa and key ingredients cultivated on our farm in Chittorgarh, Rajasthan.",
   },
   {
     icon: PackageCheck,
@@ -48,103 +66,57 @@ const TRUST_ITEMS = [
   },
   {
     icon: Truck,
-    title: "Fast delivery",
+    title: "Pan-India dispatch",
     description:
-      "Quick dispatch coordination and personal order updates directly on WhatsApp.",
+      "Generally within 7 days for standard locations and up to 15 days for remote areas.",
   },
 ];
 
-const OUR_PROMISE_CARDS = [
+const HOME_FAQS = [
   {
-    title: "Small-Batch Attention",
-    quote:
-      "Every batch of pickle and spice is prepared in manageable quantities so aroma, texture, and taste remain consistent.",
-    tag: "Preparation",
+    question: "How do I place an order at Rajasthan Organics?",
+    answer:
+      "Select your preferred product and pack size on our website, then click Order on WhatsApp. Share your delivery address and PIN code on WhatsApp (+91 7597901057) to confirm availability, delivery charges, and payment.",
   },
   {
-    title: "Honest Ingredients",
-    quote:
-      "We focus on familiar kitchen staples—raw mango, amla, lemon, turmeric, moringa, and whole spices—without unnecessary clutter.",
-    tag: "Ingredients",
+    question: "Are delivery charges included in the product price?",
+    answer:
+      "No, delivery charges are extra and depend on your delivery PIN code, parcel weight, and destination. Our team confirms the shipping amount on WhatsApp before dispatch.",
   },
   {
-    title: "Direct WhatsApp Care",
-    quote:
-      "Ask about jar sizes, spice blends, or pin-code delivery directly on WhatsApp before you order—real people, clear answers.",
-    tag: "Customer Care",
-  },
-];
-
-const SPECIAL_COLLECTIONS = [
-  {
-    title: "Pickle Collection",
-    description:
-      "Amla, raw mango, lemon, turmeric, green chilli, and mixed vegetable homemade pickles.",
-    href: "/category/homemade-pickles",
-    image: "/images/products/traditional-mango-pickle.jpg",
-    alt: "Pickle Collection by Rajasthan Organics",
+    question: "Do you offer bulk or wholesale packs above 2kg?",
+    answer:
+      "Yes! Larger packets and bulk orders are available on request for families, events, retailers, and restaurants. Visit our Bulk Orders or Wholesale page to enquire on WhatsApp.",
   },
   {
-    title: "Amla Murabba",
-    description:
-      "Traditional whole Indian gooseberry murabba slow-cooked in small batches.",
-    href: "/product/amla-murabba",
-    image: "/images/products/amla-murabba.jpg",
-    alt: "Amla Murabba by Rajasthan Organics",
-  },
-  {
-    title: "Amla Collection",
-    description:
-      "Traditional Indian gooseberry preparations led by our Homemade Amla Pickle.",
-    href: "/category/amla-products",
-    image: "/images/products/homemade-amla-pickle.jpg",
-    alt: "Amla Collection by Rajasthan Organics",
-  },
-  {
-    title: "Natural Powders & Combos",
-    description:
-      "Moringa leaf powder and curated assortments—enquire on WhatsApp for custom packs.",
-    href: "/product/moringa-powder",
-    image: "/images/products/moringa-powder.jpg",
-    alt: "Moringa Powder and Natural Collections by Rajasthan Organics",
+    question: "Where is Rajasthan Organics located?",
+    answer:
+      "We operate from Chittorgarh, Rajasthan, India, with our own agricultural farm where we cultivate moringa and prepare traditional homemade pickles and amla products.",
   },
 ];
 
 export default function HomePage() {
   const homepageCategories = categories.filter((c) => c.showOnHomepage);
   const bestsellers = products.filter((p) => p.isBestseller).slice(0, 4);
-  const featured = products.filter((p) => p.isFeatured).slice(0, 4);
 
   return (
     <div>
-      {/* Section 1: Full-Bleed Hero Banner with Ken Burns & Staggered Fade-Up */}
-      <section className="relative overflow-hidden bg-forest-deep text-white min-h-[500px] md:min-h-[580px] flex items-end md:items-center">
-        <div className="absolute inset-0 overflow-hidden">
-          <Image
-            src="/images/editorial/hero-banner.jpg"
-            alt="Glass jars of traditional Indian homemade pickles, fresh amla, raw mangoes, and spices — Rajasthan Organics"
-            fill
-            priority
-            sizes="100vw"
-            placeholder="blur"
-            blurDataURL={CREAM_BLUR_DATA_URL}
-            className="object-cover object-center animate-ken-burns"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/95 via-forest-deep/70 to-forest-deep/25 md:bg-gradient-to-r md:from-forest-deep/95 md:via-forest-deep/75 md:to-forest-deep/25" />
-        </div>
+      <JsonLd data={getFAQPageSchema(HOME_FAQS)} />
 
+      {/* Section 1: Hero Banner */}
+      <section className="relative overflow-hidden bg-forest-deep text-white min-h-[440px] md:min-h-[520px] flex items-center">
         <div className="relative w-full max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-24">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-2 rounded-full bg-white/12 backdrop-blur-xs border border-white/25 px-3.5 py-1.5 text-xs font-medium tracking-wider uppercase text-mustard-soft mb-4 animate-fade-up">
               <CheckCircle2 className="w-3.5 h-3.5 text-mustard shrink-0" />
-              <span>{siteConfig.tagline}</span>
+              <span>Chittorgarh, Rajasthan · Farm-to-Home</span>
             </span>
 
             <h1
               style={{ animationDelay: "100ms" }}
               className="font-serif text-fluid-hero font-bold tracking-tight text-white mb-4 animate-fade-up"
             >
-              Discover Homemade Pickles, Traditional Spices &amp; Natural Food
+              Traditional Rajasthani Homemade Pickles &amp; Farm-to-Home Food
               Products
             </h1>
 
@@ -152,9 +124,10 @@ export default function HomePage() {
               style={{ animationDelay: "200ms" }}
               className="text-base sm:text-lg text-cream/90 leading-relaxed mb-7 max-w-xl animate-fade-up"
             >
-              Carefully prepared homemade pickles, traditional spices, and
-              natural food products made with attention to ingredients, taste,
-              and quality.
+              Rajasthan Organics brings traditional homemade food products and
+              authentic Rajasthani flavours to your family. Based in
+              Chittorgarh, Rajasthan, we are committed to carefully selected
+              ingredients, traditional preparation and direct customer service.
             </p>
 
             <div
@@ -179,7 +152,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Mobile Horizontal Snap Category Strip with Edge Fade Cue */}
+      {/* Mobile Horizontal Snap Category Strip */}
       <section
         aria-label="Quick category navigation"
         className="md:hidden relative bg-white border-b border-border/80 py-4 pb-6"
@@ -194,7 +167,7 @@ export default function HomePage() {
                 <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-mustard/50 bg-cream shadow-xs">
                   <Image
                     src={cat.image}
-                    alt={`${cat.name} — ${siteConfig.brandName}`}
+                    alt={cat.imageAlt}
                     fill
                     sizes="64px"
                     placeholder="blur"
@@ -209,7 +182,6 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
-        {/* Visible Right Edge Scroll Cue */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute right-0 top-0 bottom-0 w-10 bg-gradient-to-l from-white via-white/80 to-transparent"
@@ -217,9 +189,9 @@ export default function HomePage() {
       </section>
 
       {/* Section 2: Shop by Category */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-20">
         <Reveal>
-          <div className="flex items-end justify-between gap-4 mb-8 md:mb-10">
+          <div className="flex items-end justify-between gap-4 mb-8">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
                 Browse Our Pantry
@@ -230,7 +202,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/shop"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf transition-colors min-h-[44px] px-2 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf transition-colors min-h-[44px] px-2 shrink-0"
             >
               <span>View All</span>
               <ArrowRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
@@ -243,12 +215,12 @@ export default function HomePage() {
             <Reveal key={category.slug} delayMs={(idx % 4) * 70}>
               <Link
                 href={`/category/${category.slug}`}
-                className="group rounded-2xl bg-white border border-border/80 overflow-hidden shadow-xs md:hover:-translate-y-1 md:hover:shadow-lg active:scale-[0.98] motion-safe:transition-all motion-safe:duration-200 flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
+                className="group rounded-2xl bg-white border border-border/80 overflow-hidden shadow-xs md:hover:-translate-y-1 md:hover:shadow-lg active:scale-[0.98] motion-safe:transition-all motion-safe:duration-200 flex flex-col h-full"
               >
                 <div className="relative aspect-square w-full bg-cream overflow-hidden">
                   <Image
                     src={category.image}
-                    alt={`${category.name} — ${siteConfig.brandName}`}
+                    alt={category.imageAlt}
                     fill
                     sizes="(max-width: 768px) 50vw, 25vw"
                     placeholder="blur"
@@ -271,13 +243,13 @@ export default function HomePage() {
       </section>
 
       {/* Section 3: Bestselling Products */}
-      <section className="bg-cream-dark/55 border-y border-border/70 py-16 md:py-24">
+      <section className="bg-cream-dark/55 border-y border-border/70 py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
-            <div className="flex items-end justify-between gap-4 mb-8 md:mb-10">
+            <div className="flex items-end justify-between gap-4 mb-8">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
-                  Household Favourites
+                  Customer Favourites
                 </p>
                 <h2 className="font-serif text-fluid-h2 font-bold text-forest">
                   Bestselling Products
@@ -285,7 +257,7 @@ export default function HomePage() {
               </div>
               <Link
                 href="/shop?filter=bestsellers"
-                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf transition-colors min-h-[44px] px-2 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
+                className="group inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf transition-colors min-h-[44px] px-2 shrink-0"
               >
                 <span>See All</span>
                 <ArrowRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
@@ -306,14 +278,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 4: Our Homemade Collection */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+      {/* Section 4: Our Farm & Traditional Preparation */}
+      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-14 md:py-20">
         <Reveal>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <div className="relative aspect-[4/3] w-full rounded-3xl overflow-hidden shadow-md border border-border bg-cream">
               <Image
-                src="/images/editorial/homemade-collection.jpg"
-                alt="Traditional Indian homemade pickles, amla, raw mango, and spices — Rajasthan Organics"
+                src="/images/editorial/farm-harvest.jpg"
+                alt="Agricultural farm with moringa trees in Chittorgarh, Rajasthan — Rajasthan Organics"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 placeholder="blur"
@@ -324,31 +296,31 @@ export default function HomePage() {
 
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-2">
-                Our Homemade Collection
+                Our Farm in Chittorgarh
               </p>
               <h2 className="font-serif text-fluid-h2 font-bold text-forest mb-4">
-                Traditional Taste, Made with Care.
+                From Our Farm to Your Home.
               </h2>
-              <p className="text-base text-muted leading-relaxed mb-7">
-                Explore our collection of traditional homemade products,
-                carefully presented for customers who appreciate familiar Indian
-                flavours and quality food products. From tangy amla and raw
-                mango pickles to everyday aromatic spices and moringa powder,
-                every item is crafted for your family table.
+              <p className="text-base text-muted leading-relaxed mb-6">
+                We cultivate moringa and agricultural ingredients on our own
+                farm in Chittorgarh, Rajasthan, sun-dry amla through careful
+                traditional methods, and prepare small-batch pickles and murabba
+                by hand—without buying ready-made products from random
+                suppliers.
               </p>
               <div className="flex flex-col sm:flex-row gap-3">
                 <Link
-                  href="/shop"
-                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-forest hover:bg-forest-deep text-white text-sm sm:text-base font-medium px-6 min-h-[48px] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
+                  href="/our-farm"
+                  className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-forest hover:bg-forest-deep text-white text-sm sm:text-base font-medium px-6 min-h-[48px] transition-colors"
                 >
-                  <span>Browse Full Collection</span>
+                  <span>Explore Our Farm</span>
                   <ArrowRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
                 </Link>
                 <Link
-                  href="/category/homemade-pickles"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-forest/30 text-forest hover:bg-forest hover:text-white text-sm sm:text-base font-medium px-6 min-h-[48px] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
+                  href="/quality-and-preparation"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-forest/30 text-forest hover:bg-forest hover:text-white text-sm sm:text-base font-medium px-6 min-h-[48px] transition-colors"
                 >
-                  <span>Explore Pickles</span>
+                  <span>How We Prepare</span>
                 </Link>
               </div>
             </div>
@@ -356,13 +328,13 @@ export default function HomePage() {
         </Reveal>
       </section>
 
-      {/* Section 5: Trust Strip — Why Choose Us (4 items, gold icon circles) */}
-      <section className="bg-white border-y border-border/70 py-16 md:py-24">
+      {/* Section 5: Quality & Packaging Trust Strip */}
+      <section className="bg-white border-y border-border/70 py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
+            <div className="text-center max-w-2xl mx-auto mb-10">
               <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
-                Our Standards
+                Quality &amp; Packaging
               </p>
               <h2 className="font-serif text-fluid-h2 font-bold text-forest">
                 Why Choose {siteConfig.brandName}?
@@ -374,7 +346,7 @@ export default function HomePage() {
             {TRUST_ITEMS.map((item, idx) => {
               const Icon = item.icon;
               return (
-                <Reveal key={item.title} delayMs={idx * 90}>
+                <Reveal key={item.title} delayMs={idx * 80}>
                   <div className="h-full rounded-2xl bg-cream/70 border border-border/80 p-6 flex flex-col items-start gap-4">
                     <div className="w-12 h-12 rounded-full bg-mustard text-forest-deep flex items-center justify-center shrink-0 shadow-xs">
                       <Icon className="w-5 h-5" />
@@ -395,181 +367,134 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Section 6: Featured Products */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24">
-        <Reveal>
-          <div className="flex items-end justify-between gap-4 mb-8 md:mb-10">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
-                Curated Selection
-              </p>
-              <h2 className="font-serif text-fluid-h2 font-bold text-forest">
-                Featured Products
-              </h2>
-            </div>
-            <Link
-              href="/shop"
-              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf transition-colors min-h-[44px] px-2 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
-            >
-              <span>Shop All</span>
-              <ArrowRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
-            </Link>
-          </div>
-        </Reveal>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-          {featured.map((product, idx) => (
-            <Reveal key={product.id} delayMs={idx * 75}>
-              <ProductCard product={product} location="homepage_featured" />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Section 7: Special Collections */}
-      <section className="bg-cream-dark/55 border-y border-border/70 py-16 md:py-24">
+      {/* Section 6: Retail, Bulk & Wholesale Orders */}
+      <section className="bg-cream-dark/55 border-b border-border/70 py-14 md:py-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <Reveal>
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
-                Thoughtfully Grouped
-              </p>
-              <h2 className="font-serif text-fluid-h2 font-bold text-forest">
-                Special Collections
-              </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="rounded-2xl bg-white border border-border p-6 shadow-xs flex flex-col">
+                <span className="text-xs font-semibold uppercase tracking-wider text-leaf mb-2">
+                  Retail &amp; Family Packs
+                </span>
+                <h2 className="font-serif text-xl font-bold text-forest mb-2">
+                  How to Order
+                </h2>
+                <p className="text-sm text-muted leading-relaxed mb-4 flex-1">
+                  Pick your pack size (500g, 1kg, 2kg, or 5kg), tap WhatsApp, and
+                  share your PIN code. Delivery charges are extra and confirmed
+                  before dispatch.
+                </p>
+                <Link
+                  href="/shipping-information"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf"
+                >
+                  <span>Delivery &amp; Return Policy</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              <div className="rounded-2xl bg-white border border-border p-6 shadow-xs flex flex-col">
+                <span className="text-xs font-semibold uppercase tracking-wider text-leaf mb-2">
+                  Events &amp; Large Packs
+                </span>
+                <h2 className="font-serif text-xl font-bold text-forest mb-2">
+                  Bulk &amp; Gifting Enquiries
+                </h2>
+                <p className="text-sm text-muted leading-relaxed mb-4 flex-1">
+                  Need larger packs above 2kg, combo packs, or festive hampers?
+                  Explore our proposed assortments and confirm custom pricing on
+                  WhatsApp.
+                </p>
+                <div className="flex flex-wrap gap-4 text-sm font-semibold">
+                  <Link href="/bulk-orders" className="text-forest hover:text-leaf">
+                    Bulk Orders →
+                  </Link>
+                  <Link href="/gift-hampers" className="text-forest hover:text-leaf">
+                    Gift Hampers →
+                  </Link>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-white border border-border p-6 shadow-xs flex flex-col">
+                <span className="text-xs font-semibold uppercase tracking-wider text-leaf mb-2">
+                  B2B Supply
+                </span>
+                <h2 className="font-serif text-xl font-bold text-forest mb-2">
+                  Wholesale &amp; Distributors
+                </h2>
+                <p className="text-sm text-muted leading-relaxed mb-4 flex-1">
+                  Grocery stores, organic shops, restaurants, and retailers can
+                  connect directly on WhatsApp for wholesale enquiries and
+                  partnership terms.
+                </p>
+                <div className="flex flex-wrap gap-4 text-sm font-semibold">
+                  <Link href="/wholesale" className="text-forest hover:text-leaf">
+                    Wholesale →
+                  </Link>
+                  <Link
+                    href="/distributor-partnership"
+                    className="text-forest hover:text-leaf"
+                  >
+                    Distributors →
+                  </Link>
+                </div>
+              </div>
             </div>
           </Reveal>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
-            {SPECIAL_COLLECTIONS.map((col, idx) => (
-              <Reveal key={col.title} delayMs={idx * 75}>
-                <Link
-                  href={col.href}
-                  className="group rounded-2xl bg-white border border-border/80 overflow-hidden shadow-xs md:hover:-translate-y-1 md:hover:shadow-lg transition-all duration-200 flex flex-col h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
-                >
-                  <div className="relative aspect-[4/3] w-full bg-cream overflow-hidden">
-                    <Image
-                      src={col.image}
-                      alt={col.alt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 25vw"
-                      placeholder="blur"
-                      blurDataURL={CREAM_BLUR_DATA_URL}
-                      className="object-cover object-center motion-safe:group-hover:scale-105 motion-safe:transition-transform motion-safe:duration-500"
-                    />
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col">
-                    <h3 className="font-serif text-lg font-semibold text-forest mb-1.5">
-                      {col.title}
-                    </h3>
-                    <p className="text-sm text-muted leading-relaxed mb-3 flex-1">
-                      {col.description}
-                    </p>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-leaf group-hover:text-forest">
-                      <span>Explore Collection</span>
-                      <ArrowRight className="w-3.5 h-3.5 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Section 8: Our Promise / Verified Customer Testimonials */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 py-16 md:py-24">
+      {/* Section 7: Frequently Asked Questions */}
+      <section className="max-w-4xl mx-auto px-5 sm:px-8 py-14 md:py-20">
         <Reveal>
-          <div className="text-center max-w-2xl mx-auto mb-10">
+          <div className="text-center mb-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-1.5">
-              {siteConfig.verifiedReviews.length > 0
-                ? "Customer Stories"
-                : "Our Promise"}
+              Common Questions
             </p>
             <h2 className="font-serif text-fluid-h2 font-bold text-forest">
-              {siteConfig.verifiedReviews.length > 0
-                ? "What Our Customers Say"
-                : `The ${siteConfig.brandName} Promise`}
+              Frequently Asked Questions
             </h2>
           </div>
-        </Reveal>
 
-        {siteConfig.verifiedReviews.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {siteConfig.verifiedReviews.map((review, idx) => (
-              <Reveal key={review.id} delayMs={idx * 80}>
-                <blockquote className="rounded-2xl bg-white border border-border p-6 shadow-xs h-full flex flex-col">
-                  <Quote className="w-5 h-5 text-mustard mb-3" />
-                  <p className="text-sm sm:text-base text-charcoal leading-relaxed mb-4 flex-1">
-                    &ldquo;{review.text}&rdquo;
-                  </p>
-                  <footer className="text-xs font-semibold text-forest">
-                    — {review.author}
-                    {review.location ? `, ${review.location}` : ""}
-                  </footer>
-                </blockquote>
-              </Reveal>
+          <div className="rounded-2xl bg-white border border-border divide-y divide-border/80 shadow-xs">
+            {HOME_FAQS.map((faq) => (
+              <div key={faq.question} className="p-5 sm:p-6">
+                <h3 className="font-serif text-base sm:text-lg font-bold text-forest mb-1.5">
+                  {faq.question}
+                </h3>
+                <p className="text-sm text-muted leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
             ))}
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {OUR_PROMISE_CARDS.map((card, idx) => (
-              <Reveal key={card.title} delayMs={idx * 80}>
-                <div className="rounded-2xl bg-white border border-border p-6 shadow-xs h-full flex flex-col">
-                  <span className="inline-block self-start rounded-full bg-mustard-soft text-mustard-dark text-[11px] font-semibold uppercase tracking-wider px-3 py-1 mb-3">
-                    {card.tag}
-                  </span>
-                  <h3 className="font-serif text-lg font-bold text-forest mb-2">
-                    {card.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-muted leading-relaxed flex-1">
-                    {card.quote}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        )}
-      </section>
 
-      {/* Section 9: About Our Brand */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 pb-16 md:pb-24">
-        <Reveal>
-          <div className="rounded-3xl bg-white border border-border p-7 sm:p-12 lg:p-14 text-center max-w-4xl mx-auto shadow-xs">
-            <p className="text-xs font-semibold uppercase tracking-widest text-leaf mb-2">
-              About Our Brand
-            </p>
-            <h2 className="font-serif text-fluid-h2 font-bold text-forest mb-4">
-              A Taste of Tradition, From Our Home to Yours.
-            </h2>
-            <p className="text-base text-muted leading-relaxed mb-7 max-w-2xl mx-auto">
-              {siteConfig.brandName} brings together familiar Indian
-              flavours—from small-batch homemade pickles like amla, mango, and
-              lemon to everyday turmeric, red chilli, moringa powder, and
-              traditional spice blends. Browse our range and connect with us
-              directly on WhatsApp.
-            </p>
+          <div className="text-center mt-6">
             <Link
-              href="/about"
-              className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full border-2 border-forest text-forest hover:bg-forest hover:text-white text-sm sm:text-base font-medium px-7 min-h-[48px] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
+              href="/faqs"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-leaf"
             >
-              <span>Read Our Story</span>
-              <ArrowRight className="w-4 h-4 motion-safe:group-hover:translate-x-1 motion-safe:transition-transform" />
+              <span>View All FAQs</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </Reveal>
       </section>
 
-      {/* Section 10: Contact and WhatsApp CTA */}
-      <section className="bg-forest text-white py-16 md:py-24">
+      {/* Section 8: WhatsApp CTA */}
+      <section className="bg-forest text-white py-14 md:py-20">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
           <Reveal>
+            <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3.5 py-1 text-xs font-medium text-mustard-soft mb-4">
+              <Leaf className="w-3.5 h-3.5 text-mustard" />
+              <span>Chittorgarh, Rajasthan</span>
+            </div>
             <h2 className="font-serif text-fluid-h2 font-bold mb-4">
-              Interested in Our Products?
+              Interested in Our Homemade Products?
             </h2>
             <p className="text-base sm:text-lg text-cream/90 leading-relaxed mb-8 max-w-2xl mx-auto">
               Explore our collection and connect with us directly on WhatsApp
-              for product details, availability, and ordering.
+              for product details, availability, and delivery charges.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
               <WhatsAppButton
@@ -579,10 +504,10 @@ export default function HomePage() {
                 className="w-full sm:w-auto min-h-[48px] px-7 text-base"
               />
               <Link
-                href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center rounded-full border-2 border-white/40 hover:bg-white hover:text-forest text-white font-medium text-base px-7 min-h-[48px] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
+                href="/homemade-pickles-chittorgarh"
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-full border-2 border-white/40 hover:bg-white hover:text-forest text-white font-medium text-base px-7 min-h-[48px] transition-colors"
               >
-                Contact Details
+                Chittorgarh Local Info
               </Link>
             </div>
           </Reveal>

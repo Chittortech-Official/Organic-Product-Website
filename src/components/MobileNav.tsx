@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Leaf, Phone, X } from "lucide-react";
+import { ChevronDown, Phone, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { mobileNavGroups } from "@/config/navigation";
 import { trackCallClick } from "@/lib/whatsapp";
@@ -104,8 +105,14 @@ export function MobileNav({ open, onClose, toggleButtonRef }: MobileNavProps) {
             onClick={onClose}
             className="flex items-center gap-2.5 min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-lg"
           >
-            <div className="w-9 h-9 rounded-full bg-forest text-white flex items-center justify-center shrink-0">
-              <Leaf className="w-4.5 h-4.5" />
+            <div className="relative w-9 h-9 rounded-full overflow-hidden border border-forest/25 bg-cream shrink-0">
+              <Image
+                src="/images/logo.jpg"
+                alt={`${siteConfig.brandName} logo`}
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
             </div>
             <div className="min-w-0">
               <span className="font-serif text-lg font-bold text-forest block leading-tight truncate">

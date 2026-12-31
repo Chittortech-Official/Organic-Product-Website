@@ -23,9 +23,9 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const defaultTitle = `Homemade Pickles & Spices | ${siteConfig.brandName}`;
+const defaultTitle = `Homemade Pickles & Amla Murabba | ${siteConfig.brandName}`;
 const defaultDescription =
-  "Explore homemade Rajasthani pickles, amla achar, moringa powder, and traditional Indian spices at Rajasthan Organics. Order directly on WhatsApp.";
+  "Discover traditional Rajasthani homemade pickles, amla murabba and moringa powder from Rajasthan Organics, Chittorgarh. Explore products and order on WhatsApp.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -34,6 +34,10 @@ export const metadata: Metadata = {
     template: `%s`,
   },
   description: defaultDescription,
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+  },
   alternates: {
     canonical: "/",
   },
@@ -41,6 +45,7 @@ export const metadata: Metadata = {
     type: "website",
     url: siteConfig.siteUrl,
     siteName: siteConfig.brandName,
+    locale: "en_IN",
     title: defaultTitle,
     description: defaultDescription,
     images: [
@@ -48,7 +53,7 @@ export const metadata: Metadata = {
         url: `${siteConfig.siteUrl}/images/editorial/hero-banner.jpg`,
         width: 1200,
         height: 675,
-        alt: "Homemade pickles and traditional spices — Rajasthan Organics",
+        alt: "Homemade pickles and traditional foods — Rajasthan Organics",
       },
     ],
   },
@@ -58,9 +63,12 @@ export const metadata: Metadata = {
     description: defaultDescription,
     images: [`${siteConfig.siteUrl}/images/editorial/hero-banner.jpg`],
   },
-  verification: siteConfig.analytics.googleSiteVerification
-    ? { google: siteConfig.analytics.googleSiteVerification }
-    : undefined,
+  verification: {
+    google: siteConfig.analytics.googleSiteVerification || undefined,
+    other: siteConfig.analytics.bingSiteVerification
+      ? { "msvalidate.01": siteConfig.analytics.bingSiteVerification }
+      : undefined,
+  },
 };
 
 export default function RootLayout({

@@ -20,12 +20,10 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
 
-    const prefersReduced =
+    if (
       typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (prefersReduced) {
-      setVisible(true);
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
       return;
     }
 

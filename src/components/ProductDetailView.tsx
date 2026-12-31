@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -10,6 +10,7 @@ import {
   Leaf,
   MessageCircle,
   Package,
+  Phone,
   ShieldCheck,
   Sparkles,
   Utensils,
@@ -18,27 +19,44 @@ import { Product } from "@/data/products";
 import {
   buildBulkWhatsAppMessage,
   buildProductWhatsAppMessage,
+  buildWhatsAppUrl,
+  trackWhatsAppClick,
 } from "@/lib/whatsapp";
+import { trackEvent } from "@/lib/analytics";
 import { CREAM_BLUR_DATA_URL } from "@/lib/image-utils";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 export function ProductDetailView({ product }: { product: Product }) {
   const [selectedSizeIndex, setSelectedSizeIndex] = useState(0);
+  const [quantity, setQuantity] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const [policyAccepted, setPolicyAccepted] = useState(false);
-  const [policyError, setPolicyError] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>("overview");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const selectedSize = product.sizes[selectedSizeIndex] || product.sizes[0];
   const activeImage = product.images[selectedImageIndex] || product.images[0];
 
+  useEffect(() => {
+    trackEvent("view_item", {
+      item_id: product.id,
+      item_name: product.name,
+      item_category: product.primaryCategoryName,
+      price: selectedSize.price,
+      currency: "INR",
+    });
+    // Track initial view once per product
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.id]);
+
   const waMessage = buildProductWhatsAppMessage({
     productName: product.name,
     selectedSize: selectedSize.label,
     selectedPrice: selectedSize.price,
+    quantity,
+    productSlug: product.slug,
   });
   const bulkWaMessage = buildBulkWhatsAppMessage(product.name);
+  const callbackMessage = `Hello Rajasthan Organics, please call me back regarding ${product.name} (${selectedSize.label}).`;
 
   return (
     <div className="space-y-10 sm:space-y-14">
@@ -49,7 +67,7 @@ export function ProductDetailView({ product }: { product: Product }) {
           <div className="relative aspect-square w-full rounded-2xl sm:rounded-3xl overflow-hidden bg-white border border-border shadow-xs">
             <Image
               src={activeImage.src}
-              alt={`${product.name} — Rajasthan Organics`}
+              alt={`${product.name} (${product.hindiName}) — Rajasthan Organics`}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 50vw"
@@ -57,11 +75,11 @@ export function ProductDetailView({ product }: { product: Product }) {
               blurDataURL={CREAM_BLUR_DATA_URL}
               className="object-cover object-center"
             />
-            {(product.isOrganic || product.isBestseller || product.offerLabel) && (
+            {(product.badgeLabel || product.isBestseller || product.offerLabel) && (
               <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex flex-wrap gap-1.5 sm:gap-2">
-                {product.isOrganic && (
+                {product.badgeLabel && (
                   <span className="rounded-full bg-leaf text-white text-[11px] sm:text-xs font-semibold px-2.5 sm:px-3 py-1 sm:py-1.5 shadow-xs">
-                    100% Organic
+                    {product.badgeLabel}
                   </span>
                 )}
                 {(product.isBestseller || product.offerLabel) && (
@@ -103,7 +121,7 @@ export function ProductDetailView({ product }: { product: Product }) {
         <div className="lg:col-span-6 text-center lg:text-left">
           <div className="mb-1.5 flex items-center justify-center lg:justify-start gap-2 text-[11px] font-semibold uppercase tracking-wider text-leaf">
             <Link
-              href={`/category/${product.categorySlugs[0]}`}
+              href={`/category/${product.primaryCategorySlug}`}
               className="hover:underline"
             >
               {product.primaryCategoryName}
@@ -112,9 +130,12 @@ export function ProductDetailView({ product }: { product: Product }) {
             <span>{product.productType}</span>
           </div>
 
-          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-forest leading-tight mb-2">
+          <h1 className="font-serif text-2xl sm:text-4xl font-bold text-forest leading-tight mb-1">
             {product.name}
           </h1>
+          <p className="text-sm font-medium text-leaf mb-2.5">
+            {product.hindiName}
+          </p>
 
           <p className="text-sm sm:text-base text-muted leading-relaxed mb-4 max-w-md mx-auto lg:mx-0">
             {product.shortDescription}
@@ -129,10 +150,11 @@ export function ProductDetailView({ product }: { product: Product }) {
                   {typeof selectedSize.price === "number" ? (
                     <>
                       <span className="text-2xl sm:text-3xl font-bold text-forest">
-                        ₹{selectedSize.price.toLocaleString("en-IN")}
+                        ₹{(selectedSize.price * quantity).toLocaleString("en-IN")}
                       </span>
                       <span className="text-xs sm:text-sm font-medium text-muted">
                         / {selectedSize.label}
+                        {quantity > 1 ? ` × ${quantity}` : ""}
                       </span>
                     </>
                   ) : (
@@ -147,92 +169,87 @@ export function ProductDetailView({ product }: { product: Product }) {
                 </span>
               </div>
               <p className="text-[11px] text-muted mt-1.5">
-                + Delivery charges extra (confirmed by pin code on WhatsApp)
+                + Delivery charges extra (confirmed by PIN code on WhatsApp)
               </p>
             </div>
 
-            {/* Size Selector */}
-            <div>
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted mb-2">
-                Select Packaging Size
-              </p>
-              <div className="grid grid-cols-3 gap-2">
-                {product.sizes.map((size, idx) => {
-                  const isSelected = idx === selectedSizeIndex;
-                  return (
-                    <button
-                      key={size.label}
-                      type="button"
-                      onClick={() => setSelectedSizeIndex(idx)}
-                      className={`rounded-xl border px-2.5 py-2 text-center transition-all cursor-pointer ${
-                        isSelected
-                          ? "border-forest bg-forest text-white shadow-xs ring-2 ring-forest/15"
-                          : "border-border bg-cream/40 text-charcoal hover:border-forest"
-                      }`}
-                    >
-                      <span className="block text-sm font-bold leading-tight">
-                        {size.label}
-                      </span>
-                      <span
-                        className={`block text-[11px] mt-0.5 ${
-                          isSelected ? "text-mustard-soft" : "text-muted"
+            {/* Size Selector + Quantity */}
+            <div className="space-y-3">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted mb-2">
+                  Select Packaging Size
+                </p>
+                <div className="grid grid-cols-3 gap-2">
+                  {product.sizes.map((size, idx) => {
+                    const isSelected = idx === selectedSizeIndex;
+                    return (
+                      <button
+                        key={size.label}
+                        type="button"
+                        onClick={() => {
+                          setSelectedSizeIndex(idx);
+                          trackEvent("product_variant_select", {
+                            item_id: product.id,
+                            item_name: product.name,
+                            variant: size.label,
+                            price: size.price,
+                          });
+                        }}
+                        className={`rounded-xl border px-2.5 py-2 text-center transition-all cursor-pointer ${
+                          isSelected
+                            ? "border-forest bg-forest text-white shadow-xs ring-2 ring-forest/15"
+                            : "border-border bg-cream/40 text-charcoal hover:border-forest"
                         }`}
                       >
-                        {typeof size.price === "number"
-                          ? `₹${size.price.toLocaleString("en-IN")}`
-                          : "Enquire"}
-                      </span>
-                    </button>
-                  );
-                })}
+                        <span className="block text-sm font-bold leading-tight">
+                          {size.label}
+                        </span>
+                        <span
+                          className={`block text-[11px] mt-0.5 ${
+                            isSelected ? "text-mustard-soft" : "text-muted"
+                          }`}
+                        >
+                          {typeof size.price === "number"
+                            ? `₹${size.price.toLocaleString("en-IN")}`
+                            : "Enquire"}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Quantity Selector */}
+              <div className="flex items-center justify-between gap-3 pt-1">
+                <span className="text-xs font-semibold text-charcoal">
+                  Quantity (Packs)
+                </span>
+                <div className="inline-flex items-center rounded-full border border-border bg-cream/40">
+                  <button
+                    type="button"
+                    aria-label="Decrease quantity"
+                    onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                    className="w-9 h-9 flex items-center justify-center text-forest font-bold hover:bg-cream rounded-l-full cursor-pointer"
+                  >
+                    −
+                  </button>
+                  <span className="w-9 text-center text-sm font-bold text-charcoal">
+                    {quantity}
+                  </span>
+                  <button
+                    type="button"
+                    aria-label="Increase quantity"
+                    onClick={() => setQuantity((q) => Math.min(20, q + 1))}
+                    className="w-9 h-9 flex items-center justify-center text-forest font-bold hover:bg-cream rounded-r-full cursor-pointer"
+                  >
+                    +
+                  </button>
+                </div>
               </div>
             </div>
 
-            {/* Policy Summary & Acknowledgement Checkbox before Order */}
-            <div
-              className={`rounded-xl border p-3 text-left transition-colors ${
-                policyError && !policyAccepted
-                  ? "border-red-400 bg-red-50/70"
-                  : "border-border/80 bg-cream/60"
-              }`}
-            >
-              <p className="text-[11px] text-muted leading-relaxed mb-2">
-                <strong className="text-charcoal">Order Note:</strong> Delivery
-                charges are extra. Food items are generally non-returnable after
-                delivery; approved genuine damage/defect claims may be eligible
-                for up to 50% product refund (subject to Indian consumer laws).
-              </p>
-              <label className="flex items-start gap-2.5 cursor-pointer select-none">
-                <input
-                  type="checkbox"
-                  checked={policyAccepted}
-                  onChange={(e) => {
-                    setPolicyAccepted(e.target.checked);
-                    if (e.target.checked) setPolicyError(false);
-                  }}
-                  className="mt-0.5 w-4 h-4 rounded border-border text-forest focus:ring-forest accent-forest shrink-0 cursor-pointer"
-                />
-                <span className="text-xs text-charcoal leading-snug">
-                  I agree to the{" "}
-                  <Link
-                    href="/shipping-information"
-                    target="_blank"
-                    className="font-semibold text-forest underline hover:text-leaf"
-                  >
-                    Shipping, Return &amp; Refund Policy
-                  </Link>
-                  .
-                </span>
-              </label>
-              {policyError && !policyAccepted && (
-                <p className="text-[11px] font-medium text-red-700 mt-1.5">
-                  Please tick the policy acknowledgement box above to proceed.
-                </p>
-              )}
-            </div>
-
-            {/* Primary WhatsApp CTA */}
-            {policyAccepted ? (
+            {/* Primary WhatsApp Order + Request Callback */}
+            <div className="space-y-2">
               <WhatsAppButton
                 message={waMessage}
                 label={`Order on WhatsApp (${selectedSize.label})`}
@@ -243,15 +260,35 @@ export function ProductDetailView({ product }: { product: Product }) {
                 fullWidth
                 className="py-3 text-sm sm:text-base font-semibold"
               />
-            ) : (
-              <button
-                type="button"
-                onClick={() => setPolicyError(true)}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp/85 hover:bg-whatsapp text-white font-semibold text-sm sm:text-base py-3 px-5 min-h-[44px] shadow-sm transition-colors cursor-pointer"
+              <a
+                href={buildWhatsAppUrl(callbackMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppClick({
+                    location: "product_callback",
+                    productName: product.name,
+                    size: selectedSize.label,
+                  })
+                }
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-border bg-cream/60 hover:border-forest text-charcoal hover:text-forest text-xs sm:text-sm font-medium py-2.5 px-4 transition-colors"
               >
-                <span>Order on WhatsApp ({selectedSize.label})</span>
-              </button>
-            )}
+                <Phone className="w-3.5 h-3.5 text-leaf" />
+                <span>Request a Callback / Ask Question on WhatsApp</span>
+              </a>
+            </div>
+
+            <p className="text-[11px] text-muted leading-relaxed text-center lg:text-left">
+              By placing an order, you confirm our{" "}
+              <Link
+                href="/shipping-information"
+                className="font-semibold text-forest underline hover:text-leaf"
+              >
+                Shipping, Return &amp; Refund Policy
+              </Link>{" "}
+              (delivery charges extra; food items generally non-returnable after
+              delivery).
+            </p>
 
             {/* Compact Bulk (>2kg) Strip inside same card */}
             {product.bulkAvailable && (
@@ -260,11 +297,14 @@ export function ProductDetailView({ product }: { product: Product }) {
                   <span className="font-semibold text-forest">
                     Above 2kg / Bulk?
                   </span>{" "}
-                  Larger packs available on request.
+                  <Link href="/bulk-orders" className="underline hover:text-forest">
+                    Bulk &amp; wholesale packs
+                  </Link>{" "}
+                  available on request.
                 </p>
                 <WhatsAppButton
                   message={bulkWaMessage}
-                  label="Contact Us on WhatsApp for Pricing"
+                  label="Bulk Pricing on WhatsApp"
                   location="product_detail_bulk"
                   productName={product.name}
                   size="Bulk (>2kg)"
@@ -311,19 +351,19 @@ export function ProductDetailView({ product }: { product: Product }) {
           {[
             {
               id: "overview",
-              title: "Product Overview",
+              title: "Product Overview & Flavour Profile",
               icon: Sparkles,
-              content: product.overview,
+              content: `${product.overview} Taste & Flavour: ${product.flavourProfile} Culinary Uses: ${product.culinaryUses}`,
             },
             {
               id: "ingredients",
-              title: "Ingredients",
+              title: "Ingredients & Allergens",
               icon: Leaf,
-              content: product.ingredientsNote,
+              content: `${product.ingredientsNote} Allergens: ${product.allergensNote}`,
             },
             {
               id: "preparation",
-              title: "Preparation",
+              title: "Traditional Preparation",
               icon: Utensils,
               content: product.preparationInfo,
             },
@@ -335,10 +375,10 @@ export function ProductDetailView({ product }: { product: Product }) {
             },
             {
               id: "shipping",
-              title: "Shelf Life & Shipping",
+              title: "Delivery & Shipping Charges",
               icon: ShieldCheck,
               content:
-                "Best-before and batch details are printed on every pack. Delivery charges are extra (calculated by pin code and weight) and confirmed directly on WhatsApp.",
+                "Pan-India delivery available (generally within 7 days for standard locations and up to 15 days for remote areas). Delivery charges are extra (calculated by PIN code and weight) and confirmed directly on WhatsApp.",
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -416,4 +456,3 @@ export function ProductDetailView({ product }: { product: Product }) {
     </div>
   );
 }
-

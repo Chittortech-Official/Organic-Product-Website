@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Leaf, Menu, Phone, Search, X } from "lucide-react";
+import { ChevronDown, Menu, Phone, Search, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { desktopNavItems } from "@/config/navigation";
 import { trackCallClick } from "@/lib/whatsapp";
@@ -80,8 +81,14 @@ export function Header() {
                 href="/"
                 className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-lg"
               >
-                <div className="w-6 h-6 sm:w-10 sm:h-10 rounded-full bg-forest text-white flex items-center justify-center shadow-xs group-hover:bg-leaf transition-colors shrink-0">
-                  <Leaf className="w-3.5 h-3.5 sm:w-5 sm:h-5" />
+                <div className="relative w-8 h-8 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-forest/25 bg-cream shadow-xs shrink-0">
+                  <Image
+                    src="/images/logo.jpg"
+                    alt={`${siteConfig.brandName} logo`}
+                    fill
+                    sizes="40px"
+                    className="object-cover"
+                  />
                 </div>
                 <div className="min-w-0">
                   <span className="font-serif text-[clamp(13px,3.7vw,17px)] sm:text-2xl font-bold text-forest tracking-tight block leading-none truncate">

@@ -7,6 +7,7 @@ import { Info, Leaf } from "lucide-react";
 import { Product, getLowestPrice } from "@/data/products";
 import { buildProductWhatsAppMessage } from "@/lib/whatsapp";
 import { CREAM_BLUR_DATA_URL } from "@/lib/image-utils";
+import { trackEvent } from "@/lib/analytics";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 interface ProductCardProps {
@@ -30,15 +31,9 @@ export function ProductCard({
     <article className="group flex flex-col rounded-2xl bg-white border border-border/80 overflow-hidden shadow-xs md:hover:-translate-y-1 md:hover:shadow-lg active:scale-[0.98] motion-safe:transition-all motion-safe:duration-200">
       {/* Clean Text Tag Bar Above Image */}
       <div className="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-1.5 min-h-[28px] bg-white">
-        {product.isOrganic ? (
-          <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-leaf">
-            100% Organic
-          </span>
-        ) : (
-          <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-muted">
-            {product.productType}
-          </span>
-        )}
+        <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-leaf">
+          {product.badgeLabel || product.productType}
+        </span>
         {(product.isBestseller || product.offerLabel) && (
           <span className="text-[10px] sm:text-[11px] font-semibold text-mustard-dark">
             ★ {product.offerLabel || "Bestseller"}
@@ -49,6 +44,13 @@ export function ProductCard({
       {/* Product Image (clean, unobstructed) */}
       <Link
         href={`/product/${product.slug}`}
+        onClick={() =>
+          trackEvent("select_item", {
+            item_id: product.id,
+            item_name: product.name,
+            item_category: product.primaryCategoryName,
+          })
+        }
         className="relative aspect-square w-full overflow-hidden bg-cream block focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard"
       >
         {!imgError && product.images[0]?.src ? (

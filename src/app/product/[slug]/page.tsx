@@ -11,7 +11,7 @@ import { siteConfig } from "@/config/site";
 import { ProductDetailView } from "@/components/ProductDetailView";
 import { ProductCard } from "@/components/ProductCard";
 import { JsonLd } from "@/components/JsonLd";
-import { getBreadcrumbSchema, getProductSchema } from "@/lib/seo";
+import { getBreadcrumbSchema, getFAQPageSchema, getProductSchema } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -69,13 +69,16 @@ async function ProductContent({
   return (
     <>
       <JsonLd data={getProductSchema(product)} />
+      {product.faqs.length > 0 && (
+        <JsonLd data={getFAQPageSchema(product.faqs)} />
+      )}
       <JsonLd
         data={getBreadcrumbSchema([
           { name: "Home", url: "/" },
           { name: "Shop All", url: "/shop" },
           {
             name: product.primaryCategoryName,
-            url: `/category/${product.categorySlugs[0]}`,
+            url: `/category/${product.primaryCategorySlug}`,
           },
           { name: product.name, url: `/product/${product.slug}` },
         ])}
@@ -98,7 +101,7 @@ async function ProductContent({
           <li>/</li>
           <li>
             <Link
-              href={`/category/${product.categorySlugs[0]}`}
+              href={`/category/${product.primaryCategorySlug}`}
               className="hover:text-forest"
             >
               {product.primaryCategoryName}

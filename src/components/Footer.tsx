@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Leaf, Mail, Phone } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -21,8 +22,14 @@ export function Footer() {
               href="/"
               className="inline-flex items-center gap-2 mb-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-lg"
             >
-              <div className="w-8 h-8 rounded-full bg-leaf text-white flex items-center justify-center shrink-0">
-                <Leaf className="w-4 h-4" />
+              <div className="relative w-9 h-9 rounded-full overflow-hidden border border-white/25 bg-cream shrink-0">
+                <Image
+                  src="/images/logo.jpg"
+                  alt={`${siteConfig.brandName} logo`}
+                  fill
+                  sizes="36px"
+                  className="object-cover"
+                />
               </div>
               <span className="font-serif text-xl font-bold text-white">
                 {siteConfig.brandName}
@@ -85,21 +92,53 @@ export function Footer() {
                   Moringa Powder
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/pickle-combo-packs"
+                  className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
+                >
+                  Combo Packs &amp; Hampers
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/bulk-orders"
+                  className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
+                >
+                  Bulk &amp; Wholesale
+                </Link>
+              </li>
             </ul>
           </div>
 
           {/* Column 3: Help & Policies */}
           <div className="flex flex-col items-center lg:items-start">
             <h3 className="font-serif text-base font-semibold text-white mb-2">
-              Help &amp; Policies
+              Explore &amp; Policies
             </h3>
             <ul className="space-y-0.5 text-xs sm:text-sm text-cream/80 w-full">
+              <li>
+                <Link
+                  href="/our-farm"
+                  className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
+                >
+                  Our Farm
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/about"
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
                   About Us
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/faqs"
+                  className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
+                >
+                  FAQs
                 </Link>
               </li>
               <li>
@@ -116,6 +155,14 @@ export function Footer() {
                   className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
                 >
                   Shipping &amp; Return Policy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/homemade-pickles-chittorgarh"
+                  className="flex items-center justify-center lg:justify-start min-h-[40px] hover:text-mustard transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-mustard rounded-md"
+                >
+                  Chittorgarh Local
                 </Link>
               </li>
               <li>
@@ -214,7 +261,54 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-5 border-t border-cream/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/70 text-center sm:text-left">
+        {/* ChittorTech Parent Company & Group Brand Strip */}
+        <div className="mt-8 rounded-2xl bg-white/5 border border-white/12 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-left">
+          <div className="flex items-start gap-3">
+            <div className="relative w-10 h-10 rounded-xl overflow-hidden bg-cream border border-white/15 shrink-0">
+              <Image
+                src="/images/logo.jpg"
+                alt={`${siteConfig.brandName} logo`}
+                fill
+                sizes="40px"
+                className="object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-white">
+                {siteConfig.brandName} —{" "}
+                <span className="text-mustard-soft">
+                  A Subsidiary of ChittorTech
+                </span>
+              </p>
+              <p className="text-xs text-cream/75 leading-relaxed mt-0.5 max-w-xl">
+                Bringing Traditional Rajasthani Homemade Foods &amp; Farm
+                Produce from Chittorgarh. ChittorTech — Parent Company
+                (Technology | Innovation | Business Development).
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
+            <span className="text-xs text-cream/75">
+              Other Group Brand:{" "}
+              <strong className="text-white">Visit Chittorgarh</strong>{" "}
+              <span className="text-cream/65">(Heritage Tourism)</span>
+            </span>
+            <span className="rounded-lg bg-white/10 border border-white/15 px-3 py-1.5 text-xs font-semibold text-white">
+              ChittorTech
+            </span>
+            <a
+              href="https://www.visitchittorgarh.in"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-white/10 hover:bg-mustard hover:text-forest-deep border border-white/15 px-3 py-1.5 text-xs font-semibold text-white transition-colors"
+            >
+              Visit Chittorgarh
+            </a>
+          </div>
+        </div>
+
+        <div className="mt-6 pt-5 border-t border-cream/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/70 text-center sm:text-left">
           <p>© 2026 {siteConfig.brandName}. All rights reserved.</p>
           <p>
             Product showcase &amp; direct WhatsApp ordering, no online payment

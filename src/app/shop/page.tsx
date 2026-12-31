@@ -6,16 +6,36 @@ import { products } from "@/data/products";
 import { categories } from "@/data/categories";
 import { ProductCatalog } from "@/components/ProductCatalog";
 import { JsonLd } from "@/components/JsonLd";
-import { getBreadcrumbSchema } from "@/lib/seo";
+import { getBreadcrumbSchema, getCollectionPageSchema } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Shop All Homemade Products | ${siteConfig.brandName}`,
-  description:
-    "Browse all homemade Indian pickles, amla products, traditional spices, and masalas at Rajasthan Organics. Filter by category, price, and order directly via WhatsApp.",
-  alternates: {
-    canonical: "/shop",
-  },
-};
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; filter?: string; category?: string }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const hasQuery = Boolean(params.q || params.filter || params.category);
+  const title = `Shop All Homemade Pickles & Foods | ${siteConfig.brandName}`;
+  const description =
+    "Browse homemade Rajasthani pickles, amla murabba, and farm-grown moringa powder at Rajasthan Organics. Filter by category and order directly on WhatsApp.";
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: "/shop",
+    },
+    robots: hasQuery
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
+    openGraph: {
+      type: "website",
+      url: `${siteConfig.siteUrl}/shop`,
+      title,
+      description,
+    },
+  };
+}
 
 async function ShopContent({
   searchParams,
@@ -44,7 +64,8 @@ async function ShopContent({
             : "Shop All Products"}
         </h1>
         <p className="text-sm sm:text-base text-muted">
-          100% Organic homemade pickles, amla murabba &amp; moringa powder.
+          Homemade Rajasthani pickles, amla murabba &amp; farm-grown moringa
+          powder.
         </p>
       </div>
 
@@ -60,27 +81,15 @@ async function ShopContent({
         >
           All Products
         </Link>
-        {categories
-          .filter((cat) =>
-            [
-              "homemade-pickles",
-              "amla-products",
-              "mango-pickles",
-              "turmeric-pickles",
-              "lemon-pickles",
-              "green-chilli-pickles",
-              "natural-food-products",
-            ].includes(cat.slug)
-          )
-          .map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/category/${cat.slug}`}
-              className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium bg-white text-charcoal border border-border hover:border-forest hover:text-forest transition-colors"
-            >
-              {cat.name}
-            </Link>
-          ))}
+        {categories.map((cat) => (
+          <Link
+            key={cat.slug}
+            href={`/category/${cat.slug}`}
+            className="shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium bg-white text-charcoal border border-border hover:border-forest hover:text-forest transition-colors"
+          >
+            {cat.name}
+          </Link>
+        ))}
       </div>
 
       <ProductCatalog
@@ -99,12 +108,21 @@ export default function ShopPage({
   searchParams: Promise<{ q?: string; filter?: string; category?: string }>;
 }) {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+    <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-10 sm:py-14">
       <JsonLd
         data={getBreadcrumbSchema([
           { name: "Home", url: "/" },
           { name: "Shop All", url: "/shop" },
         ])}
+      />
+      <JsonLd
+        data={getCollectionPageSchema({
+          name: `Shop All Products — ${siteConfig.brandName}`,
+          description:
+            "Homemade Rajasthani pickles, amla murabba, and farm-grown moringa powder.",
+          url: "/shop",
+          products,
+        })}
       />
 
       {/* Breadcrumb */}

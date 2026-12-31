@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Phone, ShoppingBag } from "lucide-react";
+import { Package, ShoppingBag } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildWhatsAppUrl, trackCallClick, trackWhatsAppClick } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "./WhatsAppIcon";
 
 export function MobileBottomBar() {
   const pathname = usePathname();
 
   const waHref = buildWhatsAppUrl(siteConfig.whatsapp.defaultMessage);
-  const telHref = `tel:${siteConfig.contact.phoneDisplay.replace(/\s+/g, "")}`;
+  const bulkWaHref = buildWhatsAppUrl(
+    "Hello Rajasthan Organics, I would like to enquire about bulk orders or custom product details."
+  );
 
   return (
     <nav
@@ -44,14 +46,18 @@ export function MobileBottomBar() {
           <span>WhatsApp</span>
         </a>
 
-        {/* 3. Call Us */}
+        {/* 3. Bulk / Custom WhatsApp Enquiry */}
         <a
-          href={telHref}
-          onClick={() => trackCallClick("mobile_bottom_bar")}
+          href={bulkWaHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() =>
+            trackWhatsAppClick({ location: "mobile_bottom_bar_bulk_enquiry" })
+          }
           className="flex flex-col items-center justify-center gap-0.5 min-h-[46px] rounded-xl text-[11px] font-semibold text-charcoal hover:bg-cream transition-colors"
         >
-          <Phone className="w-4.5 h-4.5 text-forest" />
-          <span>Call Us</span>
+          <Package className="w-4.5 h-4.5 text-forest" />
+          <span>Bulk Enquire</span>
         </a>
       </div>
     </nav>

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import { Product, getLowestPrice } from "@/data/products";
 import { categories } from "@/data/categories";
+import { trackEvent } from "@/lib/analytics";
 import { ProductCard } from "./ProductCard";
 
 interface ProductCatalogProps {
@@ -32,6 +33,13 @@ export function ProductCatalog({
   const [sortBy, setSortBy] = useState<SortOption>("featured");
   const [searchQuery, setSearchQuery] = useState(initialQuery);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+
+  useEffect(() => {
+    trackEvent("view_item_list", {
+      item_list_name: initialCategory || "all-products",
+      item_count: initialProducts.length,
+    });
+  }, [initialCategory, initialProducts.length]);
 
   const filteredProducts = useMemo(() => {
     let list = [...initialProducts];

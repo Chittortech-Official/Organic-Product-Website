@@ -7,7 +7,7 @@ import { categories, getCategoryBySlug } from "@/data/categories";
 import { getProductsByCategory } from "@/data/products";
 import { ProductCatalog } from "@/components/ProductCatalog";
 import { JsonLd } from "@/components/JsonLd";
-import { getBreadcrumbSchema } from "@/lib/seo";
+import { getBreadcrumbSchema, getCollectionPageSchema } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return categories.map((cat) => ({ slug: cat.slug }));
@@ -69,6 +69,14 @@ async function CategoryContent({
           { name: "Shop All", url: "/shop" },
           { name: category.name, url: `/category/${category.slug}` },
         ])}
+      />
+      <JsonLd
+        data={getCollectionPageSchema({
+          name: category.name,
+          description: category.metaDescription,
+          url: `/category/${category.slug}`,
+          products: categoryProducts,
+        })}
       />
 
       {/* Breadcrumb */}

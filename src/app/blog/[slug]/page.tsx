@@ -94,7 +94,7 @@ async function BlogArticleContent({
       </nav>
 
       <header className="mb-8">
-        <div className="flex items-center gap-3 text-xs text-muted mb-3">
+        <div className="flex flex-wrap items-center gap-2.5 text-xs text-muted mb-3">
           <span className="font-semibold uppercase tracking-wider text-leaf">
             {post.category}
           </span>
@@ -102,6 +102,8 @@ async function BlogArticleContent({
           <span>{post.readTime}</span>
           <span>·</span>
           <time dateTime={post.publishedAt}>{post.publishedAt}</time>
+          <span>·</span>
+          <span>By {post.author}</span>
         </div>
         <h1 className="font-serif text-2xl sm:text-4xl font-bold text-forest leading-tight mb-4">
           {post.title}
